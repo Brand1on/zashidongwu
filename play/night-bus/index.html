@@ -34,6 +34,7 @@ canvas:active{cursor:grabbing}
 .controls{min-height:53px;padding:0 8px;gap:14px;font-size:13px;color:#b8bbd3}
 .controls button{padding:0 6px;color:#e1e3f7;font-size:14px;font-weight:500;white-space:nowrap}
 .controls button:disabled{opacity:.42;cursor:default}
+#reverse,#halt{min-width:62px;min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #halt{display:flex;align-items:center;justify-content:center;gap:6px}
 #halt:before{content:"";width:4px;height:10px;border-inline:2px solid currentColor}
 #halt[data-paused=true]:before{width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:none}
@@ -131,47 +132,47 @@ backIn:D('我就下去一趟，你俩中间怎么空了这么大一块？','我�
 elbow:M('他把包挪开，自己又往边上挪。中间够坐个地球了。','我往回挪一点','closer','你还想着他啊','jealous'),
 jealous:M('我说的是尺寸。你倒是记得他。','好，我闭嘴','closer','谁让他那么大','closer'),
 whyAsk:M('对了，你刚才问我有没有对象，干吗？','怕他来接你','exPickup','我替朋友问的','friendAsk'),
-exPickup:M('他来接我的话，咱们这条街就没了。','那我接你','invite','我家还在街上呢','street'),
+exPickup:M('他要是来接我，咱们这条街就没了。','那我接你','invite','我家还在街上呢','street'),
 street:D('我家也在。麻烦二位谈个本地的。','问问她坐哪儿','invite','旁边正好有空','invite'),
 friendAsk:M('你那位朋友，是不是也戴条红围巾？','刚摘了','scarf','他想挨着你坐','invite'),
-justFriends:M('你再找一个朋友，车上就只剩我没对象了。','那我陪你坐会儿','invite','我也没有啊','justUs'),
-justUs:D('那不巧了。你俩坐一块，我看看车还平不平。','往旁边让让','invite','问她坐不坐','invite'),
+justFriends:M('那我也自己答。没有。你呢？','我能坐你旁边吗','invite','我也没有啊','justUs'),
+justUs:D('巧了。两位单身乘客，能不能拼个座？','往旁边让让','invite','问她坐不坐','invite'),
 scarf:D('后排那位，别往我脖子上套。我有对象。','把围巾拿回来','invite','那我自己问','justFriends'),
-back:D('倒着开了。你怎么还往窗外瞧？','看它跟没跟丢','caught','您再快点儿','check'),
-caught:D('开了二十年车，头回有人怕跟踪的跟丢。','您小点声','moon','它听得见吗？','ear'),
+back:D('倒着开了。你怎么还往窗外瞧？','看她跟没跟丢','caught','您再快点儿','check'),
+caught:D('开了二十年车，头回有人怕跟踪的跟丢。','您小点声','moon','她听得见吗？','ear'),
 mist:M('别哈了。你写的那个「嗨」，我看见了。','我写的「喵」','mouth','你怎么还没睡？','late'),
 mouth:M('那你干吗又把右边的「苗」擦掉了？','剩个口，好亲……','mouth2','留个口透气','ear'),
-mouth2:D('前面有监控。文明乘车，亲自购票。','师傅您真忙','moon','给它也买一张','seat'),
-ear:M('听得见。特别是你刚才那句「还好它没走」。','那是刹车响','brake','你也在等我？','wait'),
-brake:D('行。明早我去修修，刹车还会撒谎了。','您别拆穿我','moon','它能上车吗？','seat'),
+mouth2:D('前面有监控。文明乘车，亲自购票。','您也看见了？','moon','给她也买一张','seat'),
+ear:M('听得见。特别是你刚才那句「还好她没走」。','那是刹车响','brake','你也在等我？','wait'),
+brake:D('行。明早我去修修，刹车还会撒谎了。','您别拆穿我','moon','她能上车吗？','seat'),
 late:M('想下班。等最后一家关灯呢。','哪家这么缺德？','window','下来歇会儿？','seat'),
 window:M('四楼。窗帘上有小鱼，厨房晾着一只红袜子。','那是我家','lamp','你还看见啥','lamp2'),
-lamp:M('我知道。你出门前开了灯，回家才像有人在。','怕踩着尾巴','lamp2','今天我有客人了','seat'),
+lamp:M('我知道。你出门前开了灯，回家才像有人在。','我怕踩着尾巴','lamp2','今天我有客人了','seat'),
 lamp2:M('昨晚你对着门口说「我回来啦」。我回了。','我没听见','glass','原来是你呀','wait'),
 glass:M('隔着两层玻璃呢。你听见的那一声，是冰箱。','冰箱比你话多','fridge','现在说一次？','welcome'),
 fridge:M('它三点还在哼歌。你俩都不怎么睡。','都是夜班的','seat','来我家坐坐？','wait'),
 welcome:M('回来啦。今天怎么这么晚？','……加了会儿班','seat','再说一遍好不好','again'),
 again:M('回来啦。鞋别脱，先来窗边接我一下。','腾出旁边的座','seat','拿袖子擦擦窗','seat'),
 wait:M('没有。我从傍晚就顺路。','顺了十七站？','moon','那就再顺一段','seat'),
-check:D('看，灯都跑没了。远处那座塔还在磨洋工。','月亮连工都没磨','far','它是不是在等我','wait'),
+check:D('看，灯都跑没了。远处那座塔还在磨洋工。','她怎么没动？','far','她是不是在等我','wait'),
 far:M('我离得远。你们开一站，我在窗里只挪那么一点。','来路边试试？','near','那你坐近点','seat'),
 moon:M('我还想报警呢。一只猫换了七扇窗户盯着我。','要不当面对质？','near','请她上车','seat'),
 near:M('行。我就站路边。你可别真开走啊。','师傅，慢点开','gas','算了，上车吧','seat'),
-gone:D('刚才追了十七站。离近了，眨个眼就过了。','快倒回去！','return','朝后窗喊它','sky'),
-return:M('你倒回来之前，我连怎么骂你都想好了。','那你骂吧','scold','我给你捂捂手','seat'),
+gone:D('刚才追了十七站。离近了，眨个眼就过了。','快倒回去！','return','朝后窗喊她','sky'),
+return:M('你倒回来之前，我连怎么骂你都想好了。','那你骂吧','scold','给你暖暖脸','seat'),
 scold:M('……笨猫。你那边车窗没关，吹一路了。','开窗接她','seat','你倒是骂呀','scold2'),
 scold2:M('就会这一句。平时都是别人对着我发牢骚。','今晚换你说','seat','我让你坐里边','seat'),
 sky:M('我回天上了。近处一下就甩掉了，离远了反倒能跟全程。','那我不跑了','wait','坐过来，挨着我','seat'),
 
 // 两张车票
-seat:D('两位，往里坐坐。谁的尾巴还在门外？','我的。它有点慢热','tail','它有票吗？','fare'),
+seat:D('两位，往里坐坐。谁的尾巴还在门外？','我的。它有点慢热','tail','她有票吗？','fare'),
 tail:M('你刚才用尾巴把旁边的包扫开了。','有灰','dust','怕你不肯坐','shy'),
 dust:M('嗯。扫了三遍。真是块顽固的空位。','你不也坐了吗','shy','你下班了吗？','off'),
 shy:M('我也绕了两圈，才好意思坐下来。','你绕哪儿了？','round','我叫阿福','name'),
-round:M('地球。','……辛苦了','off','那咱俩算熟人了','name'),
-fare:M('有啊。月票。','有效期呢？','expiry','再送个故事？','story'),
+round:M('地球。','……辛苦了','off','我叫阿福，熟了吧','name'),
+fare:M('有啊。月票。','有效期呢？','expiry','月票送故事吗？','story'),
 expiry:R('本月底到期。下个月自动续圆。','那缺的几天呢？','salary','你有年假吗？','off'),
-name:M('阿福？街角那家店里，一直朝我招手的，是你？','我在那儿招财','job','你怎么知道我名字','badge'),
+name:M('阿福？街角那家店里，一直朝我招手的，是你？','我在那儿招财','job','名字哪儿听的？','badge'),
 badge:M('围巾上绣着呢。底下还有一行小字。','「禁止投喂」？','feeding','「有事找店长」？','manager'),
 feeding:M('「阿福不吃葱」。谁给你绣的？','我妈。她管得宽','mother','我自己，吃过亏','supper'),
 manager:D('怪不得上次我问路，这猫把店长推了出来。','我负责招财','job','我负责买宵夜','supper'),
@@ -194,12 +195,12 @@ spare:C('店长问他，电动的那款要不要交社保。','算了，说点�
 ex:C('店长的前任。我还很大声地说了句欢迎回家。','他们和好了？','alimony','我这嘴欠的','praise'),
 alimony:D('和好了。今天一块儿上的车，用的亲属卡。','那扣我什么钱？','bonus','他们坐哪边？','couple'),
 bonus:M('你招的是姻缘。找月老跨部门报一下。','都姓月，帮问问','family','工伤报得了吗','wrist'),
-family:M('我们俩的关系，跟你和猫头鹰差不多。','那也算远房','wrist','你还认识谁？','story'),
+family:M('我们俩的关系，跟你和猫头鹰差不多。','那也算远房','wrist','还见过什么人？','story'),
 couple:D('你俩这个座。也说是顺路。','师傅您看路','wrist','再往旁边挪一点','closer'),
 moonJob:M('缺。负责把别人许的愿推下桌。','那我很有经验','praise','包住吗？','closer'),
 praise:M('你今天招着我了。这个算不算？','店里已经打烊了','after','这单我不交上去','wrist'),
 after:M('那你刚刚朝我招手，算加班？','不算，那下是我的','mine','我爪子有惯性','wrist'),
-wrist:M('怎么右爪还在一下一下动？','它还没收到通知','habit','在跟你打招呼','mine'),
+wrist:M('怎么右爪还在一下一下动？','它还没下班','habit','右爪归店，左爪…','mine'),
 habit:M('哦。那我每天路过，白高兴了。','等会儿，有一下算','which','你每天都路过？','daily'),
 daily:M('你们周一换橱窗，周四拖地。周二你不在。','周二在站台挥手','mine','有一下是给你的','which'),
 which:M('哪一下？','打烊以后那一下','mine','把爪子举起来','now'),
@@ -218,44 +219,44 @@ tenant:M('她那套转租出去了。今天说说我跟人类。','说来听听'
 landing:M('我被人类上过。','师傅，您先开车','drive','带礼物了吗？','gift'),
 landingQuiet:D('关好了。你们聊，我这两只耳朵按里程收费。','那您打个表','landing','我捂住一只','landing'),
 drive:D('登月！这位乘客，请把「登」字带上车。','我想的就是登月','shoe','那他们脱鞋了吗？','shoeOff'),
-shoe:M('那你为什么把两只耳朵都捂上了？','怕听见脚步声','shoeOff','替师傅省点油','fuel'),
-fuel:D('你捂的是自己的耳朵，松的是我的油门。','您也想听吧','shoeOff','他们给你留了啥','prints'),
-shoeOff:M('没脱。阿波罗十一号那俩，进门就踩我脸上。','你没挂个鞋柜？','cabinet','疼吗？','pain'),
-cabinet:M('铺过地垫，写着「欢迎光临」。他们挑了块没字的地方。','这很像我同事','prints','我去就光脚','paw'),
+shoe:M('那你为什么把两只耳朵都捂上了？','怕听见脚步声','shoeOff','怕师傅听不见','fuel'),
+fuel:D('我听见了。一小步嘛。后排别踩我刹车。','那俩脚步重吗？','shoeOff','他们给你留了啥','prints'),
+shoeOff:M('没脱。阿波罗十一号那俩，进门就踩我脸上。','没铺块地垫？','cabinet','疼吗？','pain'),
+cabinet:M('铺过地垫，写着「欢迎光临」。他们挑了块没字的地方。','有照片吗？','prints','我去就光脚','paw'),
 pain:M('不疼。就是有点痒，又怕一笑把人颠走。','你忍住了？','sneeze','给我看看','prints'),
-sneeze:M('忍住了。我后来才知道，他们管那儿叫静海。','好在没打喷嚏','prints','我来能出声吗','paw'),
+sneeze:M('忍住了。我后来才知道，他们管那儿叫静海。','脚印还在吗？','prints','我来能出声吗','paw'),
 gift:M('带了面旗。走的时候，从我家装了二十多公斤石头和土。','那叫回礼？','soil','你还挺大方','soil2'),
 soil:D('头一回听说去别人家做客，临走把人家小区绿化带刨了。','后来呢？','sample','我也带了礼物','paw'),
 soil2:M('他们说带点土特产。我说行啊。重音在第一个字。','最后带哪儿去了？','sample','你想要什么回礼？','paw'),
 sample:M('装了盒，编了号，分给好多人研究。一部分的我已经出差五十多年了。','那你留了什么？','prints','下回住我家','closer'),
 prints:M('有张照片，拍的是阿尔德林的鞋印。','你把它留着啦？','sweep','想要猫爪印吗','paw'),
 sweep:M('嗯。有时候觉得家里太干净了，像谁都没来过。','我去可就热闹了','fur','我家多了个碗','bowl'),
-fur:M('知道。你坐下来五分钟，黑夜已经粘毛了。','给你留一根','keepsake','你嫌我掉毛啊','paw'),
+fur:M('知道。你坐下来五分钟，黑夜已经粘毛了。','留个爪印吧','keepsake','你嫌我掉毛啊','paw'),
 paw:M('你来的话，不用脱鞋。给我留一朵梅花吧。','把爪子贴在窗上','keepsake','那我什么时候去？','closer'),
 keepsake:M('别擦。明晚我就照着这个印，找你坐的这扇窗。','印子会干的','trace','那我还坐这儿','closer'),
-trace:D('后排那块玻璃我明天不擦。谁也别往公司打电话。','师傅，您真好','driver','那请您吃宵夜','supper'),
+trace:D('我不擦。明晚一哈气就有了。谁也别往公司打电话。','师傅，您真好','driver','那请您吃宵夜','supper'),
 
 // 菜市场、厨房和一个没有按下去的门铃
 supper:M('你袋子里什么呀？从上车就一直香。','两只鸡蛋灌饼','bread','一盒鱼丸','fish'),
 bread:M('你一个人吃两个？','第二个半价','half','一个留着当早饭','morning'),
-half:M('我听见了。你跟摊主说，一个不要葱。','怕你不吃葱','onion','他记错了吧','receipt'),
-receipt:M('他没记错。你还回去多取了个袋子。','……你拿着吧','onion','你看多久了？','closer'),
+half:M('可我听见你问摊主，能不能一个不要葱。','怕你不吃葱','onion','他记错了吧','receipt'),
+receipt:M('他没记错。你还回去多取了个袋子。','……你拿着吧','onion','你看了我多久？','closer'),
 onion:M('我都吃。可我好久没被人问过要不要葱了。','辣呢？','spicy','下回多加一个蛋','kitchen'),
 spicy:M('一点点。你把那张纸巾递我一下。','辣哭了？','cry','悄悄把灯调暗','kitchen'),
 cry:M('嗯。特别辣。别转过来看。','我看窗外','kitchen','找司机借张纸','driver'),
 morning:M('你早饭吃凉的？','热一遍就软了','microwave','没来得及买锅','kitchen'),
 microwave:M('平底锅，别搁油，小火烘。翻面的时候拿锅铲压一压。','你怎么什么都会','kitchen','你来帮我翻','closer'),
 fish:M('一、二、三……九颗。怎么有颗拿牙签单独扎着？','那颗比较圆','roundFish','留给最后上车的','roundFish'),
-roundFish:M('我认得它。昨晚它还在河里冒充我。','那你吃了它','double','我一筷子捞了俩','double'),
-double:D('后排吃东西的，麻烦给我留根签。排挡上有颗芝麻，跟我跑三趟了。','司机也没吃？','driver','你常看别人吃饭？','kitchen'),
+roundFish:M('我认得它。昨晚它还在河里冒充我。','那你吃了它','double','把牙签递给她','double'),
+double:D('后排吃东西的，麻烦给我留根签。排挡上有颗芝麻，跟我跑三趟了。','司机也没吃？','driver','月亮也看人吃饭？','kitchen'),
 kitchen:M('我喜欢看人家厨房。两个人还吵着呢，往锅里打蛋，打了俩。','我家也有两副碗筷','bowl','你看过我家吗？','windowSeat'),
 windowSeat:M('看过。你每顿饭都开电视，坐下就背对着它。','我怕咀嚼声太响','bowl','我爱听人说话','bowl'),
 bowl:C('以前同屋那只橘猫搬走了。它的碗还在。','我拿它盛汤','soup','有时候会多洗一次','rinse'),
-soup:M('哦，原来你每晚说的「烫死你」，是跟汤说的。','它碗底印着它的脸','rinse','要不要来喝一碗','closer'),
+soup:M('难怪你每晚都对着碗说「小心烫」。','它碗底印着它的脸','rinse','要不要来喝一碗','closer'),
 rinse:M('明天洗的时候，顺手给我也拿个碗吧。','多大的？','size','我怕你不来','closer'),
 size:M('小的就好。我这两天在亏。','那我煮点粥','closer','路上饿不饿？','driver'),
 mother:M('你妈上次在窗边举着手机，是拍我吗？','她在跟我视频','phone','她说咱俩长得像','phone2'),
-phone:M('难怪她一个劲儿说，瘦得就剩条缝了。','她每周都这么说','kitchen','上次她也这么说你','phone2'),
+phone:M('难怪她一个劲儿说，瘦得就剩条缝了。','她每周都这么说','kitchen','她说咱俩都瘦','phone2'),
 phone2:D('都是夜里不睡，白天联系不上。挺像的。','那您呢？','driver','我们夜班有群吗','off'),
 
 // 两个古人的夜生活。改写自苏轼《记承天寺夜游》与李白《月下独酌》。
@@ -279,10 +280,10 @@ basin:M('到门口的台阶，洒出去半个月。','难怪你有时是弯的',
 third:D('事先声明，今晚我喝茶。还有，我有名字，不叫影子。','周师傅，敬您','driver','师傅，讲个故事','driver'),
 
 // 司机也有人等
-driver:D('我以前下夜班，闺女都睡了。她给我录过一段报站。','想听','tape','您学一遍？','imitate'),
+driver:D('我以前下夜班，闺女都睡了。她给我录过一段报站。','放来听听','tape','您学一遍？','imitate'),
 imitate:D('「周建国同志，前方到家。下车请带齐……」后面一句我学不像。','听原声','tape','她让您带啥？','dad'),
 tape:R('爸爸，前方到家。请带齐随身物品，还有楼下那两斤橘子。','怎么还派活儿','dad','再放一遍吧','playAgain'),
-playAgain:R('……还有楼下那两斤橘子。爸？我能按这个红的吗？','她按了吗？','red','您放了多少年？','years'),
+playAgain:R('……还有楼下那两斤橘子。爸？我能按这个红的吗？','她按了吗？','red','放了多少年了？','years'),
 red:D('按了。那晚整条街都知道我闺女会按喇叭了。','她现在呢？','years','您后来买橘子没','dad'),
 dad:D('那阵子她刚学会写「橘」。逮谁都让买。','她写对了吗？','orangeNote','现在还买？','years'),
 orangeNote:D('写的「木登」。她妈说是橙子。我说闺女写啥我买啥，一样两斤。','她现在呢？','years','您还买橙子吗','years'),
@@ -294,7 +295,7 @@ white:M('怪不得你剥我这瓣时，全粘到自己那瓣去了。','你别�
 // 下班
 closer:M('我能不能，往你那边挪一点？','这边暖和','warm','我给你让让','scoot'),
 scoot:M('不用空出那么多。中间还够坐一个我呢。','再挪回去一点','warm','借你条尾巴','borrow'),
-warm:M('你知道我最羡慕你们什么吗？','有周末？','shift','有尾巴？','tail2'),
+warm:M('挨这么近，正好问你。猜我最羡慕你们什么？','有周末？','shift','有尾巴？','tail2'),
 tail2:M('那个也羡慕。想走的时候，还能留个尾巴再坐一会儿。','你也想走了吗？','shift','那你羡慕什么？','shift'),
 shift:M('你们能说「我先走了啊」。然后就真有个人回一句「明儿见」。','那你试一下','practice','你几点下班？','finish'),
 practice:M('……我先走了啊。','明儿见！','tomorrow','等下，我送你','finish'),
@@ -312,7 +313,7 @@ gentle:M('你来啦。','嗯，回家','home','嗯，再坐一站','rest'),
 
 // 睡一小觉，车窗变成半年的底片
 lastTalk:M('那我再陪你熬五分钟。你想听谁的？','想听你讲故事','story','周师傅的','driver'),
-rest:R('末班车临时多停一会儿。谁的小被子，借后排用一下。','把围巾盖给她','blanket','我想再聊会儿','lastTalk'),
+rest:R('末班车临时多停一会儿。后排乘客，空调有点凉。','把围巾盖给她','blanket','我想再聊会儿','lastTalk'),
 blanket:M('你别走啊。我就合一下眼皮。','我在这儿','lift','我也眯一下','lift'),
 lift:D('我也歇会儿。手刹拉了，剩下这段让地球开。','它有驾照吗？','license','陪她看星星','orbit'),
 license:D('四十多亿年驾龄，没出过太阳系。就是老绕路。','把钥匙给它','orbit','我还是坐您的车','wake'),
@@ -338,7 +339,7 @@ secret:M('我从第一站就在等你抬头。','把窗推开','last','再靠近
 last:M('阿福。明天你还坐这班车吗？','我给你留座','promise','我周二休息','tue'),
 promise:D('我给你俩作个证。明儿别又说顺路。','挥挥左爪','wave','等她先走','linger'),
 tue:M('那我周二也休息。你家楼下，早点摊，行吗？','要不要葱？','order','我带两个碗','order'),
-order:M('要。明天我想试试，你平常爱吃的那个。','明早见','wave','你先挂','linger'),
+order:M('要。明天我想试试，你平常爱吃的那个。','明早见','wave','你先下车','linger'),
 linger:M('你先走吧。我平常就爱看你们一个一个到家。','我数三下','count','那我回头看你','wave'),
 count:D('一，二……得，三明天再数。','朝她挥手','wave','跟师傅道晚安','wave'),
 wave:R('车门合上了。窗外，有一盏路灯也挥了一下。','第二天晚上','next','再坐一趟','intro'),
@@ -350,51 +351,68 @@ hush:D('行。今天不报站了。','想听她再说一句','finale','从第一
 };
 
 // 一趟车内的回声。再开一局就清空，不存访客数据。
-function sceneFor(key,from){
+function mainScene(key,from,pick){
  if(key==='invite'&&from==='bagSeat')return M('辛苦这位包了。我尽量在它腿麻之前下车。','往里挪一点','seat','替她问票价','fare');
  if(key==='invite'&&from==='shore')return M('那就听这边的。给我留个靠窗的座，行吗？','往里挪一点','seat','替她问票价','fare');
  if(key==='invite'&&from==='exPickup')return M('行。我从这站开始下班。你往里坐点。','往里挪一点','seat','替她问票价','fare');
  if(key==='seat'&&from==='invite')return D('后排那只包坐好了。猫，你的尾巴还在过道上。','尾巴也得挪吗','tail','她要买票吗','fare');
  if(key==='fare'&&from==='invite')return M('不用问，我有月票。名字是我自己填的，姓月。','有效期呢？','expiry','讲讲你的故事','story');
  if(key==='closer'&&from==='elbow')return M('挪过了。现在我坐的是你的尾巴。','拿它垫着吧','warm','我收一点','scoot');
- if(key==='name'&&from==='shy')return M('我知道。你每晚都坐在街角那家店的收银台上。','我在那儿招财','job','你怎么知道的','badge');
- if(key==='job'&&['salary','leave'].includes(from))return C('来之前我得告诉你。今天我又被扣钱了。','讲讲怎么扣的','hand','给她看工伤','wrist');
+ if(key==='name'&&from==='shy')return M('我知道。阿福，街角那家店的招财猫。','我在那儿招财','job','名字怎么知道的','badge');
+
  if(key==='poet'&&['tag','replyPoet'].includes(from))return M('他有一晚倒是没找我。披了件衣服就往外跑。','他干吗去了？','dongpo','他睡不着？','awake');
- if(key==='driver'&&from==='cry')return D('给，两张。上次我闺女发了段录音，我也说是辣的。','想听','tape','您学一遍？','imitate');
- if(key==='driver'&&from==='double')return D('没呢。我闺女老怕我忘了吃饭，给我录了段报站。','想听','tape','您学一遍？','imitate');
- if(key==='driver'&&from==='size')return D('饿。你一说煮粥，我就想起我闺女给我录的那段报站。','想听','tape','您学一遍？','imitate');
+
  if(key==='left'&&from==='shoes')return M('你一擦，师傅就不知道哪站有猫上车了。','讲讲你的故事','story','我饿了，你呢？','supper');
  if(key==='left'&&from==='blush')return M('这张不够。你看西边，还红着一大片呢。','讲讲你的故事','story','我饿了，你呢？','supper');
- if(key==='shoeOff'&&from!=='drive')return M('那俩人鞋都没脱。阿波罗十一号，进门就踩我脸上。','你没挂个鞋柜？','cabinet','疼吗？','pain');
- if(key==='home'&&heard.has('secret'))return D('第三站到了。破例多停三十秒，够你俩把明天约好吧？','把窗推开','last','约她吃早饭','tue');
- if(key==='gentle'&&heard.has('secret'))return M('下回别装睡了。我会以为你不想跟我说话。','下回还坐一起','home','那明早见？','tue');
+
+ if(key==='home'&&heard.has('secret'))return D('第三站早过了。趁我掉头，把明天约好吧。','把窗推开','last','约她吃早饭','tue');
+ if(key==='gentle'&&from==='secret')return M('下回别装睡了。我会以为你不想跟我说话。','下回还坐一起','home','那明早见？','tue');
  if(key==='home'&&heard.has('home'))return D('这次我可真要收车了。来，把明天的事说定。','明天我给她留座','last','约她吃个早饭','tue');
- if(key==='closer'&&heard.has('closer'))return M('又说好只聊五分钟。你看，师傅的茶都换了三泡。','那我送你回去','home','明天再聊？','address');
+ if(key==='closer'&&heard.has('closer')){
+  const [,text]=resolveReply(scenes.closer,replies,key,from,pick);
+  return M(text,'靠一会儿再回家','home','明天也坐一起？','address');
+ }
  if(key==='rest'&&heard.has('rest'))return D('睡一会儿吧。放心，到了我轻轻刹一脚。','把围巾借她','blanket','到站叫她','home');
- if(key==='off'&&heard.has('off'))return M('群消息还在响呢。算了，咱聊点别的。','我带了宵夜','supper','你说个故事','story');
- if(key==='next'&&!heardAny('order','keepsake')&&heard.has('white'))return D('今天有个乘客给你剥了橘子。白丝都挑干净了。','把另一半留给她','saved','往车后头瞧','saved');
+ if(key==='off'&&heard.has('off'))return M('咱俩单开一个。第一条群公告，下班了，谁也别回。','我带了宵夜','supper','你说个故事','story');
+ if(key==='next'&&!heardAny('order','keepsake','rinse','knockCat','typing','mine','now','tomorrow')&&heard.has('white'))return D('今天有个乘客给你剥了橘子。白丝都挑干净了。','把另一半留给她','saved','往车后头瞧','saved');
  if(key==='next'&&!heard.has('order')&&heard.has('keepsake'))return D('车洗过了。后排那扇窗，洗车师傅绕着走的。','瞧瞧我的爪印','saved','往窗上呵口气','saved');
- if(key==='landing'&&heard.has('landingQuiet'))return M('司机听不见了？我被人类上过。','师傅，您先开车','drive','带礼物了吗？','gift');
+ if(key==='landing'&&from==='landingQuiet')return M('那我小点声。我被人类上过。','师傅，您先开车','drive','带礼物了吗？','gift');
  if(key==='wave'&&heard.has('order'))return R('车门合上了。阿福把闹钟往前拨了半个钟头。','第二天清早','next','再坐一趟','intro');
  if(key==='story'&&heard.has('landing'))return M('登月那回说过了。要听听有个诗人半夜不睡觉的事吗？','你讲','poet','说说宵夜吧','supper');
- if(key==='driver'&&heard.has('years'))return D('橘子还有。两位谁再吃一个？','我剥给她吃','orange','留给您闺女吧','closer');
- if(key==='seat'&&heard.has('near'))return D('小心台阶。哎，月亮，你这只脚踩着他尾巴了。','没事，它反应慢','tail','这位有月票吗？','fare');
+ if(key==='driver'&&heard.has('tape')&&from==='lastTalk')return D('再讲我的？刚才那段报站，后来她又给我录了个新版。','放新版的','newTape','我想再听旧的','tape');
+ if(key==='seat'&&['near','return','scold','scold2'].includes(from))return D('小心台阶。哎，月亮，你这只脚踩着他尾巴了。','没事，它反应慢','tail','这位有月票吗？','fare');
  if(key==='rest'&&heard.has('shift'))return R('本车在此多停一会儿。请后排两位乘客慢慢下班。','把围巾给她盖上','blanket','想再聊五分钟','lastTalk');
  if(key==='next'&&heard.has('order'))return D('大清早就碰上了。怎么，二位也来吃早点？','朝摊子望过去','breakfast','周师傅也来一份','breakfast');
+ if(key==='scoot'&&heard.has('elbow'))return M('留一点吧。你一收回去，我这边就凉了。','再挪近点','warm','借你条尾巴','borrow');
+ if(key==='tail'&&heard.has('seat')&&heard.has('near'))return M('我一抬脚，它怎么还跟了过来？','给你掸灰呢','dust','怕你不肯坐','shy');
+ if(key==='saved'&&heard.has('white')&&!heardAny('keepsake','rinse','knockCat','typing','mine','now','tomorrow'))return M('这回我剥的。白的都归我。你往里坐点。','你等了多久？','finale','你也顺路？','finale');
+ if(key==='tail'&&heard.has('invite'))return M('你的尾巴刚才在座位上掸了三遍。','有灰','dust','怕你不肯坐','shy');
+ if(key==='finale'&&from==='saved'&&!heard.has('keepsake')){
+  if(heard.has('rinse'))return M('你说来喝汤。我从家门口就端着碗了。','把碗接过来','quiet','再坐一趟','intro');
+  if(heardAny('knockCat','typing'))return M('几比几？……算了，我也刚好路过你家窗户。','给她开窗','quiet','再坐一趟','intro');
+  if(heardAny('mine','now'))return M('也没一直等。眨眼那几次没等。','陪她坐一会儿','quiet','再坐一趟','intro');
+  if(pick===1)return M('顺啊。我家在天上，往哪边都顺。','陪她坐一会儿','quiet','再坐一趟','intro');
+ }
+ if(key==='quiet'&&from==='finale'&&heard.has('hush'))return R('阿福挪了一点。月亮也挪了一点。谁也没多挪。','听听周师傅的动静','hush','再坐一趟','intro');
+ if(key==='hush'&&heard.has('hush'))return D('……我在呢。你俩不出声，我就假装还没到。','再听她说一句','finale','再坐一趟','intro');
+ if(key==='quiet'&&heard.has('breakfast'))return D('你们慢吃。我把车停远点，省得有人上来点单。','给师傅带个饼','hush','再坐一趟','intro');
+ if(key==='hush'&&heard.has('breakfast'))return D('谢谢。葱多的那面朝里，别给下一班乘客闻见。','听月亮小声说','finale','从第一站开始','intro');
+ if(key==='finale'&&from==='hush'&&heard.has('finale'))return M('不说了。你上回也说是最后一句。','陪她坐一会儿','quiet','再坐一趟','intro');
+ if(key==='finale'&&from==='hush')return M(heard.has('breakfast')?'我昨晚没敢睡。怕一闭眼，就到卖夜宵的点了。':'你往这边坐一点。嗯。现在咱俩只占一扇窗。','陪她坐一会儿','quiet','再坐一趟','intro');
  if(key==='saved'){
   if(heard.has('keepsake'))return M('找着了。昨天这扇窗上有一朵梅花。今天有两朵。','另一朵是谁的？','twoPaws','你等了多久？','finale');
   if(heard.has('rinse'))return M('我带了个小碗。今晚你家喝什么汤？','紫菜蛋花','dinner','你还真来啊','finale');
   if(heard.has('knockCat')||heard.has('typing'))return M('咚。咚咚。阿福，睡了吗？','阿福亦未寝','friend','刚好在看球','finale');
-  if(heardAny('mine','now'))return M('你在站台招手那一下，我看清了。左爪。','今天两只都给你','both','你一直在等？','finale');
-  if(heard.has('shift'))return M('我先走了啊。','明儿见！','backAgain','又要走？','backAgain');
+  if(heardAny('mine','now'))return M('今天隔着一条街就看见你挥左爪了。','今天两只爪都挥','both','你一直在等？','finale');
+  if(heard.has('tomorrow'))return M('咳。昨天那句，我想再试一遍。……我先走了啊。','明儿见！','backAgain','又要走？','backAgain');
  }
- if(key==='trace'&&heard.has('driver'))return D('后排那块玻璃我明天不擦。就说我老花眼了。','谢谢周师傅','closer','请您吃宵夜','supper');
+ if(key==='trace'&&heard.has('driver'))return D('干了也没事。那块玻璃我不擦，一哈气就有了。','谢谢周师傅','closer','请您吃宵夜','supper');
  return scenes[key]
 }
 Object.assign(scenes,{
- borrow:M('借我一晚上，明天就有理由来还了。','明天你也来？','address','那你先收好','warm'),
+ borrow:M('借我一晚上，明天就有理由来还了。','明天在哪儿还？','address','那你先收好','warm'),
  breakfast:M('阿福！给你点好了。一个加蛋，一个也加蛋。','你来多久啦？','early','我来付钱','early'),
- early:D('甭争了。她五点就把钱付了。人家六点半才出摊。','靠窗坐下','quiet','再坐一趟','intro'),
+ early:D('甭争了。她五点就守着摊了。摊主六点半才来。','坐下来吃早饭','quiet','再坐一趟','intro'),
  twoPaws:M('照着你的爪印，一点点呵出来的。像不像？','比我的圆','quiet','再留一朵','both'),
  dinner:M('那我负责把蛋打进去。你负责说「回来啦」。','回来啦','quiet','再坐一趟','intro'),
  friend:M('那就坐到终点吧。今晚咱俩也没什么正事。','好啊','quiet','再坐一趟','intro'),
@@ -403,6 +421,125 @@ Object.assign(scenes,{
 });
 scenes.stopped=C('师傅，您一停车，她也停了。','趁现在打招呼','mist','试试倒着开','race');
 scenes.rewinding=R('本车正在退回一月。请拿好您下半年的记忆。','眯一小会儿','skip','叫醒月亮','wake');
+scenes.newTape=R('爸爸，前方到家。橘子不用买了。来我店里拿。','她开店啦？','years','我也想吃橘子','bag');
+
+// 汇合点先接住上一句，再共用下游选项。两条路来自同一句时按选项分别接话。
+const replies={
+ ear:{mouth:'留那么小个口就够了？我都听见你说「还好她没走」了。'},
+ moon:{brake:'晚了。你家刹车管我叫月亮，声音还挺小。',mouth2:'我也看见了。右边擦掉了，左边还撅着呢。',wait:'十七站。你换了七扇窗，我跟着换了七次角度。',caught:'没用。猫耳朵一竖，影子都打我脸上了。'},
+ wait:{lamp2:'是我。每天顺路，替你应一声。',fridge:'去呀。先顺你这趟车，冰箱那位替我留座。',sky:'那我也不追了。咱俩就说顺路。'},
+ lamp2:{lamp:'那你昨晚进门说「我回来啦」，也是说给尾巴听的？我都回了。'},
+ seat:{lamp:'客人上车了。主人把门口那截尾巴也收一下。',fridge:'夜班的两位，往里坐坐。尾巴也得上车。',welcome:'加班的乘客坐稳了。你那条尾巴还在打卡呢。',again:['接到了。你那条尾巴呢，还在门口等谁？','玻璃擦亮了。你那条尾巴还留在车门外呢。'],brake:'能。后门刚开，尾巴先替她占上座了。谁的？'},
+ off:{expiry:'有。初一休一天。群里还问我怎么没露脸。',phone2:'有啊。我一下班，群里就有人问我睡了没。',round:'还行。绕完一圈刚想下班，群里又有人找我。'},
+ salary:{leave:'太阳发。说是全勤奖得整月都圆。他倒站着说话不腰疼。',expiry:'缺一天扣一天。全勤奖得整月都圆，我一回没拿到。'},
+ job:{tuesday:'周二休。周三一回去就扣钱，说我周二没招财。',admin:'我老板倒是回得快。尤其是通知我扣钱的时候。',ok:'我老板也回过一个「早」。下一条就扣了我五块。',goodnight:'正好。我今天被扣了五块。给你讲完，账就平了。',leave:'……先别来。我今天刚被扣钱，说我招财招得不够精准。',salary:'等会儿，忘说了。我们店也扣钱。我今天刚被扣。'},
+ wrist:{family:'行，远房亲戚先帮你看看。右爪怎么还一下一下的？',couple:'师傅看路了。你右爪怎么还在跟他招手？',after:'这惯性够大的。右爪到现在还在动。',bonus:'得先验伤。右爪怎么一下一下的？',praise:'那你让右爪也保密。它还在那儿招呢。'},
+ left:{tide:'头一次跟猫打招呼。海那边力气没收住。'},
+ story:{family:'见过俩特别不客气的。你听过他俩来我家的故事吗？',fare:'送。月票背面那两个脚印，你知道怎么来的吗？'},
+ shoeOff:{shoe:'咚。阿波罗十一号那两位，连鞋都没脱。',fuel:'一脚一个坑。阿波罗十一号那俩，进门连鞋都没脱。'},
+ prints:{sneeze:'在呢。阿尔德林留了一脚，自己还拍了张照片。',fuel:'一串脚印。阿尔德林还给其中一个拍了张照片。',sample:'留了一串鞋印。阿尔德林还给我拍了张照片。'},
+ paw:{sneeze:'能。静海那边怕吵，来我这边踩朵梅花。',fur:'没嫌。毛会飘走。留个爪印吧。',soil:'礼物就要一朵梅花。你抬一下爪子。',soil2:'一枚猫爪印。五个肉垫，一个都别少。',prints:'想。鞋印看了五十多年了，想换朵梅花。'},
+ supper:{feeding:'那先闻闻你袋子里这份。没葱吧？',trace:'师傅那份我替他闻闻。你袋子里装的什么呀？'},
+ kitchen:{spicy:'谢谢。灯再暗一点，就像楼下那家厨房。吵着架，蛋还打了俩。',cry:'看左边那家厨房。两个人吵着架，往锅里打蛋，打了俩。',morning:'隔壁有锅。天天吵着分家，往锅里打蛋，还是打俩。',microwave:'我天天趴人家厨房窗上看。两口子吵架，鸡蛋照样打俩。',phone:'她要是看见你家厨房，准得问你，怎么就煎一个蛋。'},
+ bowl:{windowSeat:['以前还有只橘猫嚼得比我响。它搬走了，碗没带。','以前同屋那只橘猫挺能聊的。现在就剩它的碗了。'],basin:'我家有只大碗。以前同屋的橘猫搬走，留下的。'},
+ rinse:{soup:'难怪你跟它说话。明天旁边再放个小碗，给我。'},
+ typing:{ball:'会。我连「没睡」都打好了。昨晚等你敲窗，等到天亮。',knock2:'我知道。昨晚想叫你，又怕你真起来找球赛。'},
+ cup:{period:'喝一口就弯了。上回李白请我，连影子都算上，凑了仨。',fastDoor:'有酒啊？上次李白请我，连影子都拉来凑了仨。'},
+ third:{basin:'这回换个不漏的杯子。我喝茶。还有，我叫周建国，不叫影子。'},
+ driver:{ball:'她说信。后来给我录了段报站，特意没报比分。',trace:'我闺女也这么夸过我。夸完给我录了段报站。',cry:'纸在手套箱里。别碰红的，碰了就放我闺女录的报站。',double:'吃过了。我闺女录了段报站，一到饭点我就放。',size:'饿了。你一说吃的，我就想起闺女给我录的报站。',phone2:'我闺女找不着我，干脆给我录了段报站。天天能听见她。',third:['茶我收下了。回个礼，给你俩听段我闺女录的报站。','讲我闺女吧。她小时候给我录过一段报站。']},
+ dad:{imitate:'两斤橘子。她那会儿刚学写「橘」，逮谁都让买。',red:'买了。她那阵子刚学写「橘」，逮谁都让买。'},
+ years:{playAgain:'快二十年了。现在她自己开水果店。去一回收我一回全款。',dad:'买。现在去她开的水果店买。一分都没少收。',orangeNote:['开水果店了。每次去，还是收我全款。','买啊。现在去她店里买，橙子橘子都收全款。']},
+ bag:{years:['亲的。收两斤的钱往袋里塞，拎回家得换只手。','拿，挑个大的。她收两斤的钱，给我塞了半棵树。'],newTape:'自己拿。她说给我装两斤。我得两只手换着拎。'},
+ orange:{bag:['拎得动吗？哎，还腾得出手剥橘子。我最怕撕那些白的。','吃。你剥得真干净。我最怕撕那些白的。']},
+ closer:{
+  moonJob:'包。今晚先借我半个座，明天给你腾半边天。',couple:'你也往这边挪？我还以为是车在拐弯。',blush:'那我坐过来一点。你这边看，应该没那么红。',jealous:['别闭嘴。坐过来一点，我想听小声的。','那咱俩挨着坐。不给他留地方。'],
+  sample:'好。今晚先借我半个座，试住一下。',paw:'明晚。今晚我能先坐你这儿吗？',keepsake:'那我也还坐这儿。能再挨近点吗？',trace:'师傅答应了。咱俩得挤一挤，给爪印留个位。',receipt:'从你第一次排队。能挪近点说吗，后面有个司机在听。',microwave:'好。你先挪点地方，我给你比划一下怎么翻。',soup:'来。先让我坐近点，闻闻你身上是哪种汤。',rinse:'我都坐你旁边了。再近点你就信了？',size:'粥得熬好一会儿。等粥的时候，咱俩挨着坐行吗？',
+  fastDoor:'没走。刚想问，能不能再坐近一点？',typing:'咚。咚咚。里面那位，能给我留半个座吗？',dots:'嗯。还有半句，得坐近点说。',period:'那我过来了。给我留半个座。',orange:'慢点撕。坐近点，我好接着。',white:['行。我坐你旁边，朝同一个方向看。','那我也乐意。再坐近一点行吗？']
+ },
+ scoot:{closer:'哎，别让那么多。中间又能坐下一个我了。'},
+ shift:{tail2:['还不想。我羡慕你们一说「我先走了啊」，就有人回「明儿见」。','你们能说「我先走了啊」。就真有人回一句「明儿见」。']},
+ finish:{shift:'最后一盏灯熄了就下班。你家那盏，今晚能早点关吗？',practice:'那你等我一会儿。我也想准点下班一次。',tomorrow:['听清了。阿福，听完这句我就想下班了。','来。明天也来。我正愁下班没人接。']},
+ address:{closer:'好。明天你来接我，我要不要假装很意外？',mirror:'第三站。你来接我，我要不要装得很意外？',road:['报纸背面有站名。第三站。你来接我，我装意外吗？','第三站往上。你来接我时，我要不要假装很意外？'],borrow:'第三站还。你来接我，我要不要假装很意外？',wakeReply:'来。假如你在站台上等我，我要不要装得很意外？'},
+ gentle:{act:['那我小声点。……你来啦。','……你来啦。']},
+ wake:{winter:'请半天就好。咦，我睡了多久？怎么醒来你还在这儿？'},
+ secret:{over:['叫醒你，你就下车了。我从第一站就等你抬头。','我啊。从第一站就在等你抬头。']},
+ tue:{home:'好啊。明早你家楼下，早点摊见？',gentle:'明早见。你家楼下那个早点摊，行吗？'},
+ order:{tue:['要。我的放葱。你那份，我会跟老板说。','带吧。一个装豆浆，另一个扣上。咱俩走慢点也不凉。']},
+ backAgain:{saved:['就是这句。我在楼下练了半天，想再听你说一遍。','不走。昨天回去路上，就想再听你说一遍「明儿见」。']},
+ both:{twoPaws:'再往边上印一点。明天咱俩就得换扇窗坐了。'},
+ early:{breakfast:['她五点就来了。摊主六点半才来，还以为她是来接班的。','付过了。她五点就来了，连摊主的早饭都请了。']},
+ quiet:{dinner:'哎，回来啦。……平时都是我自己说两遍。',twoPaws:'你的那朵圆，留着。师傅，今天我俩都坐到终点。',backAgain:'师傅，今天先开慢点。明儿见已经说完了。'}
+};
+function resolveReply(line,table,key,from,pick){
+ const text=table[key]?.[from];
+ if(text===undefined)return line;
+ return [line[0],Array.isArray(text)?text[pick??0]:text,line[2]];
+}
+function sceneFor(key,from,pick){
+ const line=mainScene(key,from,pick);
+ return line===scenes[key]?resolveReply(line,replies,key,from,pick):line
+}
+
+</script>
+<script>
+// 行车操作只更新位置、方向、停靠和控件。插曲只接收已经发生的事件。
+function month(){
+ const title='地球 · '+(1+Math.round(trip.p*6))+'月';
+ if($('speed').textContent!==title)$('speed').textContent=title;
+ const label=pause&&trip.p===0?'去七月':pause&&trip.p===1?'回一月':dir>0?'倒着开':'正向开';
+ if($('reverse').textContent!==label)$('reverse').textContent=label
+}
+
+function driveSeason(direction){
+ const target=direction>0?1:0;
+ if(trip.p===target){
+  // 转场期间连点折返，或手动拖到终点后再选同一目的地。
+  pause=true;dir=-direction;arrival=target?'arrive':trip.met?'winter':'';
+ }else{
+  arrival='';dir=direction;pause=false;
+  if(reduced.matches)travel(target)
+ }
+ sync();draw()
+}
+function driveStatus(){
+ if(pause)return dir<0?'倒挡待发':'已停靠';
+ return dir<0?'反向行驶':'行驶中'
+}
+function sync(){
+ mix.levels();
+ $('reverse').disabled=$('halt').disabled=!!bit?.dark;
+ $('halt').dataset.paused=String(pause);
+ $('halt').textContent=pause?'开车':'停车';
+ if(trip.on){month();$('hint').textContent='地球代班';return}
+ $('reverse').textContent=dir<0?'正向开':'倒着开';
+ const shopping=bit?.store&&!bit.returned&&!bit.runner;
+ $('speed').textContent=bit?.dark?'停电了':shopping&&dir>0?'买烟中':driveStatus();
+ $('hint').textContent=bit?(bit.runner?'司机在跑':''):moonMode==='near'?'路边临停':moonMode==='seat'?'后排靠窗':'夜班车'
+}
+function reverse(){
+ if(bit?.dark)return;
+ mix.effect('reverse');
+ if(trip.on){
+  if(pause&&trip.p>0&&trip.p<1){dir=-dir;sync();draw();return}
+  driveSeason(pause?(trip.p===0?1:-1):-dir);return
+ }
+ visit=false;fast=0;dir=-dir;
+ if(bit)bit.dir=dir;
+ else if(canInterrupt()&&++ride.reversals>=3)ride.reverseReady=true;
+ sync();draw()
+}
+function toggle(){
+ if(bit?.dark)return;
+ if(trip.on&&pause){driveSeason(dir);return}
+ pause=!pause;
+ if(!bit&&stage==='intro')ride.manualStop=pause;
+ if(bit)bit.stopped=pause;
+ mix.effect(pause?'stop':'reverse');
+ sync();draw();
+ if(!pause&&bit?.store)onStoreDepart()
+}
+document.getElementById('reverse').onclick=reverse;
+document.getElementById('halt').onclick=toggle;
 
 </script>
 <script>
@@ -438,7 +575,7 @@ const gags={
  waiting:C('我在等下面的选项出来。','我也是','inSync','那我就不选','sulk'),
  inSync:M('等了半天，你就选了个「我也是」。','我也是','same','右边那个也不错','bothBad'),
  same:C('我也是。','我也是','echo','我也是','echo'),
- echo:D('我也是。','您什么时候回来的','receipt','谁给您写的？','receipt'),
+ echo:D('我也是。','师傅，烟呢？','receipt','买着了吗？','receipt'),
  bothBad:C('我想说的那句，刚才没给我。','你想说什么？','forgot','算了','@back'),
  forgot:C('忘了。','等它再出来','@back','看师傅买了啥','receipt'),
  sulk:M('你已经选了「不选」。','撤销不选','undo','行吧','@back'),
@@ -446,7 +583,7 @@ const gags={
  ignored:C('下面那位是不是嫌咱俩给的选项少？','是','noMore','是','noMore'),
  noMore:M('那就把两个都给他。','两个','@back','都给他','@back'),
  receipt:D('没买烟。收银员问我有没有会员，我说没有。她说下一位。','您排回去啊','queue','您抽我的','catnip'),
- queue:D('排过了。第二回说有，她叫我报手机号。','您没手机？','number','您再去一趟','@shop'),
+ queue:D('排过了。第二回说有，她叫我报手机号。','您怎么不报？','number','您再去一趟','@shop'),
  number:D('我一报，车上就得给我打六个星号。','******','@back','那就走吧','@back'),
  catnip:D('你这袋上写的是猫薄荷。','您还识字啊','@back','那是给猫的烟','@back'),
  hijack:C('师傅还没上来。','踩一脚油门','run','那谁在开车？','wheel'),
@@ -468,7 +605,7 @@ const gags={
  report:R('投诉已转接当班负责人。','等接通','boss','匿名投诉','anon'),
  boss:D('喂，您好。是我。','我要投诉你','fine','转上级','above'),
  anon:D('放心，后排那只戴红围巾的黑猫。我们替您保密。','我没戴围巾','lie','我要转上级','above'),
- lie:D('那就更好查了。全车就你没戴。','罚他','fine','把月亮请回来','relight'),
+ lie:D('好。请没戴围巾的乘客，把脖子上那条红的收一收。','罚他','fine','把月亮请回来','relight'),
  above:D('上级？','嗯，最高那个','skyBoss','你自己处理吧','fine'),
  skyBoss:M('喂。','我投诉司机','verdict','我投诉月亮','hold'),
  verdict:M('受理了。罚他明天继续上班。','太重了吧','appeal','这还差不多','relight'),
@@ -476,7 +613,7 @@ const gags={
  hold:M('行。我去叫我领导。','太阳来了？','sun','算了算了','relight'),
  sun:D('别。太阳一来我就得开早班了。','赶紧撤诉','relight','罚他开早班','verdict'),
  fine:D('处理完了。我给自己打了个嘴巴，隔着玻璃你没听见。','开灯让我验伤','relight','不开也挺好','@empty'),
- relight:M('先把那根手指头拿远一点。','好，拿走了','@light','用另一只手点','otherHand'),
+ relight:M('开灯可以。先把戳我那根手指头拿远点。','好，拿走了','@light','用另一只手点','otherHand'),
  otherHand:M('……我照得见你两只手。','接通电源','@light','实在不行就黑着','@empty'),
  light:D('灯是亮了。谁能解释一下，里程表怎么多了两公里？','电表跑的','@back','刚刚有人推车','@back'),
  darkAgain:D('这回我没骂。麻烦把录音往前倒五秒。','还是举报','report','你进步了','sleep'),
@@ -493,14 +630,14 @@ const gags={
  vote:R('八只猫同时把爪子搭在了阿福肩上。','我就知道','@back','全车辞职','quit'),
  quit:M('八份辞职信。八个签名都写着「阿福」。','先收起来','@back','给我也来一份','@back'),
  reverse:D('别再来回倒了。上回那碗面，我已经路过它四次了。','它还热吗？','noodle','再倒一下','backward'),
- noodle:D('我没吃。刚才亲眼看着老板把它揉回了面粉。','接着倒','backward','正着开吧','@back'),
+ noodle:D('凉了。刚才亲眼看着老板把它揉回了面粉。','接着倒','backward','正着开吧','@back'),
  backward:M('？吗得懂看你','。懂得看','mirror','倒回去！','@back'),
  mirror:D('行，你俩坐好。我要把离婚证倒成结婚证了。','快停！','@back','还能再往前吗','birth'),
  birth:D('不能。再往前我还没考驾照。','那算了','@back','把车摆正','@back'),
- glass:D('师傅请问，您把整条街来回搓，是哪块没洗干净？','这块玻璃','rag','我想把楼搓掉','erase'),
+ glass:D('后排那位，您把整条街来回搓，是哪块没洗干净？','这块玻璃','rag','我想把楼搓掉','erase'),
  rag:M('擦里面没用，那个白印子在外面。','你擦一下','lip','是什么？','lip'),
  lip:M('是我刚才靠得太近，蹭了点粉。','我还以为是雾','@back','再蹭一次','@back'),
- erase:D('行。楼没了。房贷还在。','那还是搓回来吧','@back','谁干的？','rag'),
+ erase:D('行。楼没了。房贷还在。','那还是搓回来吧','@back','还有个白印','rag'),
  // 车窗的另一侧
  watcher:C('你说，我们聊了这么久，有人看吗？','往外看一眼','seen','别往外看','seen'),
  seen:M('有。坐了十分钟，一次票都没买。','他坐哪儿？','where','他怎么不说话？','reply'),
@@ -533,14 +670,30 @@ const gags={
  spare:D('你那八位朋友呢？','去上班了','overtime','没来','overtime'),
  overtime:D('那怎么我这儿还有八张请假条。','留着垫桌脚','@back','快扔了','@back'),
  ticket:D('刚才那个电话回过来了。他说他找月亮。','她在呢','item','就说她下班了','@back'),
- item:M('别接。每次都说找我，接起来就问海水涨了没。','把手机扣过去','@back','让他自己看','@back'),
+ item:M('你问他这回是找我，还是又想问几点涨潮。','把手机扣过去','@back','让他自己看','@back'),
  empty:D('到了。','猫下车','@catOut','月亮下车','@moonOut'),
  catOut:R('门关上了。刚才那只猫下了车。','接着开','@coast','倒回去看看','@fetch'),
  moonOut:R('月亮从前门下去了。司机伸手关了前门。','接着开','@coast','倒回去看看','@fetch'),
- fetch:D('你找哪位？','没事，走吧','@coast','让他们上来吧','@back'),
+ fetch:D('你找哪位？','没事，走吧','@coast','让那位上车吧','@back'),
  coast:R('',' ','@back',' ','@back')
 };
 
+const sideReplies={
+ receipt:{run:'呼……没买到烟。收银员问有没有会员，我说没有。她说下一位。',wheel:'飞蛾比你俩靠谱。没买着。问有没有会员，我说没有。她说下一位。',wings:'总算追上了。店里问有没有会员，我说没有。她说下一位。'},
+ fine:{appeal:'撤晚了。嘴巴我已经打完了。车上能报工伤吗？'},
+ verdict:{sun:'准了。罚他开早班，顺便送太阳上班。'},
+ relight:{knock:'查一下也行。先把电表上那根手指拿开。',signal:'直走可以。先让挡在我脸上的那根手指让让。',appeal:'那就明天。今天先把手指拿远点，我给他照路。'},
+ eyes:{signal:'他看不见。我看得见。还打算演多久？'},
+ work:{meow:'八声，外加一只装聋的。明天谁替阿福上班？',pants:'行，裤子的事先放放。明天谁替阿福上班？',loud:'那就它？明天谁替阿福上班，举个爪。'},
+ swap:{insist:['行，不换。你再看看，刚才按的是哪个？','换好了。你再看看，刚才按的是哪个？']},
+ later2:{later:['你那边，有厕所吗？','不借钱。你那边有厕所吗？']},
+ toilet:{later2:['算了。隔着屏幕也过不去。','那你比我能忍。']},
+ finger:{memory:['我知道。上回那张处分还贴着，防患于未然。','记得。我的处分还在公示。']},
+ overtime:{spare:['那怎么我这儿还有八张请假条。','怪不得。请假条倒是八张都来了。']},
+ end:{touch:['嗯。','刚才有。你等了一下。']},
+ turn:{where:'……咱仨一扭头，他也在看我。'}
+};
+function detourLine(key,from,pick){return resolveReply(gags[key],sideReplies,key,from,pick)}
 // 看最后一次选择，保留刚聊过的人和事。
 const dateExits={casual:'unasked',labour:'hangup',switchboard:'hangup',askEarth:'hangup',equator:'hangup',sea:'seamail',beep:'unsent',spin:'whyAsk',sick:'air'};
 let bit=null;
@@ -548,7 +701,7 @@ const house={ms:0,tick:performance.now(),hidden:0,due:[],clock:0,back:false,ack:
 const ride={};
 function newRide(){
  if(['watcher','later','long'].includes(ride.pending))house.due.unshift(ride.pending);
- Object.assign(ride,{pending:null,moon:0,cat:0,reversals:0,swipes:0,side:-1,run:0,decisions:0,seen:new Set(),later:[],touch:house.ms,background:false});
+ Object.assign(ride,{pending:null,moon:0,cat:0,reversals:0,manualStop:false,glassReady:false,reverseReady:false,swipes:0,side:-1,run:0,decisions:0,seen:new Set(),later:[],touch:house.ms,background:false});
  bit=null;delete document.body.dataset.bit
 }
 newRide();
@@ -577,7 +730,7 @@ function startBit(k,source=''){
  bit={origin:k,key:k,source,age:0,elapsed:0,stopped:pause,dir,trip:trip.on,store:false,dark:false,absent:'',runner:false,stamp:house.ms};
  if(k==='shop'){bit.store=true;pause=true;bit.preMoon=moonMode;moonMode='seat'}
  if(k==='dark'||k==='darkAgain'){bit.dark=true;pause=true;mix.effect('stop',.7)}
- if(k==='reverse'){dir=-dir;bit.dir=dir}
+ ride.glassReady=ride.reverseReady=false;ride.reversals=0;
  if(trip.on)pause=true;
  ride.seen.add(k);stepBit(k)
 }
@@ -600,9 +753,9 @@ function finishBit(reset=false){
  if(stoppedHere){say('stopped');return}
  showLines(current)
 }
-function bitAction(to){
+function bitAction(to,pick){
  if(!bit)return;
- if(to[0]!=='@'){stepBit(to);return}
+ if(to[0]!=='@'){stepBit(to,pick);return}
  const key=to.slice(1);
  if(key==='back'){finishBit();return}
  if(key==='landing'){finishBit(true);moonMode='seat';heard.add('landing');go('shoeOff');return}
@@ -613,17 +766,18 @@ function bitAction(to){
  if(key==='fetch'){pause=false;dir=-1}
  if(key==='light'){bit.dark=false;mix.effect('moon',.65)}
  if(key==='catOut'||key==='moonOut'){bit.absent=key;pause=true;mix.effect('stop')}
- stepBit(key)
+ stepBit(key,pick)
 }
 const faces=new Set(['watcher','seen','turn','where','reply','hello','touch','snub','oneway','square','agree','blank']);
-function stepBit(key){
+function stepBit(key,pick){
  if(!bit)return;
+ const from=bit.key;
  bit.age=0;bit.key=key;
  document.body.dataset.bit=key;
  if(key==='report')bit.report=true;
  if(key==='phone')bit.called=true;
  if(bit.dark)bit.darkFell=true;
- if(key==='run'||key==='hijack'){bit.runner=true;pause=false;dir=1}
+ if(key==='run'||key==='hijack'){bit.runner=true;pause=false}
  if(key==='receipt'||key==='echo'){bit.runner=false;bit.returned=true;pause=true}
  if(key==='eyes')bit.shut=2;
  if(key==='wink')bit.shut=1;
@@ -631,7 +785,7 @@ function stepBit(key){
  if(key==='cats')mix.effect('cat');
  if(key==='shop')mix.effect('stop');
  if(key==='phone'||key==='touch'||key==='turn')mix.effect('moon',.45);
- const [i,t,opts]=gags[key];
+ const [i,t,opts]=detourLine(key,from,pick);
  if(key==='coast'||(key==='shop'&&!bit.ready)){
    caption(i,t);$('opts').replaceChildren()
  }else{
@@ -645,24 +799,16 @@ function bitOptions(key,opts){
  return opts.map(([label,to],j)=>[label,()=>{
      if(bit?.key!==key)return;
      if(key==='pick')bit.index=j;
-     if(bit.origin==='reverse'&&to==='@back'&&['正着开吧','把车摆正','倒回去！'].includes(label))bit.dir=1;
+     if(bit.origin==='reverse'&&to==='@back'&&((key==='noodle'||key==='birth'||key==='backward')&&j===1))bit.dir=1;
      if(key==='mirror'&&j===0)bit.stopped=true;
-     bitAction(to)
+     bitAction(to,j)
    }])
-}
-function bitControls(){
- $('reverse').disabled=$('halt').disabled=bit.dark;
- $('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
- $('reverse').textContent=dir<0?'正向开':'倒着开';
- $('speed').textContent=bit.dark?'停电了':bit.store&&!bit.returned&&!bit.runner?'买烟中':pause?'已停靠':dir<0?'反向行驶':'行驶中';
- $('hint').textContent=bit.runner?'司机在跑':'';
 }
 function bitHandle(action,x,y){
  if(!bit)return false;
  const k=bit.key;
  if(k==='coast'){
-  if(action==='halt'){pause=!pause;sync()}
-  else if(action==='reverse')bitAction('@fetch');
+  if(dir<0)bitAction('@fetch');
   else finishBit();
   return true
  }
@@ -673,12 +819,6 @@ function bitHandle(action,x,y){
  }
  if(k==='warning'&&action==='moon'){bitAction('@dark');return true}
  if(bit.store&&!bit.returned){
-   if(action==='halt'||action==='reverse'){
-    if(bit.runner&&action==='halt')stepBit('receipt');
-    else if(bit.runner){dir=-dir;sync()}
-    else{stepBit('hijack');if(action==='reverse'){dir=-1;sync()}}
-    return true
-   }
    if(k==='waiting'&&bit.age>=9000&&action==='cat'){stepBit('ignored');return true}
    if(k==='shop'||k==='awkward'){
     if(action==='cat'||action==='moon')mix.effect(action,.36);
@@ -690,18 +830,15 @@ function bitHandle(action,x,y){
  }
  if(bit.origin==='cats'&&action==='tap'){
    const id=kittenAt(x,y);
-   if(id>=0){bit.index=id;paw=1;mix.effect('cat');stepBit(k==='work'?'vote':'shy');return true}
+   if(id>=0){bit.index=id;paw=1;mix.effect('cat');if(k==='work')stepBit('vote');else if(k==='meow')stepBit('shy');else if(k==='cats'||k==='nine')stepBit('pick');else draw();return true}
  }
  if(k==='hello'&&(action==='moon'||action==='cat')){stepBit(action==='moon'?'touch':'wrong');return true}
  if(k==='phone'&&action==='tap'){stepBit('human');return true}
  if(faces.has(k)&&(action==='moon'||action==='cat')){stepBit('touch');return true}
- if(bit.origin==='reverse'&&action==='reverse'){bit.dir=dir=-dir;stepBit(k==='backward'?'mirror':'backward');return true}
  if(action==='moon'||action==='cat'){
   if(action==='moon'){blink=.5;mix.effect('moon',.3)}else{paw=1.1;mix.effect('cat',.4)}
   draw();return true
  }
- if(action==='halt'){bit.stopped=pause=!pause;sync();return true}
- if(action==='reverse'){bit.dir=dir=-dir;sync();return true}
  if(action==='driver'&&bit.store){stepBit('receipt');return true}
  return true
 }
@@ -733,13 +870,24 @@ function bitTime(){
  if(next){ride.pending=next;sync();draw()}
 }
 function chooseMain(to,j){
- if(arrival){const destination=arrival;arrival="";if(to!=="wake"&&to!=="seat"&&to!=="return"){say(destination);draw();return}}
+ if(arrival){
+  const destination=arrival;arrival='';
+  if((destination==='gone'&&['gas','gone'].includes(to))||
+     (destination!=='gone'&&['peek','skip'].includes(to))){say(destination);draw();return}
+ }
  ride.touch=house.ms;ride.decisions++;
  ride.run=ride.side===j?ride.run+1:1;ride.side=j;
- ride.moon=ride.cat=ride.swipes=0;
- if(ride.pending&&canInterrupt()){const key=ride.pending;ride.pending=null;startBit(key);bit.next=()=>to==='date'?startBit('date','ask'):go(to);return}
+ ride.moon=ride.cat=ride.swipes=ride.reversals=0;ride.glassReady=ride.reverseReady=false;
+ if(ride.pending&&canInterrupt()&&to!=='intro'){
+  const key=ride.pending,chosen=current[2][j][0];ride.pending=null;startBit(key);
+  bit.next=()=>{
+   if(to==='date')startBit('date','ask');else go(to,j);
+   // 插曲过后，把玩家刚才选的话轻轻带回来。
+   if($('who').textContent.length+chosen.length<=14)$('who').textContent+=' ·「'+chosen+'」';
+  };return
+ }
  if(to==='date'){startBit('date','ask');return}
- go(to)
+ go(to,j)
 }
 // 风景不替乘客选台词。计时插曲也只在主动选对白时接入。
 function tapScene(x,y){
@@ -827,6 +975,10 @@ function darkCity(){
   const x=catx+(i?7:-7);glow(x,caty-4,10,'#ffd37759');r(x-2,caty-6,5,4,'#ffdd79');r(x,caty-6,2,4,'#251733')
  }
  if(bit.key==='skyBoss'||bit.key==='hold'||bit.key==='verdict')for(let j of [-1,1])r(mx+7*j,my,4,1,'#fff1c2')
+}
+
+function onStoreDepart(){
+ if(bit?.store&&!bit.returned&&!bit.runner)stepBit('hijack')
 }
 
 </script>
@@ -953,7 +1105,6 @@ function nightSky(){
  r(x,y,rand(j+33)*26+7,1,'#94b4da90');r(x+6,y-2,rand(j+10)*18+3,2,'#96a4cc6e')}
  c.restore()
 }
-function month(){let m=1+Math.round(trip.p*6);let t='地球 · '+m+'月';if($('speed').textContent!==t)$('speed').textContent=t;const label=trip.p===0?'去七月':trip.p===1?'回一月':dir>0?'倒着开':'正向开';if($('reverse').textContent!==label)$('reverse').textContent=label}
 let arrival='';
 function travel(n){
  const was=trip.p;trip.p=limit(n);month();
@@ -963,8 +1114,8 @@ function travel(n){
  }
 }
 function moveSeason(direction){
- arrival='';dir=direction;pause=false;sync();say('moving');
- if(direction<0)say('rewinding');if(reduced.matches)travel(direction>0?1:0);draw()
+ driveSeason(direction);
+ say(direction>0?'moving':'rewinding')
 }
 function touchSky(x,y){
  const [sx,sy]=starPos();
@@ -1199,7 +1350,7 @@ else if(i===0){
 else {for(let j=0;j<7;j++)r(10+j*4,23-(j*7%11),2,3+(j*7%11)*2,'#9ceede')}
 c=ctx;
 }
-function caption(i,t){$('who').textContent=roles[i];$('say').textContent=t;paintRole(i);let box=$('caption');box.classList.remove('fade');void box.offsetWidth;box.classList.add('fade')}
+function caption(i,t){$('avatar').dataset.actor=i;$('who').textContent=roles[i];$('say').textContent=t;paintRole(i);let box=$('caption');box.classList.remove('fade');void box.offsetWidth;box.classList.add('fade')}
 function showLines([i,t,options]){
  caption(i,t);setOptions(options)
 }
@@ -1211,28 +1362,16 @@ function setOptions(options){
  })
 }
 let current;
-function say(key){
+function say(key,pick){
  const from=stage;
- stage=key;mix.levels();current=sceneFor(key,from);heard.add(key);showLines(current);
+ stage=key;mix.levels();current=sceneFor(key,from,pick);heard.add(key);showLines(current);
 }
 function aside(i,text,again,label){
  showLines([i,text,[['刚才说到哪儿了？',()=>showLines(current)],[label,again]]])
 }
-function sync(){mix.levels();if(bit){bitControls();return}
-$('halt').disabled=$('reverse').disabled=false;
-if(trip.on){
- month();
- $('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
- $('hint').textContent='地球代班';return
-}
-$('speed').textContent=pause?'已停靠':dir>0?'行驶中':'反向行驶';
-$('reverse').textContent=dir>0?'倒着开':'正向开';
-$('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
-$('hint').textContent=moonMode==='near'?'路边临停':moonMode==='seat'?'后排靠窗':'夜班车'
-}
-function go(key){
+function go(key,pick){
 if(key==='intro'){finishBit(true);newRide();trip.light=0;trip.remember=0;trip.shoot=[];anchor=0}
-if(visit&&key!=='return'&&key!=='intro'){
+if((visit||(moonMode==='near'&&away&&stage==='return'))&&key!=='return'&&key!=='intro'){
  view=anchor;fast=0;visit=false;away=false;pause=true;
 }
 arrival='';
@@ -1241,7 +1380,7 @@ if(key==='orbit'){
  dir=1;pause=true;visit=false;mix.effect('moon');sync();say('orbit');draw();return
 }
 if(key==='forward'||key==='rewind'){mix.effect('reverse',.5);moveSeason(key==='forward'?1:-1);return}
-if(key==='skip'){travel(dir>0?1:0);if(arrival){say(arrival);arrival=''}draw();return}
+if(key==='skip'){if(pause&&(trip.p===0&&trip.met||trip.p===1))arrival=trip.p?'arrive':'winter';else travel(dir>0?1:0);if(arrival){say(arrival);arrival=''}draw();return}
 if(trip.on&&['wake','home','intro'].includes(key)){
  trip.on=false;trip.shoot=[];trip.remember=0;dir=1;pause=reduced.matches;
  if(reduced.matches||key==='intro')trip.light=0;
@@ -1253,14 +1392,14 @@ else if(key==='rest')mix.effect('cat',.66);
 else mix.effect('reverse',.25);
 if(key==='race'){dir=-1;pause=false;fast=1;key='back'}
 if(key==='intro'){heard.clear();catClick=moonClick=0;view=0;blink=paw=driverTaps=0;closeUp=false;moonMode='sky';away=false;dir=1;fast=0;pause=matchMedia('(prefers-reduced-motion: reduce)').matches}
-if(key==='check'){dir=-dir;pause=false;fast=1.6}
+if(key==='check'){pause=false;fast=1.6}
 if(key==='gas'){pause=false;fast=4;sync();current=D('我就松了一下刹车。','往后看','gone','赶紧停下','return');showLines(current);return}
 if(key==='gone'){view=anchor+dir*(W+50)/.92;away=true;pause=true}
 if(key==='near'){moonMode='near';fast=0;anchor=view;away=false;pause=true}
 if(key==='return'){dir=view>anchor?-1:1;view=anchor-dir*Math.min(Math.abs(view-anchor),W);pause=false;visit=true;away=true;fast=3}
 if(['mine','now','wave','both','paw','keepsake','twoPaws'].includes(key))paw=1.6;
 if(['warm','rest','quiet','breakfast','hush'].includes(key))closeUp=true;
-if(['seat','saved','breakfast','quiet','hush'].includes(key)){dir=1;closeUp=key!=='seat'}
+if(['seat','saved','breakfast','quiet','hush'].includes(key)){if(key!=='seat')dir=1;closeUp=key!=='seat'}
 if(['seat','fare','rest','saved','breakfast','quiet','hush'].includes(key)){
  if(moonMode==='near'||key==='saved'||key==='breakfast')pause=reduced.matches;
  moonMode='seat';fast=0;visit=false
@@ -1270,20 +1409,11 @@ if(['moon','sky','last','next'].includes(key)){
  moonMode='sky';visit=false;away=false
 }
 if(key!=='return')visit=false;
-say(key);sync();draw()
+say(key,pick);sync();draw()
 }
-function reverse(){
- if(bitHandle('reverse'))return;
- if(!trip.on&&canInterrupt()&&++ride.reversals>=3){startBit('reverse');return}
- if(trip.on){mix.effect('reverse');moveSeason(trip.p<=0?1:trip.p>=1?-1:-dir);return}
- mix.effect('reverse');visit=false;dir=-dir;sync();if(stage==='intro')say('back');draw()
-}
-function toggle(){
- if(bitHandle('halt'))return;
- if(!ride.seen.has('shop')&&canInterrupt()&&!pause){startBit('shop');return}
- if(trip.on&&pause){moveSeason(dir);return}
- pause=!pause;mix.effect(pause?'stop':'reverse');sync();
- if(pause&&stage==='intro')say('stopped')
+function takeRideAside(){
+ if(!canInterrupt()||(!ride.reverseReady&&!ride.glassReady))return false;
+ startBit(ride.reverseReady?'reverse':'glass');return true
 }
 let catClick=0,moonClick=0;
 function pokeMoon(){
@@ -1297,7 +1427,7 @@ function pokeMoon(){
   }
  }
  mix.effect('moon');blink=.58;still=1;
- if(moonMode==='sky'&&['intro','stopped','back','far','check','caught','mist'].includes(stage)){say('moon');draw();return}
+ if(moonMode==='sky'&&['intro','back','caught'].includes(stage)){say('moon');draw();return}
  const lines=trip.on||['lift','blanket','license'].includes(stage)?
  ['……再睡五分钟，就五个月。','别把尾巴拿开。凉。','下回做梦，咱俩能不能坐白班车。']:
  moonMode==='seat'?['坐窗边这么舒服啊。','司机师傅，空调小一点。我背面挺冷的。','我从上面看你，没想到你这么小一只。','你耳朵动的时候，围巾也跟着动。','往那边去一点。骗你的，回来。']:
@@ -1305,23 +1435,30 @@ function pokeMoon(){
  aside(2,lines[moonClick++%lines.length],pokeMoon,'再碰一下');draw()
 }
 function pokeCat(){
- if(bitHandle('cat'))return;
+ if(bitHandle('cat')||takeRideAside())return;
+ if(pause&&stage==='intro'&&ride.manualStop){say('stopped');draw();return}
  if(canInterrupt()){ride.moon=0;if(++ride.cat>=5){startBit('cats');return}}
  mix.effect('cat');paw=1.4;
  const lines=trip.on?['她睡着了，爪子我都不敢收。','等会儿天亮了，能不能先别叫我？','要是做梦，这会儿千万别踩刹车。']:
- moonMode==='seat'?['我往旁边挪了半寸。她也挪了。','尾巴，你别自己过去。','她刚叫我阿福。没加「招财」两个字。','今天这班车怎么开得这么快。']:
+ moonMode==='seat'?['我往旁边挪了半寸。她也挪了。','尾巴，你别自己过去。','她要是叫我阿福，我怕尾巴先答应。','今天这班车怎么开得这么快。']:
  ['我就举一下爪子。万一她看得见呢。','每天对着门口招手，收工回家还得自己开门。','我带了两份夜宵。哪有猫不吃两份的。','我挑靠窗这边，真的是为了透气。'];
  aside(1,lines[catClick++%lines.length],pokeCat,'挠挠下巴');draw()
 }
 function pokeDriver(){
- if(bitHandle('driver'))return;
+ if(bitHandle('driver')||takeRideAside())return;
  if(canInterrupt()&&driverTaps===2&&!ride.seen.has('shop')){startBit('shop');return}
  mix.effect('reverse',.32);
- const lines=['能不能别总拍我？我一激动，就想给人报站。','一脚油门的事。你俩聊，我松着呢。','前门上，后门下。有话尽量当面讲。','放心，行车记录仪朝外。','我耳朵背。从「喜欢」往前，都没听清。'];
+ const lines=['能不能别总拍我？我一激动，就想给人报站。','一脚油门的事。你俩聊，我松着呢。','前门上，后门下。有话尽量当面讲。','放心，行车记录仪朝外。','我耳朵背。自己报的站，得听两遍。'];
  aside(0,lines[driverTaps++%lines.length],pokeDriver,'师傅，再唠两句')
 }
-$('reverse').onclick=reverse;$('halt').onclick=toggle;$('start').onclick=()=>{drag=null;go('intro');window.scrollTo(0,0)};
-$('avatar').onclick=()=>{if(trip.on&&$('who').textContent===roles[4])touchSky(...starPos());else if($('who').textContent===roles[2])pokeMoon();else if($('who').textContent===roles[1])pokeCat();else pokeDriver()};
+$('start').onclick=()=>{drag=null;go('intro');window.scrollTo(0,0)};
+$('avatar').onclick=()=>{
+ const actor=Number($('avatar').dataset.actor);
+ if(trip.on&&actor===4)touchSky(...starPos());
+ else if(actor===2)pokeMoon();
+ else if(actor===1)pokeCat();
+ else pokeDriver()
+};
 function coord(e){let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 cv.onpointerdown=e=>{if(e.isPrimary===false)return;let [x,y]=coord(e);cv.setPointerCapture(e.pointerId);drag={x,y,v:view,p:trip.p,moved:false,id:e.pointerId};cv.style.cursor='grabbing'};
 cv.onpointermove=e=>{let [x,y]=coord(e);if(!drag){cv.style.cursor=(trip.on||Math.hypot(x-mx,y-my)<29||Math.hypot(x-catx,y-caty)<26)?'pointer':'grab';return}
@@ -1329,7 +1466,7 @@ if(drag.id===e.pointerId&&(drag.moved||Math.abs(x-drag.x)>6)){
  drag.moved=true;if(bit&&(bit.dark||bit.store||trip.on))return;
  if(trip.on){
   if(!pause){pause=true;sync()}
-  if(limit(drag.p+(x-drag.x)/(W*.55))!==trip.p){arrival='';if(stage!=='peek')say('peek')}
+  if(limit(drag.p+(x-drag.x)/(W*.55))!==trip.p){arrival=''}
   const p=drag.p+(x-drag.x)/(W*.55);
   travel(p);draw();return
  }
@@ -1338,7 +1475,7 @@ cv.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const [x,y]=coord(e),d=drag;drag=null;cv.style.cursor='grab';
  if(d.moved){
-   if(!bit&&!trip.on&&Math.abs(x-d.x)>W*.27&&canInterrupt()&&++ride.swipes>=3)startBit('glass');
+   if(!bit&&!trip.on&&Math.abs(x-d.x)>W*.27&&canInterrupt()&&++ride.swipes>=3)ride.glassReady=true;
    return
  }
  if(Math.hypot(x-d.x,y-d.y)<8)tapScene(x,y)
@@ -1353,7 +1490,7 @@ document.addEventListener('visibilitychange',cancelDrag);
 cv.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key))e.preventDefault();
  if(!bit&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
-  if(trip.on){pause=true;arrival='';if(stage!=='peek')say('peek');travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}
+  if(trip.on){pause=true;arrival='';travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}
   view+=e.key==='ArrowRight'?24:-24;draw()
  }
  if(e.key===' '&&!e.repeat)toggle();
