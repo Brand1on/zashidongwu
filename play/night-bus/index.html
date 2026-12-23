@@ -94,7 +94,7 @@ body[data-bit=right] #city{transform:rotate(1.6deg) scale(1.06)}
 </button></header>
 <div class="row"><h1>月亮跟了我<span>十七站</span>。</h1><small class="mono">23:47　末班车</small></div>
 <div class="ride">
-<div class="window"><canvas id="city" tabindex="0" aria-label="点车窗接话，左右拖动看夜景，点击月亮和猫。键盘左右键移动，回车接话，空格停车。"></canvas></div>
+<div class="window"><canvas id="city" tabindex="0" aria-label="左右拖动看夜景，点击月亮和猫。键盘左右键移动，回车碰猫，空格停车。"></canvas></div>
 <div class="controls"><span id="speed">行驶中</span><span id="hint"></span><button id="reverse">倒着开</button><button id="halt">停车</button></div>
 </div>
 <section class="scene">
@@ -630,10 +630,12 @@ function bitHandle(action,x,y){
  if(k==='warning'){if(action==='moon')bitAction('@dark');else finishBit();return true}
  if(bit.store&&!bit.returned){
    if(action==='halt'||action==='reverse'){if(bit.runner)stepBit('receipt');else stepBit('hijack');return true}
+   if(k==='waiting'&&bit.age>=9000&&action==='cat'){stepBit('ignored');return true}
    if(k==='shop'||k==='awkward'){
-    if(action==='tap'&&x>W*.58&&y>H*.43)stepBit('receipt');
-    else if(action==='cat'||action==='moon'){blink=.5;paw=1;mix.effect(action,.36);draw()}
-    else tapWindow();
+    if(action==='cat'||action==='moon')mix.effect(action,.36);
+    if(k==='awkward')stepBit('waiting');
+    else if(bit.ready)stepBit('awkward');
+    else{blink=.5;paw=1;draw()}
     return true
    }
  }
@@ -679,10 +681,6 @@ function bitTime(){
  else if(ms-ride.touch>17000&&moonMode==='seat'&&!trip.on&&!ride.seen.has('shop')&&['seat','shy','closer','warm','fare','round'].includes(stage))next='shop';
  if(next){ride.pending=next;sync();draw()}
 }
-function servePending(){
- if(!ride.pending||!canInterrupt())return false;
- const key=ride.pending;ride.pending=null;startBit(key);return true
-}
 function chooseMain(to,j){
  if(arrival){const destination=arrival;arrival="";if(to!=="wake"&&to!=="seat"&&to!=="return"){say(destination);draw();return}}
  ride.touch=house.ms;ride.decisions++;
@@ -692,18 +690,10 @@ function chooseMain(to,j){
  if(to==='date'){startBit('date','ask');return}
  go(to)
 }
-function tapWindow(){
- if(bit?.key==='shop'){if(bit.ready)stepBit('awkward');else{paw=1;blink=.35}return}
- if(bit?.key==='awkward'){stepBit('waiting');return}
- if(bit?.key==='coast'){finishBit();return}
- if(bit?.key==='waiting'&&bit.age>=9000){stepBit('ignored');return}
- if(!bit&&servePending())return;
- const button=$('opts').querySelector('button');
- if(button)button.click()
-}
+// 风景不替乘客选台词。计时插曲也只在主动选对白时接入。
 function tapScene(x,y){
  const catDist=Math.hypot(x-catx,y-caty),moonDist=Math.hypot(x-mx,y-my);
- if(bit?.dark||bit?.key==='coast'){tapWindow();return}
+ if(bit?.dark){if(catDist<24)pokeCat();return}
  if(bit&&bit.origin==='cats'&&kittenAt(x,y)>=0){bitHandle('tap',x,y);return}
  if(moonDist<29&&moonDist<=catDist&&bit?.absent!=='moonOut'){pokeMoon();return}
  if(catDist<27&&bit?.absent!=='catOut'){pokeCat();return}
@@ -712,7 +702,6 @@ function tapScene(x,y){
    const [sx,sy]=starPos();if(Math.hypot(x-sx,y-sy)<25){touchSky(x,y);return}
    trip.shoot.push({u:x/W,v:y/H,life:1});trip.shoot=trip.shoot.slice(-5)
  }
- tapWindow()
 }
 
 // 只在原来的车窗里演，不增加舞台外的面板。
@@ -1184,7 +1173,7 @@ cv.onpointerup=e=>{
  }
  if(Math.hypot(x-d.x,y-d.y)<8)tapScene(x,y)
 };
-cv.onpointercancel=()=>{drag=null};cv.onkeydown=e=>{if(['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key))e.preventDefault();if(!bit&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(trip.on){pause=true;travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}view+=e.key==='ArrowRight'?24:-24;draw()}if(e.key===' ')toggle();if(e.key==='Enter')tapWindow()};
+cv.onpointercancel=()=>{drag=null};cv.onkeydown=e=>{if(['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key))e.preventDefault();if(!bit&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(trip.on){pause=true;travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}view+=e.key==='ArrowRight'?24:-24;draw()}if(e.key===' ')toggle();if(e.key==='Enter'&&!e.repeat)pokeCat()};
 let prev=0;
 function frame(t){
 if(t-prev>31){let dt=Math.min(.08,(t-prev)/1000);prev=t;
