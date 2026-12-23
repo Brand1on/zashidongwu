@@ -74,6 +74,16 @@ nav button.main{background:#ffc193;color:#372032;border-color:transparent}
  #city{aspect-ratio:1.35}.scene{padding-top:19px;gap:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#opts:empty{min-height:50px}
+body[data-bit=coast] .scene{visibility:hidden}
+body[data-bit=shop] #caption{opacity:.85}
+body[data-bit=dark] .ride,body[data-bit=darkAgain] .ride{background:#101329}
+body[data-bit=left] #city{transform:rotate(-1.6deg) scale(1.06)}
+body[data-bit=right] #city{transform:rotate(1.6deg) scale(1.06)}
+#city{transition:transform .5s}
+#hint{font-size:12px;letter-spacing:.08em}
+@media(max-width:360px){#hint{font-size:11px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#city{transition:none}}
 </style></head>
 <body>
 <main>
@@ -84,8 +94,8 @@ nav button.main{background:#ffc193;color:#372032;border-color:transparent}
 </button></header>
 <div class="row"><h1>月亮跟了我<span>十七站</span>。</h1><small class="mono">23:47　末班车</small></div>
 <div class="ride">
-<div class="window"><canvas id="city" tabindex="0" aria-label="夜车窗外。左右拖动看夜景，点击月亮和猫。键盘左右键移动，回车碰月亮，空格暂停。"></canvas></div>
-<div class="controls"><span id="speed">行驶中</span><span id="hint">左右拖车窗 · 戳月亮</span><button id="reverse">倒着开</button><button id="halt">停车</button></div>
+<div class="window"><canvas id="city" tabindex="0" aria-label="点车窗接话，左右拖动看夜景，点击月亮和猫。键盘左右键移动，回车接话，空格停车。"></canvas></div>
+<div class="controls"><span id="speed">行驶中</span><span id="hint"></span><button id="reverse">倒着开</button><button id="halt">停车</button></div>
 </div>
 <section class="scene">
 <div class="subs"><canvas width="48" height="48" id="avatar" aria-label="说话人的头像"></canvas>
@@ -103,7 +113,7 @@ const turn=i=>(t,a,x,b,y)=>[i,t,[[a,x],[b,y]]];
 const D=turn(0),C=turn(1),M=turn(2),R=turn(3),S=turn(4);
 const scenes={
 // 末班车
-intro:C('师傅，月亮跟了我十七站了。','您帮我甩掉它','race','往窗上哈口气','mist'),
+intro:C('师傅，月亮跟了我十七站了。','月亮，有对象吗？','date','师傅，甩掉她','race'),
 back:D('倒着开了。你怎么还往窗外瞧？','看它跟没跟丢','caught','您再快点儿','check'),
 caught:D('开了二十年车，头回有人怕跟踪的跟丢。','您小点声','moon','它听得见吗？','ear'),
 mist:M('别哈了。你写的那个「嗨」，我看见了。','我写的「喵」','mouth','你怎么还没睡？','late'),
@@ -358,6 +368,429 @@ scenes.rewinding=R('本车正在退回一月。请拿好您下半年的记忆。
 
 </script>
 <script>
+// 即兴对白沿用车上两句话的版式。@... 是舞台动作，其他名字都是下一句。
+// 段子可以独立结束；普通插话会把先前那句和两个选项一起还给乘客。
+const gags={
+ date:M('有过。','谁啊？','planet','我随口问的','casual'),
+ casual:M('我也随口有的。','到底是谁？','planet','当我没问','@back'),
+ planet:M('地球。','那现在呢？','exOrbit','异地恋？','longDistance'),
+ longDistance:M('他家走几步就到了。我走这几步用了三天。','现在呢？','exOrbit','他来看过你吗','visit'),
+ visit:M('他自己没来。派了两个人，拿走我二十多公斤土。','这事展开说说','@landing','还联系吗？','exOrbit'),
+ exOrbit:M('还在围着他转。','……','uncle','你图他什么？','blue'),
+ uncle:D('姑娘，听叔一句。','嗯？','gravity','您还懂感情？','degree'),
+ degree:D('我离过两回。头一回房子归她，第二回我也归她。','您接着说','gravity','月亮在听呢','gravity'),
+ gravity:D('你这个属于引力。','让师傅回避一下','@shop','给地球打电话','@phone'),
+ blue:M('蓝。洗完澡那种蓝。','那他图你什么？','ocean','问问本人','@phone'),
+ ocean:M('他自己说是潮汐。谁知道呢。','周师傅怎么看？','uncle','他来电话了','@phone'),
+ phone:R('您拨打的星球正在自转，请稍后再拨。','转人工','human','给他留言','message'),
+ human:D('喂？','怎么又是您！','switchboard','您是人工？','labour'),
+ labour:D('全车就我是人。','师傅辛苦了','@shop','那算了','@back'),
+ switchboard:D('你转的人工。我这会儿正好在地球上。','您问问他','askEarth','挂了吧','@back'),
+ askEarth:D('他让你俩别隔着他扯皮，他这边刚长出腰椎。','地球还有腰？','equator','挂了','@back'),
+ equator:D('赤道上贴了一圈膏药。','这事别外传','@back','我想看他转','@spin'),
+ message:M('那个……你的海落在我这儿一小块。','哪一块？','sea','删掉重录','beep'),
+ sea:M('静海。你要的话，自己来拿。','挂了挂了','@back','转人工','human'),
+ beep:R('您已撤回一条语音。对方用四十六亿年听完了前半句。','把我也撤回','@spin','挂了','@back'),
+ spin:M('你把手机转反了。现在是他绕着我。','这下满意了？','sick','挂了','@back'),
+ sick:M('不满意。有点晕。','开条窗缝','@back','让周师傅靠边','@shop'),
+
+ // 停车时按钮真的会消失。人走回来以前，车仍然可以被开走。
+ shop:D('我下去买包烟。你俩聊。',' ','@back',' ','@back'),
+ awkward:M('你平时也这么安静吗？',' ','@back',' ','@back'),
+ waiting:C('我在等下面的选项出来。','我也是','inSync','那我就不选','sulk'),
+ inSync:M('等了半天，你就选了个「我也是」。','我也是','same','右边那个也不错','bothBad'),
+ same:C('我也是。','我也是','echo','我也是','echo'),
+ echo:D('我也是。','您什么时候回来的','receipt','谁给您写的？','receipt'),
+ bothBad:C('我想说的那句，刚才没给我。','你想说什么？','forgot','算了','@back'),
+ forgot:C('忘了。','等它再出来','@back','看师傅买了啥','receipt'),
+ sulk:M('你已经选了「不选」。','撤销不选','undo','行吧','@back'),
+ undo:R('已为您恢复刚才的尴尬。','再尴尬八秒','@shop','算了算了','@back'),
+ ignored:C('下面那位是不是嫌咱俩给的选项少？','是','noMore','是','noMore'),
+ noMore:M('那就把两个都给他。','两个','@back','都给他','@back'),
+ receipt:D('没买烟。收银员问我有没有会员，我说没有。她说下一位。','您排回去啊','queue','您抽我的','catnip'),
+ queue:D('排过了。第二回说有，她叫我报手机号。','您没手机？','number','您再去一趟','@shop'),
+ number:D('我一报，车上就得给我打六个星号。','******','@back','那就走吧','@back'),
+ catnip:D('你这袋上写的是猫薄荷。','您还识字啊','@back','那是给猫的烟','@back'),
+ hijack:C('师傅还没上来。','踩一脚油门','run','那谁在开车？','wheel'),
+ run:M('他在追。','等他一下','receipt','让他扫乘车码','fare'),
+ fare:D('可以刷老年卡吗？','可以，上来吧','@back','您今年多大？','age'),
+ age:D('追你们这一路，老了不少。','给师傅让座','@back','别跑了，上车','@back'),
+ wheel:C('方向盘上趴着一只飞蛾。','它有证吗？','wings','让它靠边','receipt'),
+ wings:M('它有两本。左右各一本，刚才扑棱给我看了。','等一下师傅','receipt','换我试试','run'),
+
+ // 熄灯
+ warning:M('你有病啊？','再戳一下','@dark','对不起，手欠','@back'),
+ dark:D('谁他妈把远光关了？','假装睡着','sleep','举报司机说脏话','report'),
+ sleep:D('猫睡着了。那黑里亮着的两只眼睛，麻烦也闭一下。','闭一只','wink','两只都闭上','eyes'),
+ wink:D('行，改成摩托车了。','眨一下','signal','把灯叫回来','relight'),
+ signal:D('左转是吧。','直走！','relight','您看得见路吗','eyes'),
+ eyes:M('你俩接着演。我在这儿听着呢。','你还没走啊','invisible','麻烦开灯','relight'),
+ invisible:M('我只是关了灯。你关了灯就不在家了？','我一般都这么装','relight','敲两下试试','knock'),
+ knock:M('家里没人。','那您早点休息','@empty','开门，查电表','relight'),
+ report:R('投诉已转接当班负责人。','等接通','boss','匿名投诉','anon'),
+ boss:D('喂，您好。是我。','我要投诉你','fine','转上级','above'),
+ anon:D('放心，后排那只戴红围巾的黑猫。我们替您保密。','我没戴围巾','lie','我要转上级','above'),
+ lie:D('那就更好查了。全车就你没戴。','罚他','fine','把月亮请回来','relight'),
+ above:D('上级？','嗯，最高那个','skyBoss','你自己处理吧','fine'),
+ skyBoss:M('喂。','我投诉司机','verdict','我投诉月亮','hold'),
+ verdict:M('受理了。罚他明天继续上班。','太重了吧','appeal','这还差不多','relight'),
+ appeal:M('那改成今天不许下班。','还是明天吧','relight','我撤诉','fine'),
+ hold:M('行。我去叫我领导。','太阳来了？','sun','算了算了','relight'),
+ sun:D('别。太阳一来我就得开早班了。','赶紧撤诉','relight','罚他开早班','verdict'),
+ fine:D('处理完了。我给自己打了个嘴巴，隔着玻璃你没听见。','开灯让我验伤','relight','不开也挺好','@empty'),
+ relight:M('先把那根手指头拿远一点。','好，拿走了','@light','用另一只手点','otherHand'),
+ otherHand:M('……我照得见你两只手。','接通电源','@light','实在不行就黑着','@empty'),
+ light:D('灯是亮了。谁能解释一下，里程表怎么多了两公里？','电表跑的','@back','刚刚有人推车','@back'),
+ darkAgain:D('这回我没骂。麻烦把录音往前倒五秒。','还是举报','report','你进步了','sleep'),
+
+ // 手欠
+ cats:D('上来一只猫。怎么坐着坐着，坐出九只了？','我有九条命','nine','哪个是真猫？','pick'),
+ nine:D('那就是九位。扫九次。','它们共用一条裤子','pants','问谁明天上班','work'),
+ pants:D('我只看见一条围巾。','它们不穿裤子','work','拿围巾抵车费','pick'),
+ pick:M('你随手指一只。我说什么它都承认。','明天你上班','work','你喜欢我吗？','meow'),
+ meow:R('后排传来八声「喜欢」。有一只在假装舔毛。','揪出那只','shy','数数看','work'),
+ shy:C('……喜欢。','大声点','loud','让它接着舔','@back'),
+ loud:C('舔毛！我喜欢舔毛！','好，知道了','@back','叫它去上班','work'),
+ work:D('明天谁替阿福上班？','等它们表态','vote','点一只试试','pick'),
+ vote:R('八只猫同时把爪子搭在了阿福肩上。','我就知道','@back','全车辞职','quit'),
+ quit:M('八份辞职信。八个签名都写着「阿福」。','先收起来','@back','给我也来一份','@back'),
+ reverse:D('别再来回倒了。上回那碗面，我已经路过它四次了。','它还热吗？','noodle','再倒一下','backward'),
+ noodle:D('我没吃。刚才亲眼看着老板把它揉回了面粉。','接着倒','backward','正着开吧','@back'),
+ backward:M('？吗得懂看你','。懂得看','mirror','倒回去！','@back'),
+ mirror:D('行，你俩坐好。我要把离婚证倒成结婚证了。','快停！','@back','还能再往前吗','birth'),
+ birth:D('不能。再往前我还没考驾照。','那算了','@back','把车摆正','@back'),
+ glass:D('师傅请问，您把整条街来回搓，是哪块没洗干净？','这块玻璃','rag','我想把楼搓掉','erase'),
+ rag:M('擦里面没用，那个白印子在外面。','你擦一下','lip','是什么？','lip'),
+ lip:M('是我刚才靠得太近，蹭了点粉。','我还以为是雾','@back','再蹭一次','@back'),
+ erase:D('行。楼没了。房贷还在。','那还是搓回来吧','@back','谁干的？','rag'),
+ // 车窗的另一侧
+ watcher:C('你说，我们聊了这么久，有人看吗？','往外看一眼','seen','别往外看','seen'),
+ seen:M('有。坐了十分钟，一次票都没买。','他坐哪儿？','where','他怎么不说话？','reply'),
+ where:D('正对着咱仨。别一起扭头。','一起扭头','turn','假装没看见','reply'),
+ turn:C('……他也在看我。','打个招呼','hello','问他想干吗','reply'),
+ hello:M('你好。原来玻璃上那些指纹是你的。','装没听见','snub','碰一下猫','wrong'),
+ wrong:C('我刚擦干净。','再蹭一下','snub','这回碰月亮','touch'),
+ touch:M('嗯。','就嗯？','end','我以为会有事发生','end'),
+ end:M('嗯。','接着开','@back','……','@back'),
+ snub:D('算了，车玻璃是单向的。','哪边看哪边？','oneway','接着开','@back'),
+ oneway:D('说不准。我也没坐过他那边。','要不换换？','@back','接着开','@back'),
+ reply:M('他每次想开口，就有两个长方形堵着。','我有话说','square','我没有','square'),
+ square:C('你看。刚才那句也是咱们写的。','我不同意','agree','他说得对','agree'),
+ agree:D('别难为人家了。你倒是给他留句没写过的。','　','blank','　','blank'),
+ blank:R('车里多出一小块没人说的话。','让它靠窗','@back','窗户开大点','@back'),
+ left:C('周师傅，您往右靠靠。','为什么？','lean','我就喜欢左边','insist'),
+ right:C('周师傅，您往左靠靠。','我就喜欢右边','insist','为什么？','lean'),
+ lean:D('底下那人老摁一边。车都歪了。','给我扶正','@back','我再按一下','insist'),
+ insist:M('你们换一下位置，他是不是就选了另一句？','我偏不换','swap','换一下试试','swap'),
+ swap:D('互换完毕。','刚才那个','@back','刚才那个','@back'),
+ later:D('二十分钟了。我想问窗外那位一个事。','您问','later2','我没钱','later2'),
+ later2:D('你那边，有厕所吗？','有','toilet','没有','toilet'),
+ toilet:D('算了。隔着屏幕也过不去。','靠边吧','@shop','再忍一站','@back'),
+ long:R('本车已行驶三十分钟。下一站，还是本站。','开门','@empty','关门','@back'),
+ again:D('你刚才把我们放这儿，自己上哪儿去了？','接个电话','return','你怎么知道？','clock'),
+ clock:D('你走的时候我刚眨了一半眼。现在才眨完。','您接着眨','@back','真不好意思','return'),
+ return:M('没事。我也经常突然不在。','你那叫月食','@back','接着聊','@back'),
+ memory:D('前面隧道。后排那位手指头放兜里，灯我自己关。','我没碰！','finger','您还记得啊','finger'),
+ finger:D('记得。我的处分还在公示。','我撤诉','@back','那您文明点','@back'),
+ spare:D('你那八位朋友呢？','去上班了','overtime','没来','overtime'),
+ overtime:D('那怎么我这儿还有八张请假条。','留着垫桌脚','@back','快扔了','@back'),
+ ticket:D('地球刚打来电话，说车上有件他的东西。','什么？','item','挂掉','@back'),
+ item:M('他说的是那袋土吧。','不是他拿走的吗','@back','他还要啊','@back'),
+ empty:D('到了。','猫下车','@catOut','月亮下车','@moonOut'),
+ catOut:R('门关上了。刚才那只猫下了车。','接着开','@coast','倒回去看看','@fetch'),
+ moonOut:R('月亮从前门下去了。司机伸手关了前门。','接着开','@coast','倒回去看看','@fetch'),
+ fetch:D('你找哪位？','没事，走吧','@coast','让他们上来吧','@back'),
+ coast:R('',' ','@back',' ','@back')
+};
+
+// 每个插曲独占原来的对白区。不改它打断的剧情或把一个计时器带进另一个场景。
+let bit=null;
+const house={ms:0,tick:performance.now(),hidden:0,due:[],clock:0,back:false,ack:0};
+const ride={};
+function newRide(){
+ if(['watcher','later','long'].includes(ride.pending))house.due.unshift(ride.pending);
+ Object.assign(ride,{pending:null,moon:0,cat:0,reversals:0,swipes:0,side:-1,run:0,decisions:0,seen:new Set(),later:[],touch:house.ms,background:false});
+ bit=null;delete document.body.dataset.bit
+}
+newRide();
+function noteClock(){
+ const now=performance.now();
+ if(!document.hidden&&!house.hidden)house.ms+=Math.max(0,now-house.tick);
+ house.tick=now
+}
+document.addEventListener('visibilitychange',()=>{
+ const t=performance.now();
+ if(document.hidden){
+   if(!house.hidden)house.ms+=Math.max(0,t-house.tick);
+   house.hidden=t
+ }else{
+   if(house.hidden&&t-house.hidden>30000&&!ride.background)house.back=true;
+   house.hidden=0
+ }
+ house.tick=t
+});
+function canInterrupt(){
+ return !bit&&!drag&&!visit&&stage!=='near'&&stage!=='gone'&&!(trip.on&&!pause)
+}
+function startBit(k,source=''){
+ if(bit)return;
+ if(ride.pending===k)ride.pending=null;
+ bit={origin:k,key:k,source,age:0,elapsed:0,stopped:pause,dir,trip:trip.on,store:false,dark:false,absent:'',runner:false,stamp:house.ms};
+ if(k==='shop'){bit.store=true;pause=true;bit.preMoon=moonMode;moonMode='seat'}
+ if(k==='dark'||k==='darkAgain'){bit.dark=true;pause=true;mix.effect('stop',.7)}
+ if(k==='reverse')dir=-1;
+ if(trip.on)pause=true;
+ ride.seen.add(k);stepBit(k)
+}
+function finishBit(reset=false){
+ if(!bit)return;
+ const old=bit;bit=null;pause=old.stopped;dir=old.dir;
+ if(old.store){moonMode=old.preMoon;pause=old.stopped}
+ if(old.origin==='date')ride.later.push([ride.decisions+6,'ticket']);
+ if(old.origin==='cats')ride.later.push([ride.decisions+5,'spare']);
+ if(old.darkFell&&old.report)ride.later.push([ride.decisions+4,'memory']);
+ if(old.origin==='left'||old.origin==='right')ride.run=0;
+ ride.touch=house.ms;ride.moon=ride.cat=ride.swipes=ride.reversals=0;
+ delete document.body.dataset.bit;
+ if(reset)return;
+ if(old.store&&stage==='intro'&&!old.trip&&!old.next&&old.source!=='ask')pause=true;
+ sync();draw();
+ if(old.next){old.next();return}
+ if(old.source==='ask'){go('moon');return}
+ if(old.store&&stage==='intro'&&!old.trip){say('stopped');return}
+ showLines(current)
+}
+function bitAction(to){
+ if(!bit)return;
+ if(to[0]!=='@'){stepBit(to);return}
+ const key=to.slice(1);
+ if(key==='back'){finishBit();return}
+ if(key==='landing'){finishBit(true);go('seat');go('landing');return}
+ if(key==='shop'||key==='dark'||key==='empty'){
+  const from=bit.source,then=bit.next;const next=key==='dark'&&ride.seen.has('dark')?'darkAgain':key;finishBit(true);startBit(next,from);bit.next=then;return
+ }
+ if(key==='coast'){pause=reduced.matches;dir=1}
+ if(key==='fetch'){pause=false;dir=-1}
+ if(key==='light'){bit.dark=false;mix.effect('moon',.65)}
+ if(key==='catOut'||key==='moonOut'){bit.absent=key;pause=true;mix.effect('stop')}
+ stepBit(key)
+}
+const faces=new Set(['watcher','seen','turn','where','reply','hello','touch','snub','oneway','square','agree','blank']);
+function stepBit(key){
+ if(!bit)return;
+ bit.age=0;bit.key=key;
+ document.body.dataset.bit=key;
+ if(key==='report')bit.report=true;
+ if(bit.dark)bit.darkFell=true;
+ if(key==='run'||key==='hijack'){bit.runner=true;pause=false;dir=1}
+ if(key==='receipt'||key==='echo'){bit.runner=false;bit.returned=true;pause=true}
+ if(key==='eyes')bit.shut=2;
+ if(key==='wink')bit.shut=1;
+ if(key==='signal')bit.shut=0;
+ if(key==='cats')mix.effect('cat');
+ if(key==='shop')mix.effect('stop');
+ if(key==='phone'||key==='touch'||key==='turn')mix.effect('moon',.45);
+ const [i,t,opts]=gags[key];
+ if(['shop','awkward','coast'].includes(key)){
+   caption(i,t);$('opts').replaceChildren()
+ }else{
+   showLines([i,t,opts.map(([label,to],j)=>[label,()=>{
+     if(bit?.key!==key)return;
+     if(key==='pick')bit.index=j;
+     bitAction(to)
+   }])])
+ }
+ if(key==='agree')for(const b of $('opts').children)b.setAttribute('aria-label','留白');
+ if(key==='where')paw=.6;
+ sync();draw()
+}
+function bitControls(){
+ const k=bit.key;
+ $('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
+ $('reverse').textContent=dir<0?'正向开':'倒着开';
+ $('speed').textContent=bit.dark?'停电了':bit.store&&!bit.returned&&!bit.runner?'买烟中':pause?'已停靠':dir<0?'反向行驶':'行驶中';
+ $('hint').textContent=bit.runner?'司机在跑':'';
+}
+function bitHandle(action,x,y){
+ if(!bit)return false;
+ const k=bit.key;
+ if(k==='coast'){
+  if(action==='halt'){pause=!pause;sync()}
+  else if(action==='reverse')bitAction('@fetch');
+  else finishBit();
+  return true
+ }
+ if(bit.dark){
+   if(action==='moon')stepBit('invisible');
+   else if(action==='halt'||action==='reverse')stepBit('eyes');
+   else if(k==='warning')bitAction('@dark');
+   else if(action==='tap'||action==='cat')stepBit('wink');
+   return true
+ }
+ if(k==='warning'){if(action==='moon')bitAction('@dark');else finishBit();return true}
+ if(bit.store&&!bit.returned){
+   if(action==='halt'||action==='reverse'){if(bit.runner)stepBit('receipt');else stepBit('hijack');return true}
+   if(k==='shop'||k==='awkward'){
+    if(action==='tap'&&x>W*.58&&y>H*.43)stepBit('receipt');
+    else if(action==='cat'||action==='moon'){blink=.5;paw=1;mix.effect(action,.36);draw()}
+    else tapWindow();
+    return true
+   }
+ }
+ if(bit.origin==='cats'&&action==='tap'){
+   const id=kittenAt(x,y);
+   if(id>=0){bit.index=id;paw=1;mix.effect('cat');stepBit(k==='work'?'vote':'shy');return true}
+ }
+ if(k==='hello'&&(action==='moon'||action==='cat')){stepBit(action==='moon'?'touch':'wrong');return true}
+ if(k==='phone'&&action==='tap'){stepBit('human');return true}
+ if(k==='watcher'||faces.has(k)){if(action==='moon'||action==='cat')stepBit('touch');else stepBit('turn');return true}
+ if(bit.origin==='reverse'&&action==='reverse'){stepBit(k==='backward'?'mirror':'backward');return true}
+ if(action==='moon'||action==='cat'){
+  if(action==='moon'){blink=.5;mix.effect('moon',.3)}else{paw=1.1;mix.effect('cat',.4)}
+  draw();return true
+ }
+ if(action==='halt'){pause=!pause;sync();return true}
+ if(action==='reverse'){dir=-dir;sync();return true}
+ if(action==='driver'&&bit.store){stepBit('receipt');return true}
+ return true
+}
+function bitTime(){
+ noteClock();if(document.hidden)return;
+ const ms=house.ms;
+ const timers=[[600000,'watcher'],[1200000,'later'],[1800000,'long']];
+ while(house.clock<timers.length&&ms>=timers[house.clock][0])house.due.push(timers[house.clock++][1]);
+ if(bit){
+   const dt=Math.max(0,ms-bit.stamp);bit.stamp=ms;bit.age+=dt;bit.elapsed+=dt;
+   // 时间只改变表情。下一句留给乘客。
+   if(bit.key==='shop'&&bit.age>=8000&&!bit.ready){bit.ready=true;blink=.45;sync()}
+   return
+ }
+ if(!canInterrupt())return;
+ if(house.due.length&&ride.pending!=='watcher'&&house.due[0]==='watcher'){
+   if(ride.pending)house.due.push(ride.pending);
+   ride.pending=null
+ }
+ if(ride.pending)return;
+ let next;
+ if(house.due.length)next=house.due.shift();
+ else if(house.back){house.back=false;ride.background=true;next='again'}
+ else if(ride.later.length&&ride.decisions>=ride.later[0][0]&&!trip.on)next=ride.later.shift()[1];
+ else if(ride.run>=7&&!ride.seen.has('left')&&!ride.seen.has('right')&&!trip.on)next=ride.side?'right':'left';
+ else if(ms-ride.touch>17000&&moonMode==='seat'&&!trip.on&&!ride.seen.has('shop')&&['seat','shy','closer','warm','fare','round'].includes(stage))next='shop';
+ if(next){ride.pending=next;sync();draw()}
+}
+function servePending(){
+ if(!ride.pending||!canInterrupt())return false;
+ const key=ride.pending;ride.pending=null;startBit(key);return true
+}
+function chooseMain(to,j){
+ if(arrival){const destination=arrival;arrival="";if(to!=="wake"&&to!=="seat"&&to!=="return"){say(destination);draw();return}}
+ ride.touch=house.ms;ride.decisions++;
+ ride.run=ride.side===j?ride.run+1:1;ride.side=j;
+ ride.moon=ride.cat=ride.swipes=0;
+ if(ride.pending&&canInterrupt()){const key=ride.pending;ride.pending=null;startBit(key);bit.next=()=>to==='date'?startBit('date','ask'):go(to);return}
+ if(to==='date'){startBit('date','ask');return}
+ go(to)
+}
+function tapWindow(){
+ if(bit?.key==='shop'){if(bit.ready)stepBit('awkward');else{paw=1;blink=.35}return}
+ if(bit?.key==='awkward'){stepBit('waiting');return}
+ if(bit?.key==='coast'){finishBit();return}
+ if(bit?.key==='waiting'&&bit.age>=9000){stepBit('ignored');return}
+ if(!bit&&servePending())return;
+ const button=$('opts').querySelector('button');
+ if(button)button.click()
+}
+function tapScene(x,y){
+ const catDist=Math.hypot(x-catx,y-caty),moonDist=Math.hypot(x-mx,y-my);
+ if(bit?.dark||bit?.key==='coast'){tapWindow();return}
+ if(bit&&bit.origin==='cats'&&kittenAt(x,y)>=0){bitHandle('tap',x,y);return}
+ if(moonDist<29&&moonDist<=catDist&&bit?.absent!=='moonOut'){pokeMoon();return}
+ if(catDist<27&&bit?.absent!=='catOut'){pokeCat();return}
+ if(bit?.key==='phone'&&Math.hypot(x-W*.5,y-H*.34)<32){stepBit('human');return}
+ if(trip.on&&!bit){
+   const [sx,sy]=starPos();if(Math.hypot(x-sx,y-sy)<25){touchSky(x,y);return}
+   trip.shoot.push({u:x/W,v:y/H,life:1});trip.shoot=trip.shoot.slice(-5)
+ }
+ tapWindow()
+}
+
+// 只在原来的车窗里演，不增加舞台外的面板。
+function kiosk(){
+ const y=H-27, x=Math.round(W*.76),w=Math.min(114,Math.floor(W*.42));
+ if(!bit.runner){
+  glow(x,y-41,80,'#ff987a61');r(x-w/2-3,y-80,w+6,82,'#151833');r(x-w/2,y-61,w,60,'#945172');
+  r(x-w/2+2,y-60,w-4,49,'#ffc489');
+  for(let i=0;i<3;i++){
+   const h=y-22-i*13;r(x-w/2,h,w-28,2,'#795076');
+   for(let j=0;j<(w-36)/6;j++)r(x-w/2+5+j*6,h-5-i,4,6+i,['#af6265','#9e4652','#66818d','#fff3b9'][(j+i)%4])
+  }
+  r(x+w/2-29,y-61,28,62,'#262344');r(x+w/2-26,y-59,22,57,'#e29166');r(x+w/2-25,y-57,20,39,'#ffe6aa');
+  r(x-w/2,y-78,w,14,'#513253');r(x-w/2,y-79,w,2,'#fb9b89');
+  c.save();c.font='bold 10px monospace';c.fillStyle='#fff3d2';c.textAlign='center';c.fillText('24 H  便利店',x,y-67);c.restore();
+  for(let j=0;j<w;j+=8)r(x-w/2+j,y-64,8,5,j%16?'#f48d6b':'#ffe6b3')
+ }
+ if(bit.returned)return;
+ const p=reduced.matches?1:limit(bit.elapsed/3100),z=bit.runner?W*.65+Math.sin(time*3)*W*.12:x-w*.62+p*w*.83;
+ const bob=!reduced.matches&&(p<1||bit.runner)?Math.floor(1.6*Math.sin(bit.elapsed/64)):0;
+ c.save();c.translate(Math.round(z),y+bob);
+ for(let j of [-1,1])r(3*j-1,-7,4,8+j*bob,'#1a1831');
+ r(-6,-19,13,13,'#477198');r(-1,-18,2,11,'#b8d8e4');r(-5,-29,10,10,'#f6b078');r(-6,-32,12,5,'#24213c');r(-6,-29,15,2,'#699dd2');r(-5,-26,12,2,'#2c1c32');r(4,-22,3,1,'#3b2930');
+ if(bit.runner){line(-6,-18,-12,-26,'#ffcb95');line(6,-18,12,-28,'#ffcb95')}
+ c.restore()
+}
+function earthPhone(){
+ const x=W*.5,y=H*.34,p=reduced.matches?0:bit.elapsed*.012;
+ glow(x,y,44,'#85e9ff94');circle(x,y,24,'#172249');circle(x,y,22,'#6093eb');
+ for(let j=-20;j<=20;j++){
+   const m=floor(Math.sqrt(441-j*j));
+   for(let i=-m;i<=m;i+=2){
+    const a=(i+p)*.22,b=j*.23;
+    if(Math.cos(a+b)+Math.sin(a*.8-b*2)+Math.sin(b+a*2)>.48)r(x+i,y+j,2,1,'#73daae')
+   }
+ }
+ r(x-12,y-2,4,3,'#21264a');r(x+8,y-2,4,3,'#21264a');r(x-3,y+5,6,1,'#192446');
+ for(let dir of [-1,1])for(let i=0;i<2;i++){
+  let radius=29+i*6+(reduced.matches?0:Math.round(2*Math.cos(bit.elapsed*.014)));
+  for(let j=-8;j<9;j++)r(x+dir*(radius-j*j*.045),y+j,2,1,'#ffeeae')
+ }
+}
+function littleCat(n){return [W*(.215+n%4*.19),H*(.44+Math.floor(n/4)*.20)]}
+function kittenAt(x,y){
+ for(let n=0;n<8;n++){const [u,v]=littleCat(n);if(Math.hypot(x-u,y-v)<21)return n}
+ return -1
+}
+function actors(){
+ if(!bit)return;
+ if(bit.origin==='cats'){
+  for(let n=0;n<8;n++){
+   const [x,y]=littleCat(n);const t=reduced.matches?1:limit((bit.elapsed-n*70)/380);
+   if(!t)continue;
+   c.save();c.translate(floor(x),floor(y-(bit.index===n?5:0)));c.scale(.8*t,.8*t);
+   cat(0,0,true);r(-12,6,24,3,['#e99160','#aaa2ff','#79e6d3','#fd94ba'][n%4]);
+   if(['work','vote','quit'].includes(bit.key)){r(-5,9,10,13,'#ffedbc');r(-3,12,6,1,'#673156');r(-3,15,4,1,'#673156')}
+   c.restore()
+  }
+ }
+ if(bit.store)kiosk();
+ if(['phone','message','human','labour','switchboard','askEarth','equator','beep','spin','sick'].includes(bit.key))earthPhone()
+}
+function darkCity(){
+ r(0,0,W,H,'#080d22');
+ for(let i=0;i<W*.16;i++)r(rand(i+6)*W,rand(i+30)*H*.52,1,1,'#394669');
+ for(let i=0;i<W;i+=15){const h=rand(i+29)*44;r(i,H*.65-h,14,h+40,'#060919')}
+ r(0,H*.65,W,H*.35,'#0e1632');r(0,H-40,W,40,'#050814');
+ for(let i=0;i<W;i+=17)r(i,H-67,3,36,'#050814');
+ r(0,H-58,W,3,'#050814');r(0,H-13,W,1,'#212642');
+ for(let i=0;i<2;i++){
+  if(bit.shut>i)continue;
+  const x=catx+(i?7:-7);glow(x,caty-4,10,'#ffd37759');r(x-2,caty-6,5,4,'#ffdd79');r(x,caty-6,2,4,'#251733')
+ }
+ if(bit.key==='skyBoss'||bit.key==='hold'||bit.key==='verdict')for(let j of [-1,1])r(mx+7*j,my,4,1,'#fff1c2')
+}
+
+</script>
+<script>
 'use strict'
 const $=s=>document.getElementById(s),cv=$('city'),ctx=cv.getContext('2d'),av=$('avatar').getContext('2d');
 let W,H,view=0,time=0,dir=1,pause=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,still=0,moonMode='sky',anchor=0,mx=0,my=0,catx,caty,away=false,stage='intro',blink=0,paw=0,driverTaps=0,closeUp=false;
@@ -374,7 +807,7 @@ glow(0,0,58,'#ffdc7977');circle(0,0,22,'#fcbe73');circle(-1,-1,21,'#ffe7a3');cir
 for(let [a,b,n] of [[-12,-11,4],[-5,-15,2],[14,-7,2],[8,14,3],[-11,12,2]])circle(a,b,n,'#f8dd99');
 r(-14,4,6,2,'#ffa68a');r(8,4,6,2,'#ffa68a');
 for(let k of [-1,1]){let u=k*7;const sleepy=blink>0||time%4.7<.17||face==='sleep';
-if(sleepy){r(u-2,1,5,1,'#653149')}else{r(u-2,-3,5,1,'#673252');r(u-1-(face==='seat'?1:dir),-2,2,4,'#522c45')}}
+if(sleepy){r(u-2,1,5,1,'#653149')}else{r(u-2,-3,5,1,'#673252');r(u-1-(bit&&faces.has(bit.key)?0:bit?.store&&Math.floor(bit.age/1450)%2? -1:face==='seat'?1:dir),-2,2,4,'#522c45')}}
 r(-2,6,5,1,'#6c3b46');if(face==='near')r(-1,5,3,4,'#79394c');
 c.restore()
 }
@@ -386,7 +819,7 @@ r(-14,3,29,19,dark);r(-10,4,22,14,coat);r(-8,7,10,11,'#e7bd9e');r(-16,19,12,4,da
 }
 for(let i=0;i<10;i++){r(-15,-18+i,i+2,1,rim);r(13-i,-18+i,i+2,1,rim);r(-14,-16+i,i+1,1,coat);r(13-i,-16+i,i+1,1,coat)}
 r(-11,-12,22,19,dark);r(-15,-10,30,14,dark);r(-16,-6,32,8,dark);r(-12,-10,24,14,coat);r(-10,-12,19,3,rim);r(-3,-3,7,6,'#ecd2b2');r(-6,0,13,4,'#ecd2b2');
-for(let s of [-1,1]){let x=7*s;if(time%5>.24&&!(paw>.7&&!small)){r(x-2,-6,5,4,'#ffdd79');r(x-1+(moonMode==='seat'?1:dir),-6,2,4,dark)}else{r(x-2,-4,5,1,'#ffdd79')}
+for(let s of [-1,1]){let x=7*s;if(time%5>.24&&!(paw>.7&&!small)){r(x-2,-6,5,4,'#ffdd79');r(x-1+(bit&&faces.has(bit.key)?0:bit?.store&&Math.floor(bit.age/1800)%2?-1:moonMode==='seat'?1:dir),-6,2,4,dark)}else{r(x-2,-4,5,1,'#ffdd79')}
 line(s*12,-1,s*19,-3,'#c19198');line(s*12,1,s*18,2,'#c19198')}
 r(-1,-1,3,2,'#bc6e75');r(-13,5,26,4,'#ca4965');r(-8,5,12,1,'#fc937a');r(-1,7,4,4,'#ffc966');
 if(!small&&paw>0){
@@ -481,17 +914,16 @@ function nightSky(){
  c.restore()
 }
 function month(){let m=1+Math.round(trip.p*6);let t='地球 · '+m+'月';if($('speed').textContent!==t)$('speed').textContent=t;const label=trip.p===0?'去七月':trip.p===1?'回一月':dir>0?'倒着开':'正向开';if($('reverse').textContent!==label)$('reverse').textContent=label}
+let arrival='';
 function travel(n){
  const was=trip.p;trip.p=limit(n);month();
  if(trip.p===1&&was<1||trip.p===0&&was>0){
    pause=true;dir=trip.p===1?-1:1;sync();mix.effect('stop',.5);
-   if(trip.p===1&&!trip.met){trip.met=1;say('arrive')}
-   else if(!trip.p)say('winter');
-   else say('arrive')
+   if(trip.p===1)trip.met=1;arrival=trip.p?'arrive':'winter';
  }
 }
 function moveSeason(direction){
- dir=direction;pause=false;sync();say('moving');
+ arrival='';dir=direction;pause=false;sync();say('moving');
  if(direction<0)say('rewinding');if(reduced.matches)travel(direction>0?1:0);draw()
 }
 function touchSky(x,y){
@@ -508,30 +940,31 @@ function touchSky(x,y){
 }
 
 function draw(){
-c=ctx;let horizon=floor(H*.655),bottom=H-13;
+c=ctx;if(bit?.dark){darkCity();return}let horizon=floor(H*.655),bottom=H-13;
 if(trip.light<1){
 let sky=c.createLinearGradient(0,0,0,horizon);[[0,'#111d50'],[.34,'#3f458b'],[.62,'#9867ac'],[.84,'#ea879c'],[1,'#ffc196']].forEach(v=>sky.addColorStop(...v));r(0,0,W,H,sky);
 for(let i=0;i<W*.32;i++){let x=rand(i+202)*W,y=rand(i*2+300)*horizon*.72;r(x,y,1,1,i%3?'#bcc9ee':'#fff2ce');if(i%14===0){c.globalAlpha=.5+.5*Math.cos(time*2+i);r(x-2,y,5,1,'#ffe6be');r(x,y-2,1,5,'#ffe6be');c.globalAlpha=1}}
 for(let j=0;j<12;j++){let x=mod(rand(51+j)*(W+140)-view*.019-time*.64,W+140)-85,y=horizon*(.19+.5*rand(j+24));for(let i=0;i<6;i++)r(x+i*8,y-rand(i+3*j)*6,16+rand(j)*16,3,'#ffbcce1c')}
 let skyX=W*.715,skyY=H*.244;
-if(moonMode==='sky'){mx=skyX;my=skyY;moon(mx,my,23,'sky')}
+if(moonMode==='sky'&&bit?.absent!=='moonOut'){mx=skyX;my=skyY;moon(mx,my,23,'sky')}
 for(let j=0;j<2;j++)for(let i=0;i<W;i++){let a=i+view*(.035+j*.027),h=16+7*Math.sin(a*.04)+6*Math.cos(a*.098+j)+7*Math.cos(a*.017)+2*Math.sin(a*.28);r(i,horizon-h-10+j*8,1,h+11,j?'#79528a':'#b6739c')}
 skyline(horizon,12,.10,['#51487e','#604579','#52457e'],129,false);
 tower(mod(W*.32-view*.10+40,W+80)-40,horizon);
 skyline(horizon+3,20,.20,['#333468','#363362','#423762'],65,true);
 let water=c.createLinearGradient(0,horizon,0,bottom);water.addColorStop(0,'#70609e');water.addColorStop(1,'#222757');r(0,horizon+2,W,bottom-horizon,water);
 for(let i=0;i<W*1.25;i++){let x=mod(rand(i+401)*W-view*.23,W),y=horizon+4+rand(382-i)*(bottom-horizon-8);r(x+Math.cos(i+time*1.5)*2,y,2+rand(i)*8,1,i%8===2?'#f99b916e':'#9e96d570')}
-if(moonMode==='sky')for(let i=0;i<28;i++)r(mx-9+rand(i+681)*14+Math.sin(time*1.7+i)*4,horizon+4+i,3+rand(i+71)*9,1,'#ffce8590');
+if(moonMode==='sky'&&bit?.absent!=='moonOut')for(let i=0;i<28;i++)r(mx-9+rand(i+681)*14+Math.sin(time*1.7+i)*4,horizon+4+i,3+rand(i+71)*9,1,'#ffce8590');
 road(bottom);
-if(moonMode==='near'){mx=skyX-(view-anchor)*.92;my=bottom-70;r(mx-2,my+10,4,63,'#23213c');moon(mx,my,20,'near');if((mx<-28||mx>W+28)&&!away){away=true;if(stage==='near'){pause=true;mix.effect('stop',.62);sync();say('gone')}}}
+if(moonMode==='near'){mx=skyX-(view-anchor)*.92;my=bottom-70;r(mx-2,my+10,4,63,'#23213c');moon(mx,my,20,'near');if((mx<-28||mx>W+28)&&!away){away=true;if(stage==='near'){pause=true;mix.effect('stop',.62);sync();arrival='gone'}}}
  }
 if(trip.light>0)nightSky();
+actors();
 r(0,bottom-1,W,2,'#a27590');r(0,bottom+1,W,4,'#50415f');r(0,bottom+5,W,9,'#1b1c38');
 for(let j=0;j<2;j++){let x=12+j*27;r(x,0,3,16+j*4,'#151931');r(x-4,15+j*4,11,10,'#181d3a');r(x-2,17+j*4,7,5,'#364785')}
 const asleep=trip.on||['blanket','lift','license'].includes(stage);
-if(moonMode==='seat'){mx=catx+(closeUp?51:70);my=caty+1;moon(mx,my,21,asleep?'sleep':'seat');r(mx-13,my+20,11,3,'#ffad6c');r(mx+6,my+20,11,3,'#ffad6c')}
-cat(catx,caty);
-if(moonMode==='seat'&&asleep){
+if(moonMode==='seat'&&bit?.absent!=='moonOut'){mx=catx+(closeUp?51:70);my=caty+1;moon(mx,my,21,asleep?'sleep':'seat');r(mx-13,my+20,11,3,'#ffad6c');r(mx+6,my+20,11,3,'#ffad6c')}
+if(bit?.absent!=='catOut')cat(catx,caty);
+if(moonMode==='seat'&&asleep&&bit?.absent!=='moonOut'){
  for(let i=0;i<15;i++){
    const edge=Math.floor(19+i*.54);r(mx-edge,my+8+i,2*edge,1,i<3?'#ffe1af':i%7===1?'#f9a597':'#bd526a');
    if(i>=3)for(let j=-15;j<edge;j+=9)r(mx+j,my+8+i,2,1,'#ec8991')
@@ -558,7 +991,7 @@ function fade(g,val,t=.045){if(g){g.gain.cancelScheduledValues(ctx.currentTime);
 function levels(){
 ctl();if(!ctx)return;
 fade(master,on&&!document.hidden?1:0,.018);
-fade(music,0.35*(pause ? .53 : 1)*(stage==='rest' ? .8 : 1),.2);fade(fx,0.58,.025);
+fade(music,(bit?.dark ? .04 : bit?.store ? .15 : .35)*(pause ? .53 : 1)*(stage==='rest' ? .8 : 1),.2);fade(fx,0.58,.025);
 }
 function decode(name){
 let raw=atob(files[name]),binary=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)binary[i]=raw.charCodeAt(i);
@@ -626,7 +1059,7 @@ function showLines([i,t,options]){
  caption(i,t);$('opts').replaceChildren();
  options.forEach(([label,to],j)=>{
   const b=document.createElement('button');b.textContent=label;if(!j)b.className='main';
-  b.onclick=typeof to==='function'?to:()=>go(to);$('opts').append(b)
+  b.onclick=typeof to==='function'?to:()=>chooseMain(to,j);$('opts').append(b)
  })
 }
 let current;
@@ -636,24 +1069,26 @@ function say(key){
 function aside(i,text,again,label){
  showLines([i,text,[['刚才说到哪儿了？',()=>showLines(current)],[label,again]]])
 }
-function sync(){mix.levels();
+function sync(){mix.levels();if(bit){bitControls();return}
 if(trip.on){
  month();
  $('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
- $('hint').textContent='拖窗 · 戳星';return
+ $('hint').textContent='地球代班';return
 }
 $('speed').textContent=pause?'已停靠':dir>0?'行驶中':'反向行驶';
 $('reverse').textContent=dir>0?'倒着开':'正向开';
 $('halt').dataset.paused=String(pause);$('halt').textContent=pause?'开车':'停车';
-$('hint').textContent=moonMode==='near'?'拖车窗 · 找月亮':moonMode==='seat'?'戳戳两位乘客':'拖车窗 · 戳猫和月亮'
+$('hint').textContent=moonMode==='near'?'路边临停':moonMode==='seat'?'后排靠窗':'夜班车'
 }
 function go(key){
+if(key==='intro'){finishBit(true);newRide()}
+arrival='';
 if(key==='orbit'){
  Object.assign(trip,{on:true,light:reduced.matches?1:0,p:0,met:0,shoot:[],taps:0,remember:0});
  dir=1;pause=true;visit=false;mix.effect('moon');sync();say('orbit');draw();return
 }
 if(key==='forward'||key==='rewind'){mix.effect('reverse',.5);moveSeason(key==='forward'?1:-1);return}
-if(key==='skip'){travel(dir>0?1:0);draw();return}
+if(key==='skip'){travel(dir>0?1:0);if(arrival){say(arrival);arrival=''}draw();return}
 if(trip.on&&['wake','home','intro'].includes(key)){
  trip.on=false;trip.shoot=[];trip.remember=0;dir=1;pause=reduced.matches;
  if(reduced.matches||key==='intro')trip.light=0;
@@ -664,9 +1099,10 @@ else if(['near','seat','last','wave','moon','sky'].includes(key))mix.effect('moo
 else if(key==='rest')mix.effect('cat',.66);
 else mix.effect('reverse',.25);
 if(key==='race'){dir=-dir;pause=false;fast=1;key='back'}
-if(key==='intro'){heard.clear();catClick=moonClick=glassClick=0;view=0;blink=paw=driverTaps=0;closeUp=false;moonMode='sky';away=false;dir=1;fast=0;pause=matchMedia('(prefers-reduced-motion: reduce)').matches}
+if(key==='intro'){heard.clear();catClick=moonClick=0;view=0;blink=paw=driverTaps=0;closeUp=false;moonMode='sky';away=false;dir=1;fast=0;pause=matchMedia('(prefers-reduced-motion: reduce)').matches}
 if(key==='check'){dir=-dir;pause=false;fast=1.6}
-if(key==='gas'){pause=false;fast=4;sync();showLines(current);return}
+if(key==='gas'){pause=false;fast=4;sync();current=D('我就松了一下刹车。','往后看','gone','赶紧停下','return');showLines(current);return}
+if(key==='gone'){view=anchor+dir*(W+50)/.92;away=true;pause=true}
 if(key==='near'){moonMode='near';fast=0;anchor=view;away=false;pause=true}
 if(key==='return'){dir=view>anchor?-1:1;view=anchor-dir*Math.min(Math.abs(view-anchor),W);pause=false;visit=true;away=true;fast=3}
 if(['mine','now','wave','both','paw','keepsake','twoPaws'].includes(key))paw=1.6;
@@ -678,16 +1114,29 @@ if(key!=='return')visit=false;
 say(key);sync();draw()
 }
 function reverse(){
+ if(bitHandle('reverse'))return;
+ if(!trip.on&&canInterrupt()&&++ride.reversals>=3){startBit('reverse');return}
  if(trip.on){mix.effect('reverse');moveSeason(trip.p<=0?1:trip.p>=1?-1:-dir);return}
  mix.effect('reverse');visit=false;dir=-dir;sync();if(stage==='intro')say('back');draw()
 }
 function toggle(){
+ if(bitHandle('halt'))return;
+ if(!trip.on&&!ride.seen.has('shop')&&canInterrupt()&&moonMode!=='near'&&(!pause||reduced.matches)){startBit('shop');return}
  if(trip.on&&pause){moveSeason(dir);return}
  pause=!pause;mix.effect(pause?'stop':'reverse');sync();
  if(pause&&stage==='intro')say('stopped')
 }
-let catClick=0,moonClick=0,glassClick=0;
+let catClick=0,moonClick=0;
 function pokeMoon(){
+ if(bitHandle('moon'))return;
+ if(canInterrupt()){
+  ride.cat=0;ride.moon++;
+  if(ride.moon>=10){startBit('warning');return}
+  if(ride.moon>=6){
+   const barks=['我刚补的坑。','你是按楼层吗？','八楼到了，出去。','你再戳一下试试。'];
+   aside(2,barks[ride.moon-6],pokeMoon,'就一下');blink=.42;still=.8;mix.effect('moon',.42);draw();return
+  }
+ }
  mix.effect('moon');blink=.58;still=1;
  if(moonMode==='sky'&&['intro','stopped','back','far','check','caught','mist'].includes(stage)){say('moon');draw();return}
  const lines=trip.on||['lift','blanket','license'].includes(stage)?
@@ -697,6 +1146,8 @@ function pokeMoon(){
  aside(2,lines[moonClick++%lines.length],pokeMoon,'再碰一下');draw()
 }
 function pokeCat(){
+ if(bitHandle('cat'))return;
+ if(canInterrupt()){ride.moon=0;if(++ride.cat>=5){startBit('cats');return}}
  mix.effect('cat');paw=1.4;
  const lines=trip.on?['她睡着了，爪子我都不敢收。','等会儿天亮了，能不能先别叫我？','要是做梦，这会儿千万别踩刹车。']:
  moonMode==='seat'?['我往旁边挪了半寸。她也挪了。','尾巴，你别自己过去。','她刚叫我阿福。没加「招财」两个字。','今天这班车怎么开得这么快。']:
@@ -704,43 +1155,48 @@ function pokeCat(){
  aside(1,lines[catClick++%lines.length],pokeCat,'挠挠下巴');draw()
 }
 function pokeDriver(){
+ if(bitHandle('driver'))return;
+ if(canInterrupt()&&!trip.on&&driverTaps===2){driverTaps=0;startBit('shop');return}
  mix.effect('reverse',.32);
  const lines=['能不能别总拍我？我一激动，就想给人报站。','一脚油门的事。你俩聊，我松着呢。','前门上，后门下。有话尽量当面讲。','放心，行车记录仪朝外。','我耳朵背。从「喜欢」往前，都没听清。'];
  aside(0,lines[driverTaps++%lines.length],pokeDriver,'师傅，再唠两句')
 }
-function pokeGlass(){
- mix.effect('moon',.35);blink=.3;
- const lines=['有人在玻璃上写了一句「到家叫我」。','有个猫鼻印，旁边的雾刚好圆了一圈。','窗上的水珠拐了个弯，两滴挤成了一滴。','后排的窗户，今天又没关严。'];
- aside(3,lines[glassClick++%lines.length],pokeGlass,'再擦一擦')
-}
 $('reverse').onclick=reverse;$('halt').onclick=toggle;$('start').onclick=()=>{drag=null;go('intro');window.scrollTo(0,0)};
 $('avatar').onclick=()=>{if(trip.on&&$('who').textContent===roles[4])touchSky(...starPos());else if($('who').textContent===roles[2])pokeMoon();else if($('who').textContent===roles[1])pokeCat();else pokeDriver()};
 function coord(e){let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
-cv.onpointerdown=e=>{let [x,y]=coord(e);cv.setPointerCapture(e.pointerId);drag={x,y,v:view,p:trip.p,moved:false,id:e.pointerId};cv.style.cursor='grabbing'};
+cv.onpointerdown=e=>{if(e.isPrimary===false)return;let [x,y]=coord(e);cv.setPointerCapture(e.pointerId);drag={x,y,v:view,p:trip.p,moved:false,id:e.pointerId};cv.style.cursor='grabbing'};
 cv.onpointermove=e=>{let [x,y]=coord(e);if(!drag){cv.style.cursor=(trip.on||Math.hypot(x-mx,y-my)<29||Math.hypot(x-catx,y-caty)<26)?'pointer':'grab';return}
-if(drag.id===e.pointerId&&(drag.moved||Math.abs(x-drag.x)>3)){
- drag.moved=true;
+if(drag.id===e.pointerId&&(drag.moved||Math.abs(x-drag.x)>6)){
+ drag.moved=true;if(bit)return;
  if(trip.on){
   if(!pause){pause=true;sync()}
-  if(stage!=='peek'&&limit(drag.p+(x-drag.x)/(W*.55))!==trip.p)say('peek');
+  if(limit(drag.p+(x-drag.x)/(W*.55))!==trip.p){arrival='';if(stage!=='peek')say('peek')}
   const p=drag.p+(x-drag.x)/(W*.55);
   travel(p);draw();return
  }
  visit=false;view=drag.v-(x-drag.x)*1.25;draw()}};
-cv.onpointerup=e=>{if(!drag)return;let [x,y]=coord(e);let tap=!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<4;drag=null;cv.style.cursor='grab';
-if(!tap)return;if(Math.hypot(x-mx,y-my)<30)pokeMoon();else if(Math.hypot(x-catx,y-caty)<28)pokeCat();else if(trip.on)touchSky(x,y);else pokeGlass()};
-cv.onpointercancel=()=>{drag=null};cv.onkeydown=e=>{if(['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key))e.preventDefault();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(trip.on){pause=true;travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}view+=e.key==='ArrowRight'?24:-24;draw()}if(e.key===' ')toggle();if(e.key==='Enter'){if(trip.on)touchSky(...starPos());else pokeMoon()}};
+cv.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const [x,y]=coord(e),d=drag;drag=null;cv.style.cursor='grab';
+ if(d.moved){
+   if(!bit&&!trip.on&&Math.abs(x-d.x)>W*.27&&canInterrupt()&&++ride.swipes>=3)startBit('glass');
+   return
+ }
+ if(Math.hypot(x-d.x,y-d.y)<8)tapScene(x,y)
+};
+cv.onpointercancel=()=>{drag=null};cv.onkeydown=e=>{if(['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key))e.preventDefault();if(!bit&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(trip.on){pause=true;travel(trip.p+(e.key==='ArrowRight'?1:-1)/6);sync();draw();return}view+=e.key==='ArrowRight'?24:-24;draw()}if(e.key===' ')toggle();if(e.key==='Enter')tapWindow()};
 let prev=0;
 function frame(t){
 if(t-prev>31){let dt=Math.min(.08,(t-prev)/1000);prev=t;
-let change=paw>0||trip.light!==(trip.on?1:0)||trip.remember>0||trip.shoot.length;
+bitTime();
+let change=!!bit||paw>0||trip.light!==(trip.on?1:0)||trip.remember>0||trip.shoot.length;
 if(change){
  paw=Math.max(0,paw-dt);
  trip.light=limit(trip.light+(trip.on?1:-1)*dt*.74);
  trip.remember=Math.max(0,trip.remember-dt);
  trip.shoot=trip.shoot.filter(m=>(m.life-=dt*1.3)>0);
 }
-if(trip.on){if(!reduced.matches)time+=dt;if(!pause&&!drag&&trip.light===1)travel(trip.p+dir*dt/5.6)}
+if(trip.on){if(!reduced.matches)time+=dt;if(!bit&&!pause&&!drag&&trip.light===1)travel(trip.p+dir*dt/5.6)}
 else if(!pause&&!drag){time+=dt;fast=Math.max(0,fast-dt);view+=dir*dt*((visit||fast>0)?Math.max(165,W*.51):36);
 if(visit&&(view-anchor)*dir>=0){visit=false;view=anchor;pause=true;mix.effect('stop',.56);sync();draw()}}
 blink=Math.max(0,blink-dt);if(change||(trip.on&&!reduced.matches)||!pause||drag||blink>0||visit||still>0)draw();still=blink}
