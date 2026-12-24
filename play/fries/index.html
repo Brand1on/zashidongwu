@@ -45,7 +45,7 @@ canvas{touch-action:none;cursor:pointer}
 #art[data-scene=mob] #tally{left:11%;right:auto;top:11%;font-size:4.6cqw;transform:rotate(-1deg)}
 #art[data-scene=mob] #lower .mark{background:#0f3451;color:#ffe8bf}
 #art[data-scene=mob] #lower{bottom:6%}
-#crowd{object-fit:cover;object-position:center top;animation:reveal .34s ease-out;background:#ffecc3}
+#crowd{object-fit:cover;object-position:center top;background:#ffecc3}
 @keyframes reveal{from{opacity:.4}to{opacity:1}}
 #cover:before{content:'号 外';position:absolute;left:48%;top:22%;z-index:1;padding:0 2cqw;transform:rotate(-9deg);color:#ce381c;border:.65cqw solid;font-size:5cqw;font-weight:950;line-height:1.45;border-radius:4px}
 #lower{line-height:1.5;font-size:4.45cqw}
@@ -80,8 +80,8 @@ canvas{touch-action:none;cursor:pointer}
 
 #art[data-scene=fail] #sea,#art[data-scene=fail] #water,#art[data-scene=cinema] #sea{visibility:hidden}
 #art[data-scene=fail]{background:#11324a}
-#loss{height:72%;object-fit:cover;object-position:center 44%;animation:flash .44s ease-out;clip-path:polygon(0 0,100% 0,100% 99%,85% 98%,66% 100%,51% 98%,27% 99%,8% 98%,0 99%)}
-@keyframes flash{from{filter:brightness(2.1)}to{filter:brightness(1)}}
+#loss{height:72%;object-fit:cover;object-position:center 44%;clip-path:polygon(0 0,100% 0,100% 99%,85% 98%,66% 100%,51% 98%,27% 99%,8% 98%,0 99%)}
+
 #art[data-scene=fail] #call,#art[data-scene=fail] #tally{background:#ffecc6;color:#bc341a;top:63%;font-size:5.6cqw;padding:1cqw 2cqw;left:5%;right:auto}
 #art[data-scene=fail] #tally{left:auto;right:5%;background:#bf2d14;color:#fff1cb;font-size:4cqw}
 #art[data-scene=fail] #mute{background:#ffeaca}
@@ -136,8 +136,19 @@ canvas{touch-action:none;cursor:pointer}
 #art[data-scene=result] #duo b{font-size:5.3cqw}
 #art[data-scene=result] #duo{font-size:4.8cqw}
 #art[data-scene=mob] #call{font-size:6.3cqw}
-#art[data-scene=mob] #crowd{animation:push .56s ease-out}
-@keyframes push{from{transform:scale(1.23);opacity:.25}}
+#cut{pointer-events:none;z-index:1}
+#art[data-shot] #lower,#art[data-shot] #mute{z-index:3}
+#art[data-shot] #call,#art[data-shot] #tally,#art[data-shot] #deed{z-index:2}
+#art[data-shot=closing] #call,#art[data-shot=closing] #tally{opacity:0}
+#art[data-shot=closing] #line{opacity:0}
+#art[data-shot=opening] #line{transition:opacity .18s}
+#art[data-shot][data-scene=fail] #lower{animation:arrival .38s ease-out}
+#art[data-scene=mob] #tally{background:#ffecc6;padding:.24em .52em;transform:rotate(2deg)}
+@keyframes arrival{0%,50%{opacity:0}100%{opacity:1}}
+#art[data-shot=opening] #call,#art[data-shot=opening] #tally{transition:opacity .18s}
+#paper{transform-origin:80% 92%;animation:unfold .46s cubic-bezier(.2,.8,.3,1)}
+@keyframes unfold{from{transform:translateY(65%) rotate(9deg) scale(.78)}}
+
 
 .edition{display:flex;justify-content:center;gap:1ch;font-size:3.4cqw;margin-top:3cqw}.edition a{display:block;padding:2cqw;color:inherit}
 
@@ -162,6 +173,7 @@ canvas{touch-action:none;cursor:pointer}
 </style></head><body>
 <main id="art">
 <img id="sea" src="sea.jpg" alt="">
+<canvas id="cut" hidden aria-hidden="true"></canvas>
 <canvas id="water" width="900" height="1740" aria-label="海面"></canvas>
 <div class="call" id="call"></div><div id="tally"></div>
 <button id="mute" aria-label="静音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -308,6 +320,7 @@ function fit(){h=400*c.clientHeight/c.clientWidth;c.height=Math.round(h*2.25);g.
 fit();new ResizeObserver(()=>{fit();clearTouches()}).observe(c);
 const order=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function screen(p,title,line,button){
+ cueShot(phase,p);
  phase=p;age=0;$('deed').hidden=true;back.hidden=p!=='result';$('loss').hidden=p!=='fail';wait=0;$('go').disabled=false;$('art').dataset.scene=p;$('paper').hidden=p!=='press';$('crowd').hidden=p!=='mob';$('extra').hidden=p!=='result';$('water').setAttribute('aria-label',title+'。'+line.replace(/<[^>]*>/g,''));
  $('call').textContent=title;$('line').innerHTML=line;
  $('go').hidden=!button;$('go').textContent=button||'';
@@ -483,7 +496,7 @@ function blocked(x,y){return level>=2&&traffic().some(([a,b,w,h,id])=>(level===3
 function behindTraffic(x,y){
  return level>=2&&traffic().some(([a,b,width,height,id])=>{
  if(level===2&&id==='boat')return false;
- const angle=id==='fly'?.94:0,cs=Math.cos(angle),sn=Math.sin(angle);
+ const angle=id==='fly' ? .94 : 0,cs=Math.cos(angle),sn=Math.sin(angle);
  return Math.abs((x-a)*cs+(y-b)*sn)<=width/2&&Math.abs((y-b)*cs-(x-a)*sn)<=height/2
  })
 }
@@ -762,6 +775,116 @@ let day=0,sun=0,setting=0,grain=[],shot=0,skipped=false;
 for(let n=0;n<380;n++){const a=n*2.39996323,r=Math.sqrt((n*.432573)%1)*30;grain.push([r*Math.cos(a),r*Math.sin(a)])}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smooth=k=>(k=clamp(k,0,1),k*k*(3-2*k)),lerp=(a,b,q)=>a+(b-a)*q;
+// One non-interactive camera layer. A new action always cancels the shot,
+// so there is no extra game state, queued callback or countdown behind it.
+const cut=$('cut'),lens=cut.getContext('2d'),plate=document.createElement('canvas');
+let sceneCut=null;
+function dropShot(){
+ if(!sceneCut)return;
+ sceneCut=null;cut.hidden=true;delete $('art').dataset.shot
+}
+function cueShot(from,to){
+ dropShot();
+ if(calm)return;
+ const id=from+'-'+to;
+ const length={'cover-intro':.87,'intro-ready':.61,'pass-ready':.36,'pass-knots':.48,
+ 'loop-mob':1.63,'mob-start':.93,'miss-fail':1.16,'knots-fail':1.16,
+ 'run-fail':1.16,'fail-cinema':.45,'clear-start':.36}[id];
+ if(!length)return;
+ cut.width=plate.width=c.width;cut.height=plate.height=c.height;
+ lens.setTransform(c.width/400,0,0,c.height/h,0,0);
+ const k=plate.getContext('2d');
+ let focal=[.5,.51];
+ if(from==='cover')k.drawImage($('cover').querySelector('img'),0,0,plate.width,plate.height);
+ else if(from==='mob')crowdFrame(k,plate.width,plate.height);
+ else if(from==='fail'){
+ k.fillStyle='#11324a';k.fillRect(0,0,plate.width,plate.height);
+ k.drawImage($('loss'),0,0,plate.width,Math.min(.72*plate.height,1.3*plate.width))
+ }else{
+ k.drawImage(sea,0,0,plate.width,plate.height);k.drawImage(c,0,0);
+ if(from==='miss'){
+ const b=wrong||flock.find(b=>b.stole&&!b.found);
+ if(b)focal=[b.x/400,yOf(b)/h]
+ }
+ if(from==='run'||from==='clear')focal=[bag.x/400,bag.y];
+ if(from==='knots'){
+ const s=seats[route.values().next().value];
+ if(s!==undefined){const [x,y]=seat(s);focal=[x/400,y/h]}
+ }
+ }
+ sceneCut={id,to,length,focal};
+ cut.hidden=false;$('art').dataset.shot='closing';
+ project(plate,.5,.5,1)
+}
+// Match the full-bleed illustration's object-fit:cover and top alignment.
+function crowdFrame(ctx,W,H){
+ const pic=$('crowd'),r=Math.max(W/pic.naturalWidth,H/pic.naturalHeight);
+ const width=pic.naturalWidth*r;
+ ctx.drawImage(pic,(W-width)/2,0,width,pic.naturalHeight*r)
+}
+function project(pic,x,y,z,opacity=1,H=h){
+ if(opacity<=0)return;
+ const iw=pic.naturalWidth||pic.width,ih=pic.naturalHeight||pic.height,W=iw/z,L=ih/z;
+ lens.save();lens.globalAlpha=opacity;
+ lens.drawImage(pic,clamp(iw*x-W/2,0,iw-W),clamp(ih*y-L/2,0,ih-L),W,L,0,0,400,H);
+ lens.restore()
+}
+function renderShot(){
+ if(!sceneCut)return;
+ const {id,to,length,focal}=sceneCut;
+ if(to!==phase||age>=length||cut.height!==c.height){dropShot();return}
+ // Use normalized frame time; the scene clock freezes when the page is hidden.
+ const u=age/length,e=(start,end)=>smooth((u-start)/(end-start));
+ lens.clearRect(0,0,400,h);
+ let reveal=.5;
+ if(to==='fail'){
+ // Move in on the actual mistake, follow the press flash from camera to
+ // raised trophy and down to the interviewer, then settle on the full picture.
+ const H=Math.min(.72*h,520),pan=e(.38,.69),back=e(.69,1);
+ const pic=$('loss');
+ lens.save();
+ lens.beginPath();
+ for(const [a,b] of [[0,0],[1,0],[1,.99],[.85,.98],[.66,1],[.51,.98],[.27,.99],[.08,.98],[0,.99]])lens.lineTo(a*400,b*H);
+ lens.closePath();lens.clip();
+ project(pic,lerp(.31,.77,pan),lerp(.25,.64,pan),1+.72*(1-back),1,H);
+ lens.restore();
+ project(plate,...focal,1+.58*e(0,.31),1-e(.22,.36));
+ const flash=1-Math.abs(u-.29)/.075;
+ if(flash>0){lens.fillStyle='rgba(255,244,205,'+flash*.84+')';lens.fillRect(0,0,400,H)}
+ reveal=.37
+ }else if(id==='loop-mob'){
+ // Follow the ring inward. Match the eight witnesses to the press photo,
+ // land on the editor's glasses, then the open beak, then the fries.
+ const dive=e(0,.29),yaw=e(.36,.63),wide=e(.64,1);
+ const pic=$('crowd'),ratio=Math.max(400/pic.naturalWidth,h/pic.naturalHeight);
+ const W=pic.naturalWidth*ratio,H=pic.naturalHeight*ratio,z=1+1.14*(1-wide);
+ const cx=lerp(.316,.505,yaw),cy=.38+.24*yaw+.18*wide;
+ lens.drawImage(pic,clamp(200-cx*W*z,400-W*z,0),clamp(h*.5-cy*H*z,h-H*z,0),W*z,H*z);
+ project(plate,.5,.51,1+.7*dive,1-e(.19,.35));
+ for(let i=0;i<8&&u<.34;i++){
+ const [a,b]=seat(i),k=e(i*.008,.34),size=65+70*k;
+ lens.save();lens.globalAlpha=k*(1-e(.22,.34));lens.translate(lerp(a,200,k),lerp(b,h*.55,k));
+ lens.rotate(Math.atan2(h*.55-b,200-a)-pi/2);lens.drawImage($('fly'),-size/2,-size*.40,size,size*.66);lens.restore()
+ }
+ reveal=.67
+ }else if(id==='mob-start'){
+ // Find the editor in the back row and carry him to the steerable position.
+ const reach=e(0,.46);
+ const img=$('crowd'),scale=Math.max(400/img.naturalWidth,h/img.naturalHeight);
+ const eyes=.316,yy=.38*img.naturalHeight*scale/h,xx=.5+(eyes-.5)*img.naturalWidth*scale/400;
+ project(plate,xx,yy,1+1.36*reach,1-e(.39,.66));
+ reveal=.67
+ }else if(id==='cover-intro'){
+ const zoom=e(0,.72);
+ project(plate,.27,.422,1+1.47*zoom,1-e(.44,.84));
+ reveal=.64
+ }else{
+ const [a,b]=focal,move=e(0,1);
+ project(plate,a,b,1+move*(id==='intro-ready' ? .68 : .21),1-e(.08,1));
+ reveal=.36
+ }
+ if(u>reveal&&$('art').dataset.shot!=='opening')$('art').dataset.shot='opening'
+}
 function intro(){
  const y=.51*h+6*Math.cos(age*3);
  hero(200,y,calm?225:218+70*(1-smooth(age/.82)),.04*Math.sin(age*4))
@@ -923,11 +1046,17 @@ function drawDefense(){
  g.beginPath();g.arc(x,y,26+(1-f.age/f.delay)*16,0,pi*2);g.lineWidth=3;g.strokeStyle=f.age<f.track?'#ffce24':'#ff431b';g.stroke()
  }
  if(gate)drawGate();g.restore();const x=bag.x,y=bag.y*h;
+ if(sceneCut?.id==='mob-start'){
+ const lift=smooth((age/sceneCut.length-.39)/.61),arc=Math.sin(pi*lift);
+ hero(x+58*arc,y-4-92*arc,lerp(183,115,lift),-.28*arc+.035*Math.sin(4*t)*lift);
+ if(lift<1)return
+ }else{
  g.save();g.translate(x,y);g.rotate(clamp((bag.tx-x)*.004,-.28,.28)+.035*Math.sin(4*t));
  if(invulnerable>.05&&Math.sin(t*32)>0)g.globalAlpha=.5;
  let size=phase==='start'?115:77;
  hero(0,-4,size);
- g.restore();
+ g.restore()
+ }
  for(const f of flight){
  let progress=f.s<0?Math.min(f.d*.27,52)*f.age/f.delay:f.s;
  let a=f.x+f.ux*progress,b=f.y+f.uy*progress;
@@ -1042,6 +1171,7 @@ function tick(now){
  g.restore()
  }
  }
+ renderShot()
  }
  requestAnimationFrame(tick)
 }
