@@ -140,6 +140,25 @@ canvas{touch-action:none;cursor:pointer}
 @keyframes push{from{transform:scale(1.23);opacity:.25}}
 
 .edition{display:flex;justify-content:center;gap:1ch;font-size:3.4cqw;margin-top:3cqw}.edition a{display:block;padding:2cqw;color:inherit}
+
+/* 赛后采访 • 码头失物招领处 */
+#art[data-scene=fail] #line{line-height:1.46;letter-spacing:.015em}
+#art[data-scene=fail] #lower{top:min(74%,135cqw);gap:3.4cqw}
+#art[data-scene=fail] #tally{font-variant-numeric:tabular-nums}
+#deed{position:absolute;top:min(52%,93cqw);left:7%;width:86%;padding:3.4cqw 5cqw;color:#13344a;background:#fff0ca;box-shadow:0 1.4cqw 0 #162b3680;transform:rotate(-3deg);text-align:left;pointer-events:none;z-index:1;animation:award .38s ease-out}
+#deed:before{content:'';position:absolute;inset:1cqw;border:.82cqw double #15334a}
+#deed strong{display:block;font:1000 6.2cqw/1.35 STSong,'Songti SC',serif;letter-spacing:.12em}
+#deed small{font-size:3.3cqw;font-weight:750}
+#deed em{position:absolute;top:12%;right:5%;border:.95cqw double;border-radius:50%;transform:rotate(15deg);color:#bb2815;padding:1.9cqw 1.3cqw;font:900 3.5cqw/1.13 sans-serif;text-align:center}
+@keyframes award{from{transform:translateY(40%) rotate(4deg);opacity:0}}
+#paper .wire{border-top:.55cqw solid;padding-top:2cqw;margin-top:3cqw}
+#paper .wire h2{color:#a52b17;font-size:5cqw;letter-spacing:.07em}
+#paper .wire h2 span{float:right;font:700 3.2cqw/2 sans-serif;color:#222019}
+#paper .wire h3{margin:2.2cqw 0 0;font-size:4.55cqw}
+#paper .wire p{margin-top:.7cqw}
+#paper .wire cite{display:block;margin-top:1cqw;letter-spacing:.015em;font:600 max(11px,3.15cqw)/1.55 sans-serif;color:#635344;user-select:text;-webkit-user-select:text}
+#paper .wire cite+h3{padding-top:1.6cqw;border-top:1px dashed #68543c}
+#paper .wire{padding-bottom:3cqw}
 </style></head><body>
 <main id="art">
 <img id="sea" src="sea.jpg" alt="">
@@ -153,6 +172,7 @@ canvas{touch-action:none;cursor:pointer}
 <img id="pier" src="pier.jpg" alt="两只海鸥坐在码头看海"><div id="duo" aria-live="polite"></div>
 <img id="one" src="one.png" alt="" hidden><img id="fly" src="fly.png" alt="" hidden>
 <img id="crowd" src="mob.jpg" alt="八只海鸥围住了薯条袋" hidden>
+<div id="deed" hidden><strong>折叠椅产权证</strong><small>受访二十次　获颁一把　限坐一鸥</small><em>码头<br>公章</em></div>
 <img hidden id="boat" src="boat.png" alt=""><img hidden id="loss" src="loss.jpg" alt="海鸥脚踩空薯条盒，高举奖杯，记者向你递来话筒">
 <img hidden id="wide" src="wide.jpg" alt=""><img hidden id="pair" src="pair.jpg" alt="">
 <article id="paper" hidden>
@@ -167,6 +187,18 @@ canvas{touch-action:none;cursor:pointer}
 <section class="cols"><div><h2>独家　消息从哪儿来</h2><p>本报记者循着八份证词，终于拨通了第一位爆料者的电话。</p><p>裤兜响了。</p></div>
 <div><h2>更正启事</h2><p>昨日「八个独立消息源」应为「一个消息转了八圈」。</p><p>另，海鸥没有裤兜。</p></div></section>
 <section class="ad"><img src="ad.jpg" alt="一根薯条立在展台上"><div><small>广　告　／　限量一根</small><h2>传 家 薯</h2>三代同堂，轮流闻香。<br>曾祖父忍住了。你呢？</div></section>
+<div class="wire">
+<h2>本报资料室<span>本栏由两脚兽供稿</span></h2>
+<h3>一擦肩，怎么就跟错了鸥？</h3>
+<p>薯条一藏，你得同时盯住几只贼。这叫<b>多目标追踪</b>。两只贴身擦过，眼睛还跟得上，身份却可能跟串了。</p>
+<p>有组实验把目标之间的间距分布控制住，再大幅改变速度和追踪时间，成绩没怎么变。本报据此决定，今后集体作案，尽量挤一点。</p>
+<cite>Franconeri 等，2010 · Psychological Science<br>DOI　10.1177/0956797610373935</cite>
+<h3>一只鸥说八遍，算民意吗？</h3>
+<p>本报沿红线追了一圈，八张嘴用的是同一条消息。八份口供，独立核实的次数为零。</p>
+<p>实验里，同一个人反复说某个观点，听众也可能高估有多少人赞成。听熟了，就像到处都有人这么说。</p>
+<p>主编说本栏办得好。主编说本栏办得好。主编说本栏办得好。</p>
+<cite>Weaver 等，2007 · Journal of Personality and Social Psychology<br>DOI　10.1037/0022-3514.92.5.821</cite>
+</div>
 <footer>主编兼目击者　鸥某　 ·　印刷八份<button id="fold">收报</button></footer>
 <div class="edition">杂食动物 · <details class="library"><summary>全部作品</summary><a href="/zashidongwu/play/night-bus/">月亮跟了我十七站</a><a href="/zashidongwu/play/fries/">薯条大劫案</a></details></div>
 </article>
@@ -242,7 +274,7 @@ function verifyClock(){
   unlock(false)
  },950)
 }
-function leave(){away=true;silence();held=null;hot=-1;arrows.clear()}
+function leave(){clearTouches();away=true;silence();held=null;hot=-1;arrows.clear()}
 function enter(){
  if(document.hidden)return;
  away=false;last=performance.now();unlock();verifyClock()
@@ -273,10 +305,10 @@ for(const type of ['pointerdown','touchend','keydown','click'])document.addEvent
 let misses=0;let phase='cover',level=1,flock=[],won=0,age=0,last=0,t=0,bursts=[],wrong,wait=0,h=780,w=86,attempt=0;
 const paper='#ffecc5',red='#e73314',ink='#10314a',rand=Math.random,pi=Math.PI;
 function fit(){h=400*c.clientHeight/c.clientWidth;c.height=Math.round(h*2.25);g.setTransform(2.25,0,0,2.25,0,0)}
-fit();new ResizeObserver(fit).observe(c);
+fit();new ResizeObserver(()=>{fit();clearTouches()}).observe(c);
 const order=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function screen(p,title,line,button){
- phase=p;age=0;back.hidden=p!=='result';$('loss').hidden=p!=='fail';wait=0;$('go').disabled=false;$('art').dataset.scene=p;$('paper').hidden=p!=='press';$('crowd').hidden=p!=='mob';$('extra').hidden=p!=='result';$('water').setAttribute('aria-label',title+'。'+line.replace(/<[^>]*>/g,''));
+ phase=p;age=0;$('deed').hidden=true;back.hidden=p!=='result';$('loss').hidden=p!=='fail';wait=0;$('go').disabled=false;$('art').dataset.scene=p;$('paper').hidden=p!=='press';$('crowd').hidden=p!=='mob';$('extra').hidden=p!=='result';$('water').setAttribute('aria-label',title+'。'+line.replace(/<[^>]*>/g,''));
  $('call').textContent=title;$('line').innerHTML=line;
  $('go').hidden=!button;$('go').textContent=button||'';
  $('lower').className=p==='end'?'end':'';
@@ -288,6 +320,7 @@ const goal=()=>level+1, shuffleTime=()=>[0,1.55,1.86,2.1][level], chaseTime=()=>
 function tally(){$('tally').textContent=phase==='ready'?'偷吃的有 '+goal()+' 只':'抓到 '+won+' / '+goal()}
 function limit(){return Math.min(.76,.972-183/h)}
 function round(){
+ clearTouches();
  clockSea=0;windSign=rand()<.5?-1:1;won=0;wrong=null;bursts=[];attempt++;
  expired=false;
  const count=8+2*level,spots=order(Array.from({length:12},(_,j)=>[52+j%4*98,.282+Math.floor(j/4)*.188]));
@@ -329,11 +362,66 @@ function physics(dt){
  }
 }
 function yOf(b){return Math.min(b.y,limit())*h+Math.sin(t*3+b.seed)*2}
+// Only recently displayed positions count. Never predict through a collision.
+const trail=[],ripples=[];
+function clearTouches(){trail.length=ripples.length=0}
+function rememberFlock(){
+ while(trail.length && t-trail[0].at>.09)trail.shift();
+ trail.push({at:t,points:flock.map(b=>[b.x,yOf(b)])})
+}
+// Conservative head, neck and body interiors measured on the left-facing
+// 400 x 300 sprite, centred in a 400 square. Don't punish beak/tail grazes.
+function solidGull(b,x,y){
+ const u=200+(x-b.x)*(b.vx>0?-400:400)/w,v=200+(y-yOf(b))*400/w;
+ return ((u-178)/54)**2+((v-127)/52)**2<1 ||
+        ((u-166)/50)**2+((v-183)/50)**2<1 ||
+        ((u-193)/88)**2+((v-237)/46)**2<1 ||
+        ((u-200)/130)**2+((v-262)/60)**2<1
+}
+function splash(x,y){
+ if(ripples.length>=8)ripples.shift();
+ ripples.push({x,y,at:t})
+}
+function drawRipples(){
+ while(ripples.length && t-ripples[0].at>.34)ripples.shift();
+ g.save();g.strokeStyle='#fff4cc';
+ for(const {x,y,at} of ripples){
+ const u=(t-at)/.34,r=4+23*u;
+ g.globalAlpha=1-u;g.lineWidth=2.4-1.6*u;
+ g.beginPath();g.ellipse(x,y,r,r*.32,0,.08,pi*1.87);g.stroke();
+ for(const k of [-1,0,1]){
+ const dx=k*(3+u*12),dy=-(1-u)*(6+u*(k?26:46));
+ line(x+dx,y+dy,x+dx+k*2,y+dy-3,'#fff4cc',2)
+ }
+ }
+ g.restore()
+}
 function point(x,y){
  if(phase!=='hunt'||blocked(x,y))return;
- let pick,dist=Infinity;
- for(const b of flock){if(b.found)continue;let d=Math.hypot(x-b.x,(y-yOf(b))*1.14);if(d<dist){pick=b;dist=d}}
- if(!pick||dist>w*.61)return;
+ let pick=null,dist=Infinity,second=Infinity,core=null,near=Infinity;
+ for(let i=0;i<flock.length;i++){
+ const b=flock[i];
+ const d=hyp(x-b.x,(y-yOf(b))*1.14)/w;
+ if(b.found||!b.stole){
+ near=Math.min(near,d);
+ if(!b.found&&solidGull(b,x,y))core=b;
+ continue
+ }
+ // The edge allowance shrinks from .63 widths to .45 over 90 ms.
+ let score=d;
+ for(const frame of trail){
+ const [a,z]=frame.points[i];
+ score=Math.min(score,hyp(x-a,(y-z)*1.14)/w+2*(t-frame.at))
+ }
+ if(score<dist){second=dist;dist=score;pick=b}
+ else second=Math.min(second,score)
+ }
+ if(dist<=.63){
+ if(core||near<dist+.055||second-dist<.055)return splash(x,y)
+ }else{
+ if(!core||behindTraffic(x,y))return splash(x,y);
+ pick=core
+ }
  if(!pick.stole){
  wrong=pick;misses++;play(0);
  screen('miss','抓错了！','叼过薯条的在这儿。','');
@@ -390,6 +478,15 @@ function traffic(){
  return [[-100+u*224,h*.47,156,104,'boat'],[520-(u-1.17)*485,h*(.31+.43*(u-1.17)),137,91,'fly']]
 }
 function blocked(x,y){return level>=2&&traffic().some(([a,b,w,h,id])=>(level===3||id==='fly')&&hyp((x-a)/w,(y-b)/h)<.4)}
+// Keep the original obstruction rule. At the edge of a moving overlay
+// the bounding box also protects against accusing a bird hidden beneath it.
+function behindTraffic(x,y){
+ return level>=2&&traffic().some(([a,b,width,height,id])=>{
+ if(level===2&&id==='boat')return false;
+ const angle=id==='fly'?.94:0,cs=Math.cos(angle),sn=Math.sin(angle);
+ return Math.abs((x-a)*cs+(y-b)*sn)<=width/2&&Math.abs((y-b)*cs-(x-a)*sn)<=height/2
+ })
+}
 function weather(){
  streaks(gust(),.27,.76);
  if(level>=2)for(const [x,y,w,h,id] of traffic()){
@@ -399,18 +496,44 @@ function weather(){
   g.drawImage($(id),-w/2,-h/2,w,h);g.restore()
  }
 }
+// The same reporter remembers the visitor, even after a change of event.
+const interviews={
+ 3:'哎，又是您。小王，搬把椅子。',
+ 7:'您先坐。刚才那位赢了，站着采就行。',
+ 15:'再来五回，按台里的规定，椅子归您。',
+ 20:'椅子您拿走。下一场采访，麻烦带来。'
+};
+function interview(kind,n){
+ if(interviews[n])return interviews[n];
+ if(n===21)return '人来了？椅子呢？';
+ if(n===30)return '刚才那把椅子上电视了。您挡着它了。';
+ if(n===50)return '椅子说，明天它想请一天假。';
+ const pick=lines=>lines[(n-1)%lines.length];
+ if(kind==='track'){
+ const left=goal()-won;
+ if(expired&&left===1)return pick(['最后那只，刚从您手底下游到我台。','差一只。方便说说您现在最想骂哪只吗？','跑掉那位托我转告，刚才它也挺紧张。']);
+ if(expired)return pick(['时间到。没抓着的请回原单位上班。','还有'+left+'只在逃。算了，算它们出差。','您等的是退潮，还是它们自首？','收网了。您这边还在选鱼竿。']);
+ if(left===1)return pick(['就差一只。您把它辩护律师抓了。','最后那只没抓着，倒是给它找了个替身。','您松手。您抓的是我。']);
+ return pick(['刚才被您指认的，是来报案的。','凭什么认出它？因为它长得像海鸥？','真凶刚鼓完掌，问您手累不累。','您松手。这只负责给嫌犯打码。','它说它有不在场证明。是您给开的。'])
+ }
+ if(kind==='string'){
+ if(expired)return pick(['证人等睡了。梦话算口供吗？','本台已收到您的毛线。毛衣呢？','最后一位证人改口了。它说晚安。']);
+ if(cross===1)return '就剩这一个结。两位决定不解了，结婚。';
+ return pick(['问您个事。现在谁审谁？','我说了三遍，您给我织了件毛衣。','您这张关系网，还挺适合捞鱼。'])
+ }
+ if(hitBy==='net')return pick(['门给您留了。您走的是墙。','网说它没动。您怎么说？','本港首次捕获一位主编。']);
+ if(launches===total&&avoided>=total-2)return pick(['最后这一口，我们看了六遍回放。','都准备给您颁奖了。颁给我吧。','就差一口气。我替您咽了。']);
+ return pick(['请问这趟外卖，您收配送费吗？','您刚才那下，正好递到我嘴里。','给大家介绍一下，本届赞助商。','您别急着走，桌子还没擦。'])
+}
 function lose(kind){
  held=null;hot=-1;arrows.clear();
- const taunts={
- track:['刚才被您指认的，是来报案的。','您凭什么认出他？因为他像海鸥？','您一伸手，真凶就开始鼓掌了。','认得这么准，考虑过做证人吗？'],
- string:['问您个事。现在谁审谁？','我说了三遍，你给我织了件毛衣。','您这张关系网，还挺适合捞鱼。'],
- guard:['请问这趟外卖，您收配送费吗？','您刚才那下，正好递到我嘴里。','给大家介绍一下，本届赞助商。','您别急着走，桌子还没擦。']
- };
- const nearMiss=kind==='guard'&&launches===total&&avoided>=total-2;
- const quote=expired?'不好意思，刚才等您等饿了。':kind==='guard'&&hitBy==='net'?'门给您留了。您走的是墙。':nearMiss?'最后这一口，我们看了六遍回放。':taunts[kind][losses%taunts[kind].length];
- losses++;retry=kind==='track'?round:kind==='string'?()=>knots(court,true):()=>setup(wave);
- screen('fail',expired?'收摊了':kind==='track'?'指错了':kind==='string'?'证人下班了':'就这一根！','“'+quote+'”','再来一次');
- $('tally').textContent=['码头体育台','赛后采访','前方连线'][losses%3];
+ const quote=interview(kind,++losses);
+ const title=kind==='track'?(expired?'差 '+(goal()-won)+' 只':'抓错了') :
+  kind==='string'?(expired?'证人下班了':'步数用完了'):hitBy==='net'?'撞网了':'被叼走了';
+ retry=kind==='track'?round:kind==='string'?()=>knots(court,true):()=>setup(wave);
+ screen('fail',title,'“'+quote+'”','再来一次');
+ $('tally').textContent='赛后采访 · 第 '+losses+' 回';
+ $('deed').hidden=losses!==20;
  wait=.26;$('go').disabled=true;play(0,.84);
  if(kind==='guard'){extra.hidden=false;extra.textContent='去码头歇会儿'}
 }
@@ -782,7 +905,7 @@ $('frame').onpointerup=e=>{if(originX===null||!e.isPrimary)return;changeCrop(cro
 $('frame').onclick=e=>{if(!e.detail)changeCrop(crop+1)};
 function report(){
  setting=sun=0;held=null;delay=0;play(2,.8);screen('press','','','');$('paper').scrollTop=0;
- $('story').textContent=skipped==='preview'?'本报昨夜派出八名记者。现场照片显示，八名记者都在照片里。':'本报主编躲过 '+avoided+' 次俯冲，'+(hp?'保住最后一根。':'连最后一根也没了。')+(losses?'此前接受本台采访 '+losses+' 次。':'拒绝接受本台赛后采访。');
+ $('story').textContent=skipped==='preview'?'本报昨夜派出八名记者。现场照片显示，八名记者都在照片里。':'本报主编躲过 '+avoided+' 次俯冲，'+(hp?'保住最后一根。':'连最后一根也没了。')+(losses?'此前接受本台采访 '+losses+' 次。':'拒绝接受本台赛后采访。')+(losses>=20?'另获折叠椅一把。':'');
  changeCrop(0)
 }
 $('close').onclick=$('fold').onclick=()=>{play(2,.84);pier()};
@@ -881,7 +1004,7 @@ function tick(now){
  if(phase!=='cover'&&!away&&!document.hidden&&phase!=='press'){
  t+=dt;age+=dt;
  if(wait>0&&(wait-=dt)<=0)$('go').disabled=false;
- if(phase==='mix'||phase==='hunt'){physics(dt/2);physics(dt/2)}
+ if(phase==='mix'||phase==='hunt'){physics(dt/2);physics(dt/2);rememberFlock()}
  if(phase==='mix'){
  $('meter').style.transform='scaleX('+Math.max(0,1-age/shuffleTime())+')';
  if(age>=shuffleTime())screen('hunt','现在抓！','点刚才叼薯条的海鸥。','')
@@ -891,7 +1014,7 @@ function tick(now){
  $('meter').hidden=false;$('meter').style.transform='scaleX('+Math.max(0,left)+')';
  if(left<=0){
  expired=true;
- if(combat){screen('miss','全跑了！','它们刚才在这儿。','');play(0)}
+ if(combat){screen('miss',won?'没抓齐！':'全跑了！','没抓到的在这儿。','');play(0)}
  else lose('string')
  }
  }
@@ -908,6 +1031,7 @@ function tick(now){
  if(delay>0){g.globalAlpha=smooth(delay/.68);g.drawImage(still,0,0,400,h);g.globalAlpha=1;delay-=dt}
  }
  else if(phase!=='mob'&&phase!=='fail'){
+ if(phase==='hunt')drawRipples();
  for(const b of flock)if(b.found)draw(b);
  for(const b of flock)if(!b.found)draw(b);
  if(phase==='mix'||phase==='hunt')weather();
