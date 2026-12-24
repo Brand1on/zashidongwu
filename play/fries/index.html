@@ -36,8 +36,6 @@ canvas{touch-action:none;cursor:pointer}
 #lower.end{bottom:3.5%}
 #lower.end p{margin-bottom:1.8cqw}
 #lower.end .mark{margin-top:1cqw}
-#meter{position:absolute;left:20%;bottom:2.8%;width:60%;height:3px;transform-origin:left;background:#ffe7a8;border-radius:50%}
-
 #water,#call,#tally{pointer-events:none}
 #water{pointer-events:auto}
 #art[data-scene=mob] #water,#art[data-scene=mob] #sea{visibility:hidden}
@@ -127,7 +125,6 @@ canvas{touch-action:none;cursor:pointer}
 #loss{height:min(72%,130cqw);object-fit:fill}
 #art[data-scene=fail] #call,#art[data-scene=fail] #tally{top:min(68%,122cqw);z-index:1}
 #art[data-scene=fail] #lower{top:min(74%,138cqw)}
-#art[data-scene=hunt] #meter,#art[data-scene=knots] #meter{background:#ff5228;box-shadow:0 0 0 1px #fff0ae;height:4px;bottom:2.25%}
 #art[data-scene=knots] #lower{bottom:5%}
 #art[data-scene=intro] #call{font-size:6cqw}
 #art[data-scene=landing] #sea{visibility:hidden}
@@ -177,7 +174,7 @@ canvas{touch-action:none;cursor:pointer}
 <canvas id="water" width="900" height="1740" aria-label="海面"></canvas>
 <div class="call" id="call"></div><div id="tally"></div>
 <button id="mute" aria-label="静音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
-<div id="lower" aria-live="polite"><p id="line"></p><button class="mark" id="go">记住了</button></div><div id="meter" hidden></div>
+<div id="lower" aria-live="polite"><p id="line"></p><button class="mark" id="go">开抓</button></div>
 <button id="cover" aria-label="薯条大劫案，抓现行"><img fetchpriority="high" src="cover.jpg" alt="薯条大劫案"><span class="mark">抓现行！</span></button>
 <img src="gull.png" id="gull" hidden alt="">
 <img src="dive.png" id="dive" hidden alt="">
@@ -194,22 +191,21 @@ canvas{touch-action:none;cursor:pointer}
 <section class="lead">
 <figure><button type="button" id="frame" aria-label="切换照片裁剪范围"><img id="photo" draggable="false" alt="案发现场照片"></button>
 <figcaption><b>点照片换头版</b><span id="caption"></span></figcaption></figure>
-<aside><h2>本埠快讯</h2><p id="story"></p><p>主编重申，这一根系报社资产。至于为何放在自己脚后，主编表示稿子太长，删。</p></aside>
+<aside><h2>本埠快讯</h2><p id="story"></p><p>关于八鸥合捞的薯条如何分配，主编表示，大家随时可以来看。</p></aside>
 </section>
-<section class="cols"><div><h2>独家　消息从哪儿来</h2><p>本报记者循着八份证词，终于拨通了第一位爆料者的电话。</p><p>裤兜响了。</p></div>
-<div><h2>更正启事</h2><p>昨日「八个独立消息源」应为「一个消息转了八圈」。</p><p>另，海鸥没有裤兜。</p></div></section>
+<section class="cols"><div><h2>分配方案通过</h2><p>主编一票赞成。其余七票被海水打湿，无法辨认。</p><p>唱票员称，没见过这么咸的民意。</p></div>
+<div><h2>失物招领</h2><p>捡到渔网一张，内有本报记者两名。</p><p>家属速来。自带剪刀。</p></div></section>
 <section class="ad"><img src="ad.jpg" alt="一根薯条立在展台上"><div><small>广　告　／　限量一根</small><h2>传 家 薯</h2>三代同堂，轮流闻香。<br>曾祖父忍住了。你呢？</div></section>
 <div class="wire">
 <h2>本报资料室<span>本栏由两脚兽供稿</span></h2>
-<h3>一擦肩，怎么就跟错了鸥？</h3>
-<p>薯条一藏，你得同时盯住几只贼。这叫<b>多目标追踪</b>。两只贴身擦过，眼睛还跟得上，身份却可能跟串了。</p>
-<p>有组实验把目标之间的间距分布控制住，再大幅改变速度和追踪时间，成绩没怎么变。本报据此决定，今后集体作案，尽量挤一点。</p>
-<cite>Franconeri 等，2010 · Psychological Science<br>DOI　10.1177/0956797610373935</cite>
-<h3>一只鸥说八遍，算民意吗？</h3>
-<p>本报沿红线追了一圈，八张嘴用的是同一条消息。八份口供，独立核实的次数为零。</p>
-<p>实验里，同一个人反复说某个观点，听众也可能高估有多少人赞成。听熟了，就像到处都有人这么说。</p>
-<p>主编说本栏办得好。主编说本栏办得好。主编说本栏办得好。</p>
-<cite>Weaver 等，2007 · Journal of Personality and Social Psychology<br>DOI　10.1037/0022-3514.92.5.821</cite>
+<h3>薯条，为什么非要抢你手里那根？</h3>
+<p>研究人员给银鸥摆了两份一样的食物，只拿起过其中一份。肯上前啄食的鸥，更偏爱人碰过的那份。换成不能吃的东西，这种偏好就不明显了。</p>
+<p>也许你刚才的动作，替它点了菜。</p>
+<cite>Goumas 等，2020 · Royal Society Open Science<br>DOI　10.1098/rsos.191959</cite>
+<h3>盯着它，它还敢抢吗？</h3>
+<p>另一场实验里，研究员有时盯着银鸥，有时移开视线。那些肯碰食物的鸥，被盯着时通常要磨蹭更久才靠近。也有几只，快慢几乎没差。</p>
+<p>本报已向这几位发出录用通知。</p>
+<cite>Goumas 等，2019 · Biology Letters<br>DOI　10.1098/rsbl.2019.0405</cite>
 </div>
 <footer>主编兼目击者　鸥某　 ·　印刷八份<button id="fold">收报</button></footer>
 <div class="edition">杂食动物 · <details class="library"><summary>全部作品</summary><a href="/zashidongwu/play/night-bus/">月亮跟了我十七站</a><a href="/zashidongwu/play/fries/">薯条大劫案</a></details></div>
@@ -325,35 +321,107 @@ function screen(p,title,line,button){
  $('call').textContent=title;$('line').innerHTML=line;
  $('go').hidden=!button;$('go').textContent=button||'';
  $('lower').className=p==='end'?'end':'';
- $('meter').hidden=p!=='mix';$('meter').style.transform='scaleX(1)';
- if(['ready','mix','hunt','miss','pass'].includes(p))tally();else $('tally').textContent=''
+ if(['ready','hunt','miss','pass'].includes(p))tally();else $('tally').textContent=''
 }
-let expired=false;
-const goal=()=>level+1, shuffleTime=()=>[0,1.55,1.86,2.1][level], chaseTime=()=>[0,3.2,3.1,3][level];
-function tally(){$('tally').textContent=phase==='ready'?'偷吃的有 '+goal()+' 只':'抓到 '+won+' / '+goal()}
+const goal=()=>level+1;
+let relay=null,nextPass=0,nextTurn=0,drop=null;
+function tally(){$('tally').textContent=phase==='ready'?'叼着薯条的有 '+goal()+' 只':'抓到 '+won+' / '+goal()}
 function limit(){return Math.min(.76,.972-183/h)}
 function round(){
  clearTouches();
  clockSea=0;windSign=rand()<.5?-1:1;won=0;wrong=null;bursts=[];attempt++;
- expired=false;
+ relay=drop=null;nextPass=level===2?1.24:.84;nextTurn=.58;
  const count=8+2*level,spots=order(Array.from({length:12},(_,j)=>[52+j%4*98,.282+Math.floor(j/4)*.188]));
  if(count>12)spots.push([99,.37],[306,.55]);
  order(spots);spots.length=count;
  w=[0,73,68,62][level];
  flock=spots.map(([x,y],i)=>{
  const angle=rand()*pi*2,speed=[0,166,208,242][level]+rand()*10;
- return {x:x+(rand()-.5)*13,y:Math.min(limit(),y+(rand()-.5)*.026),vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,stole:i<goal(),found:false,seed:rand()*8}
+ return {x:x+(rand()-.5)*13,y:Math.min(limit(),y+(rand()-.5)*.026),vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,stole:i<goal(),found:false,safeUntil:0,seed:rand()*8}
  });
- screen('ready',['','两只扒手','这回有三只','四只。别眨眼。'][level],['','记住谁<b>叼着薯条</b>，藏好后抓它。','海风往旁边吹。盯住<b>三张嘴</b>。','盯住<b>四只贼</b>。船长是来挡你的。'][level],'记住了')
+ screen('ready',['','谁动了我的午饭？','它们会传了。','四根，十四张嘴。'][level],
+ ['','点<b>叼着薯条</b>的鸥。<small>抓错就重来。海水随便点。</small>','换了嘴，就换只鸥抓。<small>薯条飞在半空，直接点也能截。</small>','小心急停和掩护。<small>等它叼稳了再下手也行。</small>'][level],'开抓！')
 }
 function start(){
- screen('mix','盯紧了……','等它们散开，红线走完前抓齐。','')
+ screen('hunt',['','抓现行！','谁叼着，抓谁。','抓住那四根！'][level],level===1?'“别碰我。我嘴里那是牙。”':'“传给我。我这边没人。”','');rememberFlock()
+}
+// Feints are scheduled by the birds, never triggered by a pointer event.
+function tactics(){
+ if(level<2)return;
+ const live=flock.filter(b=>b.stole&&!b.found);
+ if(relay&&clockSea>=relay.end){
+ const {from,to}=relay;
+ from.stole=false;to.stole=true;
+ from.safeUntil=clockSea+.24;
+ to.faceUntil=clockSea+.22;
+ relay=null;
+ nextPass=clockSea+(level===2?1.85:1.12)+rand()*.52;
+ return
+ }
+ if(relay||!live.length)return;
+ const choose=a=>a[Math.floor(rand()*a.length)];
+ if(clockSea>=nextPass){
+ const from=choose(live);
+ const options=flock.filter(b=>!b.found&&!b.stole&&Math.abs(b.x-from.x)>w*.98&&
+   hyp(b.x-from.x,yOf(b)-yOf(from))<w*3.5);
+ if(options.length){
+ const to=choose(options),sign=to.x>from.x?1:-1;
+ from.face=sign;to.face=-sign;
+ const launch=clockSea+.17,end=launch+(level===2?.52:.42);
+ from.faceUntil=to.faceUntil=end;
+ relay={from,to,launch,end};
+ return
+ }
+ nextPass=clockSea+.15
+ }
+ if(clockSea<nextTurn)return;
+ const b=choose(live);
+ b.brake=clockSea+.15;
+ b.vx*=-1;b.vy*=-1;
+ nextTurn=clockSea+(level===2?1.65:live.length===1?.72:1.08)+.32*rand();
+ // A wingman actually swims across the carrier's path. No position jumps.
+ if(level===3){
+ const mates=flock.filter(m=>!m.found&&!m.stole);
+ const cover=mates.sort((a,c)=>hyp(a.x-b.x,(a.y-b.y)*h)-hyp(c.x-b.x,(c.y-b.y)*h))[0];
+ if(cover){
+ const dx=b.x+.32*b.vx-cover.x,dy=(b.y-cover.y)*h+.32*b.vy;
+ const v=268/(hyp(dx,dy)||1);cover.vx=dx*v;cover.vy=dy*v
+ }
+ }
+}
+function facing(b){return b.faceUntil>clockSea?b.face:b.vx>0?1:-1}
+function airborne(){return relay&&clockSea>=relay.launch}
+function beak(b){
+ const sign=facing(b);
+ const room=(sign>0?400-b.x:b.x)/w;
+ // A gull turns the fry down next to the screen edge or a neighbouring bird.
+ let angle=clamp((room-.53)*1.62,0,1.01);
+ for(const m of flock){
+ if(m===b||m.found)continue;
+ const dx=(m.x-b.x)*sign/w,dy=(yOf(m)-yOf(b))/w;
+ if(dx>.58&&dx<1.43&&Math.abs(dy-.15)<.51)
+ angle*=clamp((dx-.82)*1.9+Math.abs(dy-.15),.10,1)
+ }
+ return {x:b.x+sign*w*.423,y:yOf(b)-w*.124,angle:-sign*angle}
+}
+function chip(b){
+ if(!airborne()||relay.from!==b)return beak(b);
+ const {launch,end,origin,to}=relay,p=clamp((clockSea-launch)/(end-launch),0,1),dest=beak(to);
+ const lift=Math.sin(pi*p);
+ return {x:lerp(origin.x,dest.x,p),y:lerp(origin.y,dest.y,p)-lift*w*1.12,
+ angle:lerp(origin.angle,dest.angle,p)+2*pi*p}
+}
+function chipDistance(x,y,f){
+ const dx=x-f.x,dy=y-f.y,a=f.angle;
+ const along=clamp(-dx*Math.sin(a)+dy*Math.cos(a),0,w*.59);
+ return hyp(dx+along*Math.sin(a),dy-along*Math.cos(a))
 }
 function physics(dt){
  clockSea+=dt;const wind=gust();
  for(let b of flock){
  if(b.found)continue;
- b.x+=(b.vx+wind)*dt;b.y+=b.vy*dt/h;
+ const pace=b.brake>clockSea?.08:relay&&(relay.from===b||relay.to===b)?.26:1;
+ b.x+=(b.vx+wind)*dt*pace;b.y+=b.vy*dt*pace/h;
  }
  for(let i=0;i<flock.length;i++)for(let j=i+1;j<flock.length;j++){
  const a=flock[i],b=flock[j];if(a.found&&b.found)continue;
@@ -380,12 +448,12 @@ const trail=[],ripples=[];
 function clearTouches(){trail.length=ripples.length=0}
 function rememberFlock(){
  while(trail.length && t-trail[0].at>.09)trail.shift();
- trail.push({at:t,points:flock.map(b=>[b.x,yOf(b)])})
+ trail.push({at:t,points:flock.map(b=>[b.x,yOf(b),b.stole&&!b.found?chip(b):null])})
 }
 // Conservative head, neck and body interiors measured on the left-facing
 // 400 x 300 sprite, centred in a 400 square. Don't punish beak/tail grazes.
 function solidGull(b,x,y){
- const u=200+(x-b.x)*(b.vx>0?-400:400)/w,v=200+(y-yOf(b))*400/w;
+ const u=200-(x-b.x)*facing(b)*400/w,v=200+(y-yOf(b))*400/w;
  return ((u-178)/54)**2+((v-127)/52)**2<1 ||
         ((u-166)/50)**2+((v-183)/50)**2<1 ||
         ((u-193)/88)**2+((v-237)/46)**2<1 ||
@@ -410,26 +478,30 @@ function drawRipples(){
  g.restore()
 }
 function point(x,y){
- if(phase!=='hunt'||blocked(x,y))return;
- let pick=null,dist=Infinity,second=Infinity,core=null,near=Infinity;
+ if(phase!=='hunt')return;
+ let pick=null,dist=Infinity,second=Infinity,core=null,near=Infinity,food=null,foodDist=Infinity;
  for(let i=0;i<flock.length;i++){
- const b=flock[i];
- const d=hyp(x-b.x,(y-yOf(b))*1.14)/w;
+ const b=flock[i],d=hyp(x-b.x,(y-yOf(b))*1.14)/w;
  if(b.found||!b.stole){
  near=Math.min(near,d);
- if(!b.found&&solidGull(b,x,y))core=b;
+ if(!b.found&&solidGull(b,x,y)&&b.safeUntil<=clockSea&&relay?.to!==b)core=b;
  continue
  }
- // The edge allowance shrinks from .63 widths to .45 over 90 ms.
- let score=d;
+ const inFlight=airborne()&&relay.from===b;
+ let score=inFlight?Infinity:d,fd=chipDistance(x,y,chip(b));
  for(const frame of trail){
- const [a,z]=frame.points[i];
- score=Math.min(score,hyp(x-a,(y-z)*1.14)/w+2*(t-frame.at))
+ const [a,z,f]=frame.points[i];
+ if(!f)continue;
+ if(!inFlight)score=Math.min(score,hyp(x-a,(y-z)*1.14)/w+2*(t-frame.at));
+ fd=Math.min(fd,chipDistance(x,y,f)+80*(t-frame.at))
  }
+ if(fd<foodDist){foodDist=fd;food=b}
  if(score<dist){second=dist;dist=score;pick=b}
  else second=Math.min(second,score)
  }
- if(dist<=.63){
+ if(foodDist<=Math.max(15,w*.23))pick=food;
+ else if(blocked(x,y))return splash(x,y);
+ else if(dist<=.63){
  if(core||near<dist+.055||second-dist<.055)return splash(x,y)
  }else{
  if(!core||behindTraffic(x,y))return splash(x,y);
@@ -437,45 +509,92 @@ function point(x,y){
  }
  if(!pick.stole){
  wrong=pick;misses++;play(0);
- screen('miss','抓错了！','叼过薯条的在这儿。','');
+ screen('miss','抓错了！','“我嘴都没张。”','');
  }else{
- play(1);pick.found=true;pick.vx=pick.vy=0;won++;tally();
- bursts.push({x:pick.x,y:pick.y,at:t});
- if(won<goal()){$('line').textContent='还剩 '+(goal()-won)+' 只。';return}
- if(level<3)screen('pass','鸟赃俱获！',level===1?'“你掉海里的那根，算谁的？”':'“我要求和我的律师一起蘸酱。”','抓同伙');
- else screen('pass','“偷？这是我的。”','“谁说的？”　“它说的。”','它又听谁说的？')
+ const caught=chip(pick);
+ if(relay?.from===pick){
+ relay.to.faceUntil=clockSea;relay.to.safeUntil=clockSea+.2;relay=null;nextPass=clockSea+.85
  }
- if(phase!=='hunt'){wait=.32;$('go').disabled=true}
+ play(1);pick.found=true;pick.vx=pick.vy=0;won++;tally();
+ bursts.push({x:caught.x,y:caught.y/h,at:t});
+ if(level===3&&won===goal())drop={x:caught.x,y:caught.y/h};
+ if(won<goal()){$('line').textContent=goal()-won===1?'“都看我干吗？”':'还剩 '+(goal()-won)+' 根。';return}
+ if(level<3)screen('pass',level===1?'“薯条呢？”':'“这回没咽吧？”',level===1?'“您抓的是我。薯条我咽了。”':'“没咽。给隔壁桌了。”',level===1?'找下一桌':'去隔壁桌');
+ else screen('pass','扑通。','“还剩这一根了！”<br>“它会游泳吗？”','快，拉网！')
+ }
+ if(phase!=='hunt'){wait=phase==='pass'&&level===3?1.1:.32;$('go').disabled=true}
 }
 function line(x,y,X,Y,col,s){g.strokeStyle=col;g.lineWidth=s;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
 function path(pts,col){g.fillStyle=col;g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fill()}
-function fry(close){
- g.save();g.translate(-34,-11);g.rotate(close ? .08 : .54);
- path([-5,-1,6,-2,5,34,2,39,-5,36],'#e88815');
- path([-5,-1,3,-1,2,36,-5,35],'#ffce26');
- line(-4,2,-4,31,'#ffe771',1.8);
- path([-5,29,-2,31,0,29,5,32,6,37,-2,40,-5,36],red);
- g.restore()
-}
+// Bake the three printed faces once. Local y runs from the bite to the crisp end.
+// The speckle generator is private to the artwork and never changes a round's RNG.
+const potato=(()=>{
+ const tile=document.createElement('canvas');tile.width=100;tile.height=300;
+ const p=tile.getContext('2d');p.scale(5,5);p.translate(10,6);
+ let seed=5745;
+ const noise=()=>((seed=1664525*seed+1013904223>>>0)/4294967296);
+ function face(col,...pts){
+ p.fillStyle=col;p.beginPath();p.moveTo(pts[0],pts[1]);
+ for(let i=2;i<pts.length;i+=2)p.lineTo(pts[i],pts[i+1]);
+ p.closePath();p.fill()
+ }
+ face('#c7700a',-6,-.4,-2.5,-3,6,-2,6.4,18,6,45,2,50,-5.4,49,-6,46,-6.4,16);
+ face('#f99b0d',-5.7,-.5,1.1,.2,1.3,21,1.8,49,-5.1,48,-5.5,40,-6,18);
+ face('#ffce26',-.4,.7,5.7,-2,6,15,5.6,44.6,1.2,48.5,.2,22);
+ face('#ffe075',-.9,.7,.45,.5,1.6,48.3,.6,47.6);
+ face('#e58508',1.3,48.5,5.8,44,6,45.2,2,49.6,-5,49,-5.1,47.4);
+ face('#ffd54a',2,48.1,5.7,43.7,6.2,44.5,3.5,47.9);
+ for(let i=0;i<340;i++){
+ const x=noise()*10.9-5.4,y=noise()*45+1;
+ p.fillStyle=noise()<.77?'rgba(255,246,177,.65)':'rgba(196,93,3,.36)';
+ p.fillRect(x,y,.18+noise()*.5,.28+noise()*.75)
+ }
+ p.fillStyle='#d62e0c';p.beginPath();p.moveTo(-5,-.2);
+ p.bezierCurveTo(-3,4,-.6,1.5,1,6);p.bezierCurveTo(3,10,4.8,6,4.4,4);
+ p.quadraticCurveTo(7,2,5.5,-2);p.quadraticCurveTo(0,-4,-5,-.2);p.fill();
+ p.fillStyle='#ffb28a';p.fillRect(3,1,.9,3);
+ return tile
+})();
+function fry(){g.drawImage(potato,-10,-6,20,60)}
 function draw(b){
- const guilty=b.stole&&(phase==='ready'||phase==='miss');
+
  g.save();g.translate(b.x,yOf(b));g.scale(w/84,w/84);
  if(b.found){
  g.drawImage($('dive'),-43,-32,86,64);g.restore();return
  }
  g.lineCap='butt';
  for(let i=0;i<3;i++){let x=(i-1)*29+Math.sin(t*2+b.seed+i)*4;path([x-13,32+i%2*4,x+3,31.2+i%2*4,x+13,32+i%2*4,x-6,33.6+i%2*4],'#c9e6cd')}
- if(b.vx>0)g.scale(-1,1);
+ if(facing(b)>0)g.scale(-1,1);
  g.drawImage(bird,-42,-31.5,84,63);
- if(guilty){
- fry(b.vx>0?400-b.x<.72*w:b.x<.72*w);for(let i=-1;i<=1;i++)line(-28+9*i,-34+Math.abs(i)*5,-29+15*i,-44+Math.abs(i)*8,'#ffda40',3.8)
- }
  if(b===wrong){
  g.rotate(-.18);line(-9,-36,8,-51,red,6);line(-8,-51,9,-35,red,6)
  }
  g.restore()
 }
 
+function drawFood(){
+ for(const b of flock){
+ if(!b.stole||b.found)continue;
+ const f=chip(b),flying=airborne()&&relay.from===b;
+ if(flying){
+ for(let k=1;k<5;k++){
+ const p=clamp((clockSea-relay.launch)/(relay.end-relay.launch)-k*.06,0,1);
+ const dest=beak(relay.to);
+ disc(lerp(relay.origin.x,dest.x,p),lerp(relay.origin.y,dest.y,p)-Math.sin(pi*p)*w*1.12,4-k*.65,paper)
+ }
+ }
+ g.save();g.translate(f.x,f.y);g.rotate(f.angle);g.scale((f.angle<0?-1:1)*w/84,w/84);fry();g.restore();
+ if(!flying&&(phase==='ready'||phase==='miss'||relay?.from===b)){
+ for(let i=-1;i<=1;i++){const y=yOf(b)-.39*w+Math.abs(i)*4;line(f.x+7*i,y,f.x+12*i,y-8,'#ffda40',3)}
+ }
+ }
+}
+function overboard(){
+ const p=smooth(age/.82),r=smooth((age-.82)/.4);
+ const x=lerp(drop.x,200,p),y=h*lerp(drop.y,.5,p)-h*.19*Math.sin(pi*p);
+ g.save();g.globalAlpha=1-r;g.translate(x,y);g.rotate(p*2*pi+1.38);g.translate(0,-24*p);fry();g.restore();
+ if(r>0)floatingFry(r)
+}
 let clockSea=0,windSign=1,losses=0,retry;
 function gust(){return level<2?0:windSign*(level===2?62:92)*Math.sin(clockSea*3)}
 function streaks(dx,top,bottom){
@@ -524,15 +643,12 @@ function interview(kind,n){
  const pick=lines=>lines[(n-1)%lines.length];
  if(kind==='track'){
  const left=goal()-won;
- if(expired&&left===1)return pick(['最后那只，刚从您手底下游到我台。','差一只。方便说说您现在最想骂哪只吗？','跑掉那位托我转告，刚才它也挺紧张。']);
- if(expired)return pick(['时间到。没抓着的请回原单位上班。','还有'+left+'只在逃。算了，算它们出差。','您等的是退潮，还是它们自首？','收网了。您这边还在选鱼竿。']);
  if(left===1)return pick(['就差一只。您把它辩护律师抓了。','最后那只没抓着，倒是给它找了个替身。','您松手。您抓的是我。']);
  return pick(['刚才被您指认的，是来报案的。','凭什么认出它？因为它长得像海鸥？','真凶刚鼓完掌，问您手累不累。','您松手。这只负责给嫌犯打码。','它说它有不在场证明。是您给开的。'])
  }
  if(kind==='string'){
- if(expired)return pick(['证人等睡了。梦话算口供吗？','本台已收到您的毛线。毛衣呢？','最后一位证人改口了。它说晚安。']);
  if(cross===1)return '就剩这一个结。两位决定不解了，结婚。';
- return pick(['问您个事。现在谁审谁？','我说了三遍，您给我织了件毛衣。','您这张关系网，还挺适合捞鱼。'])
+ return pick(['恭喜。捞上来三个自己。','网里的说想出去，网外的说它才在里头。','薯条还漂着。我们几个快熟了。'])
  }
  if(hitBy==='net')return pick(['门给您留了。您走的是墙。','网说它没动。您怎么说？','本港首次捕获一位主编。']);
  if(launches===total&&avoided>=total-2)return pick(['最后这一口，我们看了六遍回放。','都准备给您颁奖了。颁给我吧。','就差一口气。我替您咽了。']);
@@ -541,8 +657,8 @@ function interview(kind,n){
 function lose(kind){
  held=null;hot=-1;arrows.clear();
  const quote=interview(kind,++losses);
- const title=kind==='track'?(expired?'差 '+(goal()-won)+' 只':'抓错了') :
-  kind==='string'?(expired?'证人下班了':'步数用完了'):hitBy==='net'?'撞网了':'被叼走了';
+ const title=kind==='track'?'抓错了' :
+  kind==='string'?'步数用完了':hitBy==='net'?'撞网了':'被叼走了';
  retry=kind==='track'?round:kind==='string'?()=>knots(court,true):()=>setup(wave);
  screen('fail',title,'“'+quote+'”','再来一次');
  $('tally').textContent='赛后采访 · 第 '+losses+' 回';
@@ -559,7 +675,7 @@ function seat(i){
 }
 function pinned(slot){const i=seats.indexOf(slot);return court>=2&&i===0||court===3&&i===4}
 function knots(n=1,restart=false){
- expired=false;origins=restart?[]:n===1?flock.map(b=>[b.x,yOf(b)]):seats.map(s=>seat(s));
+ origins=restart?[]:n===1?flock.map(b=>[b.x,yOf(b)]):seats.map(s=>seat(s));
  court=n;held=null;hot=-1;turns=0;remaining=[0,2,3,5][n];
  const m=2*n+2,shift=Math.floor(rand()*m),sign=rand()<.5?-1:1;
  // A single cycle of the movable identities needs exactly k-1 swaps to undo.
@@ -573,8 +689,8 @@ function knots(n=1,restart=false){
  }
  if(n===2&&initialCrossings()===0)seats=[0,3,1,4,2,5].map(i=>(m+shift+sign*i)%m);
 
- screen('knots',['','“我听它说的。”','“还有俩在船底。”','“主编也能作证。”'][n],
- ['','箭头指向消息来源。<small>把一只鸟拖到另一只上，换位解开红线。</small>','系了浮标的挪不动。<small>拖鸟换位，别让传话的线交叉。</small>','只有五步。两位不肯挪窝。<small>换位解开红线，顺着箭头找第一个开口的。</small>'][n],'');inspect()
+ screen('knots',['','“先把网抖开！”','“再来俩拉网的！”','“围住，别让它漂走！”'][n],
+ ['','把一只鸥<b>拖到另一只</b>身上换位。<small>红绳交叉了。把它们解开。</small>','绑着浮标的鸥挪不动。<small>换两只鸥的位置，把红绳解开。</small>','两只鸥拴住了网口。<small>拖鸥换位，解开红绳，围住薯条。</small>'][n],'');inspect()
 }
 function initialCrossings(){
  let c=0;
@@ -592,9 +708,10 @@ function inspect(){
  }
  $('tally').textContent=cross+' 处交叉　还可换 '+remaining+' 次';
  if(!cross){
- play(0,.86);screen('loop',['','“是我先说的。”','“船底就你俩？”','消息兜了一圈'][court],
- ['','“你亲眼看见的？”　“亲耳听见的。”','“还有主编，和他的消息来源。”','“所以你们八个，谁亲眼见过？”<br>“见过什么？我们来看薯条的。”'][court],
- ['','谁说给你听的？','请主编上来','你们盯着谁呢？'][court])
+ play(0,.86);screen('loop',['','“网开了！”','“还差个口子。”','“说好一鸥一口。”'][court],
+ ['','“网是开了，薯条从旁边过去了。”','“谁去堵？”<br>“这事得找嘴大的。”','“主编，您拿着往哪儿飞？”'][court],
+ ['','把网拉长点','叫上另外两张嘴','我先替大家保管'][court])
+ if(court===3){wait=1.14;$('go').disabled=true}
  }else if(!remaining)lose('string')
 }
 function near(x,y){let d=49,id=-1;for(let i=0;i<seats.length;i++){const p=seat(i),a=hyp(p[0]-x,p[1]-y);if(a<d){id=i;d=a}}return id}
@@ -604,24 +721,59 @@ function swap(a,b){
  [seats[i],seats[j]]=[seats[j],seats[i]];turns++;remaining--;inspect();
  if(phase!=='knots')return;
  play(1,cross<old?1.22:.8);
- $('line').innerHTML=(cross<old?'“别把我写成首发。”':cross===old?'“交换完毕。分歧依旧。”':'“您是来打毛衣的？”')+'<small>'+(court===3?'沿浮标把箭头排成一圈。':'拖鸟换位，解开红线。')+'</small>'
+ $('line').innerHTML=(cross<old?'“松了！谁的脚还在里面？”':cross===old?'“你踩的还是我。”':'“您是来打毛衣的？”')+'<small>'+(court===3?'把网围好，解开所有红绳。':'拖鸥换位，解开所有红绳。')+'</small>'
 }
 function disc(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,2*pi);g.fill()}
-function evidence(){
+function floatingFry(opacity=1,offset=0){
+ const y=h*.5+Math.sin(t*3)*3-offset;
+ g.save();g.globalAlpha=opacity;
+ for(let j=0;j<2;j++){
+ const r=(t*.65+j*.5)%1;
+ g.globalAlpha=opacity*(1-r)*.84;
+ g.beginPath();g.ellipse(200,y+5,28+37*r,10+13*r,0,.12,6.06);g.strokeStyle=paper;g.lineWidth=2;g.stroke()
+ }
+ g.globalAlpha=opacity;g.translate(200,y);g.rotate(1.38+.12*Math.sin(t*3));g.scale(1.07,1.07);g.translate(0,-24);fry();g.restore()
+}
+function drawNet(){
  const done=phase==='loop',m=seats.length,count=m-(court<3?1:0),r=done?1:Math.min(1,age/.72),z=1-(1-r)**3;
+ const pull=done&&court===3?smooth(age/.95):0;
  const pos=seats.map((s,i)=>{
   if(held?.from===s)return [held.x,held.y];
   const dest=seat(s),a=origins[i]||[460,dest[1]];
-  return dest.map((x,j)=>a[j]+(x-a[j])*z)
+  return dest.map((x,j)=>lerp(a[j],x,z)+((j?h*.5:200)-x)*.32*pull)
  });
  if(r<1)for(let i=m;i<origins.length;i++)g.drawImage(bird,origins[i][0]+z*465-37,origins[i][1]-26,74,54);
+ if(pull){
+ g.save();g.beginPath();for(const a of pos)g.lineTo(...a);g.closePath();g.clip();
+ g.globalAlpha=pull*.5;
+ for(let i=-360;i<=360;i+=22)for(const sign of [-1,1]){
+ line(200+i-210,h*.5-210*sign,200+i+210,h*.5+210*sign,paper,1.35)
+ }
+ g.restore()
+ }
+ if(pull<.94)floatingFry(1-smooth((pull-.65)/.29),40*(1-pull)*(court===1&&!done?smooth(age/.54):1));
  for(let i=0;i<count;i++){
  const a=pos[i],b=pos[(i+1)%m],p=done?1:clamp((age-.38-i*.062)*4,0,1);
  if(!p)continue;
  const color=route.has(i)?'#ff5028':done?'#ffdc50':'#f6ecc6',x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p;
+ // Small submerged diamonds keep each length visibly part of the same fishing net.
+ const len=hyp(x-a[0],y-a[1]),links=Math.floor(len/13);
+ if(links>4){
+ g.save();g.translate(...a);g.rotate(Math.atan2(y-a[1],x-a[0]));
+ if(x<a[0])g.scale(1,-1);
+ g.globalAlpha=.42*(1-pull);g.beginPath();g.lineWidth=1.15;g.strokeStyle=paper;
+ const step=len/links;
+ for(let j=1;j<links-1;j++){
+ g.moveTo(j*step,0);g.lineTo((j+1)*step,12);g.lineTo((j+2)*step,0)
+ }
+ g.stroke();g.restore()
+ }
  line(...a,x,y,ink+'85',7);line(...a,x,y,color,4);
- g.save();const posArrow=hyp(a[0]-x,a[1]-y)>169?.69:.5;g.translate(a[0]+(x-a[0])*posArrow,a[1]+(y-a[1])*posArrow);g.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));path([-6,-8,10,0,-6,8,-3,0],color);g.restore();
- let k=age*3%count-i;if(done&&k>=0&&k<1)disc(a[0]+(x-a[0])*k,a[1]+(y-a[1])*k,6,paper)
+ g.save();g.setLineDash([3,8]);line(...a,x,y,'#582b194d',3);g.restore();
+ for(let j=1;j<=2;j++){
+ const X=lerp(a[0],x,j/3),Y=lerp(a[1],y,j/3);
+ disc(X,Y,4.7,ink);disc(X,Y,3.3,color)
+ }
  }
  for(let i=0;i<m;i++){
  const s=seats[i],[x,y]=pos[i];if(held?.from===s)continue;
@@ -633,8 +785,8 @@ function evidence(){
  }
  if(held)g.drawImage(bird,held.x-39,held.y-29,78,58);
  if(done&&court===3){
- g.save();g.translate(200,.515*h);g.rotate(-.09);g.fillStyle=paper;g.font='950 20px sans-serif';g.textAlign='center';
- g.fillText('八份证词',0,-12);g.fillStyle='#ffda49';g.font='950 23px sans-serif';g.fillText('零个目击者',0,23);g.restore()
+ const lift=smooth((age-.51)/.71);
+ if(lift>0)hero(lerp(472,200,lift),h*.5-30-72*Math.sin(pi*lift),137,-.18*(1-lift))
  }
 }
 
@@ -647,7 +799,7 @@ const raids=[
  ['x','p','fake','t','x','v','fake','h','t','p','x','fake','x','p','h','fake','v','x','t','fake','x','p','x']
 ];
 function setup(n){
- expired=false;wave=n;capacity=hp=n===3?1:2;
+ wave=n;capacity=hp=n===3?1:2;
  screen('start',['','眼镜，快飞！','它们学会预判了','一口定生死'][n],'<b>滑动海面</b>，替眼镜护住这一根。<small>'+['','黄线跟踪，红线锁死。排成墙就钻白道。','海风会推你。有人偷看你往哪儿划。','虚线是假缺口。等白道落实，钻过去。'][n]+'</small>','');
  held=null;flight=[];confetti=[];scheduled=[];hitFlash=invulnerable=avoided=launches=escaped=0;
  gate=null;lastGap=-1;hitBy='';
@@ -662,7 +814,7 @@ function setup(n){
  $('tally').textContent='第 '+['','一','二','三'][n]+' 波　挨 '+capacity+' 下就丢'
 }
 function launch(){
- screen('run','','“都是同事。分一口。”','');updateScore()
+ screen('run','','“网我们分完了。你回来。”','');updateScore()
 }
 function updateScore(){
  $('tally').textContent='避开 '+avoided+' / '+total+'　穿网 '+escaped;
@@ -686,7 +838,7 @@ function beginBird(type){
  if(type==='net'||type==='fake'){
   const near=Math.round((bag.x-50)/75),fake=type==='fake',slot=(near+2+Math.floor(rand()*3))%5;
   gate={age:0,slot,fake,old:near,lock:fake?.43:0,wait:[0,1.14,.91,.98][wave],time:[0,.82,.72,.64][wave],y:h*.17,tested:false};
-  $('line').textContent=fake?'“给他留个门。先别告诉他哪个。”':'“兄弟们，手拉手。”';return
+  $('line').textContent=fake?'“给他留个门。先别告诉他哪个。”':'“刚才怎么捞的它，就怎么捞他。”';return
  }
  const vertical=type==='v'||(type!=='h'&&rand()<.5);
  dive(type,vertical);
@@ -736,7 +888,7 @@ function simulate(dt){if(!dt)return;
  if(!flight.length&&!scheduled.length&&!gate){
  held=null;arrows.clear();play(1);
  if(wave===3){ending();return}
- screen('clear',wave===1?'“眼镜挺能飞啊。”':'“还剩最后一根。”',wave===1?'“去查查他平时往哪边躲。”':'“给他开条路。开完换一条。”','接着飞');wait=.3;$('go').disabled=true
+ screen('clear',wave===1?'“眼镜挺能飞啊。”':'“他还没舍得吃！”',wave===1?'“去查查他平时往哪边躲。”':'“给他开条路。开完换一条。”','接着飞');wait=.3;$('go').disabled=true
  }
 }
 function hero(x,y,size,angle=0){
@@ -862,7 +1014,7 @@ function renderShot(){
  lens.drawImage(pic,clamp(200-cx*W*z,400-W*z,0),clamp(h*.5-cy*H*z,h-H*z,0),W*z,H*z);
  project(plate,.5,.51,1+.7*dive,1-e(.19,.35));
  for(let i=0;i<8&&u<.34;i++){
- const [a,b]=seat(i),k=e(i*.008,.34),size=65+70*k;
+ const s=seat(i),a=lerp(s[0],200,.32),b=lerp(s[1],h*.5,.32),k=e(i*.008,.34),size=65+70*k;
  lens.save();lens.globalAlpha=k*(1-e(.22,.34));lens.translate(lerp(a,200,k),lerp(b,h*.55,k));
  lens.rotate(Math.atan2(h*.55-b,200-a)-pi/2);lens.drawImage($('fly'),-size/2,-size*.40,size,size*.66);lens.restore()
  }
@@ -951,12 +1103,7 @@ function advance(){
 }
 function hiddenFry(x,y,scale=1){
  if(skipped===true)return;
- g.save();g.translate(x,y);g.rotate(-.14);g.scale(scale,scale);
- path([-19,0,-14,-4,21,-3,25,1,23,7,-18,6],'#e08a17');
- path([-19,0,-14,-4,21,-3,25,1,-17,2],'#ffda53');
- path([-18,0,23,1,22,5,-18,5],'#ffb927');
- path([-20,1,-15,-4,-10,-3,-11,2,-14,2,-16,6,-20,5],red);
- g.restore()
+ g.save();g.translate(x,y);g.rotate(-1.71);g.scale(-scale*.86,scale*.86);g.translate(0,-24);fry();g.restore()
 }
 function film(){
  const u=calm?1:smooth(age/1.58),q=calm?1:smooth(age/(shot===4?.82:.54));
@@ -1066,7 +1213,7 @@ function drawDefense(){
  for(const p of confetti){let r=t-p.at;g.save();g.translate(p.x+r*p.dx,p.y+r*p.dy+380*r*r);g.rotate(r*11);g.fillStyle='#ffcc36';g.fillRect(-2,-6,5,13);g.restore()}
  if(phase==='start'){for(const dir of [-1,1]){const dx=dir*(61+4*Math.sin(5*t));line(x+dx,y,x+dx+22*dir,y,paper,3);for(let d of [-1,1])line(x+dx+22*dir,y,x+dx+13*dir,y+d*8,paper,3)}}
 }
-function again(){losses=0;level=1;misses=0;attempt=0;expired=false;screen('intro','我叫眼镜，报社主编。','社里丢了一包薯条。<br>我拼死拼活，只抢救出<b>这一根</b>。','抓贼去')}
+function again(){losses=0;level=1;misses=0;attempt=0;screen('intro','我叫眼镜，报社主编。','我的午饭被同事分了。<br>当事薯条就在它们<b>嘴里</b>。','抓贼去')}
 $('cover').onclick=async()=>{
  if(begun)return;begun=true;unlock(true);verifyClock();
  await Promise.all([bird,sea,$('dive'),$('fly'),$('one'),$('boat'),$('pair'),$('wide'),$('loss'),$('crowd'),$('pier')].map(i=>i.decode().catch(()=>{})));
@@ -1084,7 +1231,7 @@ $('go').onclick=()=>{
  else if(phase==='clear')setup(wave+1);
  else if(phase==='loop'&&court<3)knots(court+1);
  else if(phase==='pass'){if(level<3){level++;round()}else knots()}
- else if(phase==='loop'){play(0);screen('mob','“主编，分一口呗。”','','抱紧这根！');$('tally').textContent='“我保管的是物证！”'}
+ else if(phase==='loop'){play(0);screen('mob','“主编！说好分的呢？”','','抱紧这根！');$('tally').textContent='“分了。你们分网。”'}
  else if(phase==='mob')setup(1);
  else if(phase==='result'){report()}
 };
@@ -1133,24 +1280,16 @@ function tick(now){
  if(phase!=='cover'&&!away&&!document.hidden&&phase!=='press'){
  t+=dt;age+=dt;
  if(wait>0&&(wait-=dt)<=0)$('go').disabled=false;
- if(phase==='mix'||phase==='hunt'){physics(dt/2);physics(dt/2);rememberFlock()}
- if(phase==='mix'){
- $('meter').style.transform='scaleX('+Math.max(0,1-age/shuffleTime())+')';
- if(age>=shuffleTime())screen('hunt','现在抓！','点刚才叼薯条的海鸥。','')
- }
- if(phase==='knots'||phase==='hunt'){
- const combat=phase==='hunt',left=1-(combat?age:Math.max(0,age-1.1))/(combat?chaseTime():[0,11,17,22][court]);
- $('meter').hidden=false;$('meter').style.transform='scaleX('+Math.max(0,left)+')';
- if(left<=0){
- expired=true;
- if(combat){screen('miss',won?'没抓齐！':'全跑了！','没抓到的在这儿。','');play(0)}
- else lose('string')
- }
+ if(phase==='hunt'){
+ physics(dt/2);physics(dt/2);
+ if(relay&&!relay.origin)relay.origin=beak(relay.from);
+ if(relay&&clockSea<relay.launch)relay.origin=beak(relay.from);
+ tactics();rememberFlock()
  }
  if(phase==='run'){for(let j=0;j<3&&phase==='run';j++)simulate(dt/3)}
  if(phase==='miss'&&age>.72)lose('track');
  g.clearRect(0,0,400,h);
- if(phase==='knots'||phase==='loop')evidence();
+ if(phase==='knots'||phase==='loop')drawNet();
  else if(['start','run','clear'].includes(phase))drawDefense();
  else if(phase==='cinema')film();
  else if(phase==='intro')intro();
@@ -1163,7 +1302,9 @@ function tick(now){
  if(phase==='hunt')drawRipples();
  for(const b of flock)if(b.found)draw(b);
  for(const b of flock)if(!b.found)draw(b);
- if(phase==='mix'||phase==='hunt')weather();
+ if(phase==='hunt')weather();
+ drawFood();
+ if(phase==='pass'&&level===3&&drop)overboard();
  for(const b of bursts){
  let r=(t-b.at)/.46;if(r>1)continue;
  g.save();g.translate(b.x,b.y*h);g.globalAlpha=1-r;g.rotate(r*.25);
