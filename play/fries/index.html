@@ -216,6 +216,7 @@ canvas{touch-action:none;cursor:pointer}
 #paper .errata p{font-size:3.6cqw}
 #paper .cols h2{font-size:4.3cqw}
 #paper .cols{align-items:start}
+#art[data-scene=flight] #call,#art[data-scene=lost] #call,#art[data-scene=sent]:not([data-paired]) #call,#art[data-scene=sent]:not([data-paired]) #lower{display:none}
 </style></head><body>
 <main id="art">
 <img id="sea" src="sea.jpg" alt="">
@@ -265,6 +266,8 @@ canvas{touch-action:none;cursor:pointer}
 <footer>主编兼目击者　眼镜　 ·　印刷八份<button id="fold">收报</button></footer>
 <div class="edition">杂食动物 · <details class="library"><summary>全部作品</summary><a href="/zashidongwu/play/night-bus/">月亮跟了我十七站</a><a href="/zashidongwu/play/fries/">薯条大劫案</a></details></div>
 </article>
+<img hidden id="brawl" src="brawl.png" alt="">
+<img hidden id="poses" src="poses.png" alt="">
 <img hidden id="cast" src="cast.png" alt="">
 <img hidden id="shore" src="shore.jpg" alt="">
 <img hidden id="strait" src="strait.jpg" alt="">
@@ -281,10 +284,10 @@ const story={
  swap:['“好。现在我能呼吸了。”','“你俩刚才就站这儿。”','“我脚底下怎么多了个头？”'],
  lift:[['“裁判！红帽给他指答案！”','“我看见了。薯条交给我保管。”','捞上来再说'],['“还没捞上来，裁判呢？”','“去拿番茄酱了。”','趁他不在'],['“说好的一鸥一口啊。”','“行。我数到三就分。”','一、二……飞！']],
  mob:['“三呢？”','“三在前面飞。”','抱紧薯条'],
- fly:['在下方滑动，躲开鸟嘴','黄线追你，红线定住','虚线是幌子，走白道'],
+ fly:['在下方滑开，让他们撞上','黄线追你，红线定住','虚线是幌子，走白道'],
  clear:[['“就为一根，追这么远？”','“现在是为了听你数三。”','接着飞'],['“他老往那边躲。”','“那就给他留个门。再挪走。”','看准了'],['“他落沙滩上了。”','“躺下。装睡。”','轻点走']],
  coast:[['“刚才过去的是不是眼镜？”','“没看清。一张报纸，长了俩脚。”','从后排走'],['“你怎么知道报纸底下是他？”','“除了他，谁看他办的报？”','钻到伞底下'],['“眼镜，扔给我！”','“那你倒是把嘴闭上啊。”','扔给他']],
- sent:[['“松嘴。再扔一回。”','“我一松，你又扔我嘴里。”','往远处扔'],['“谁吹的哨？”','“裁判。他也想接一口。”','最后一扔']],
+ sent:[['“松嘴。再扔一回。”','“我一松，你又扔我嘴里。”','往远处扔'],['“谁叫了这么多鸥？”','“红帽。他说就带个朋友。”','最后一扔']],
  pan:[[.68,.23,.34,.65],[.26,.74,.50,.48],[.28,.68,.67,.36],[.68,.34,.44,.69],[.23,.22,.58,.61]],
  loss:['抓错了','网没解开','午饭没了','露馅了','没接着'],
  alt:['一只鸥拿薯条蘸眼镜的眼泪','眼镜倒挂网中，两只鸥在量他的身长','眼镜端着番茄酱，三位食客正笑他','眼镜躲在拿反的报纸后，一圈鸥在偷笑','眼镜落水，评委举起零分牌'],
@@ -502,13 +505,13 @@ const smooth=k=>(k=clamp(k,0,1),k*k*(3-2*k)),lerp=(a,b,q)=>a+(b-a)*q;
 </script>
 <script>
 const goal=()=>level+1;
-let returnTo=null,relay=null,nextPass=0,nextTurn=0,drop=null;
+let pulled=false,returnTo=null,relay=null,nextPass=0,nextTurn=0,drop=null;
 function tally(){$('tally').textContent=''}
 function limit(){return Math.min(.76,.972-183/h)}
 function round(){
  clearTouches();
  lastTap=null;clockSea=0;windSign=rand()<.5?-1:1;won=0;wrong=null;bursts=[];attempt++;
- relay=drop=null;nextPass=[1.1,.82,.6][level-1];nextTurn=.49;returnTo=null;rescue=null;rescued=false;
+ pulled=false;relay=drop=null;nextPass=[1.1,.82,.6][level-1];nextTurn=.49;returnTo=null;rescue=null;rescued=false;
  const count=8+2*level,spots=order(Array.from({length:12},(_,j)=>[52+j%4*98,.282+Math.floor(j/4)*.188]));
  if(count>12)spots.push([99,.37],[306,.55]);
  order(spots);spots.length=count;
@@ -520,6 +523,7 @@ function round(){
  screen('ready',story.hunt[level-1][0],story.hunt[level-1][1],'开抓')
 }
 function start(){
+ if(level===1)flock[0].chew=.23;
  if(crooked())speak(0,sidelines.deal);screen('hunt','抓叼着薯条的鸥','','');rememberFlock()
 }
 // A catch starts an immediate counter-pass. A miss never moves a target.
@@ -547,9 +551,11 @@ function tactics(){
  const secondLeg=pair&&from===pair.sender&&options.includes(pair.receiver);
  const to=secondLeg?pair.receiver:choose(options),sign=to.x>from.x?1:-1;
  from.face=sign;to.face=-sign;
- const launch=clockSea+.14,end=launch+[.44,.335,.29][level-1];
+ const stretch=level===2&&!pulled;
+ if(stretch)pulled=true;
+ const launch=clockSea+.14,end=launch+(stretch?.65:[.44,.335,.29][level-1]);
  from.faceUntil=to.faceUntil=end;
- relay={from,to,launch,end,secondLeg};
+ relay={from,to,launch,end,secondLeg,tug:stretch};
  return
  }
  nextPass=clockSea+.15
@@ -587,7 +593,7 @@ function beak(b){
 function chip(b){
  if(!airborne()||relay.from!==b)return beak(b);
  const {launch,end,origin,to}=relay,p=clamp((clockSea-launch)/(end-launch),0,1),dest=beak(to);
- const lift=Math.sin(pi*p);
+ const lift=relay.tug?0:Math.sin(pi*p);
  return {x:lerp(origin.x,dest.x,p),y:lerp(origin.y,dest.y,p)-lift*w*1.12,
  angle:lerp(origin.angle,dest.angle,p)+2*pi*p}
 }
@@ -600,7 +606,7 @@ function physics(dt){
  if(crooked())dt*=.72;clockSea+=dt;const wind=gust();
  for(let b of flock){
  if(b.found)continue;
- const pace=b.brake>clockSea?.08:relay&&(relay.from===b||relay.to===b)?.26:1;
+ const pace=clockSea-b.panic<.54&&!relay?1.34:b.brake>clockSea?.08:relay&&(relay.from===b||relay.to===b)?.26:1;
  b.x+=(b.vx+wind)*dt*pace;b.y+=b.vy*dt*pace/h;
  }
  for(let i=0;i<flock.length;i++)for(let j=i+1;j<flock.length;j++){
@@ -682,7 +688,8 @@ function point(x,y){
  if(score<dist){second=dist;dist=score;pick=b}
  else second=Math.min(second,score)
  }
- if(foodDist<=Math.max(15,w*.23))pick=food;
+ if(tugHit(x,y))pick=relay.from;
+ else if(foodDist<=Math.max(15,w*.23))pick=food;
  else if(blocked(x,y))return splash(x,y);
  else if(dist<=.63){
  if(core||near<dist+.055||second-dist<.055)return splash(x,y)
@@ -698,7 +705,11 @@ function point(x,y){
  if(relay?.from===pick){
  relay.to.faceUntil=clockSea;relay.to.safeUntil=clockSea+.2;relay=null;nextPass=clockSea
  }
- lastTap={x,y,t};play(1);pick.popped=t;pick.found=true;pick.vx=pick.vy=0;won++;tally();
+ lastTap={x,y,t};pop(x,y);if(capOn(pick))facts.hats++;pick.popped=t;pick.found=true;pick.vx=pick.vy=0;won++;tally();
+ if(goal()-won===1){
+  const runner=flock.find(b=>b.stole&&!b.found);
+  if(runner){runner.panic=clockSea;runner.chew=clockSea;runner.brake=0;nextPass=clockSea+.52}
+ }
  if(won<goal()&&flock.length>2){tactics();if(relay&&!relay.origin)relay.origin=beak(relay.from)}
  bursts.push({x:caught.x,y:caught.y/h,at:t});
  if(level===3&&won===goal())drop={x:caught.x,y:caught.y/h};
@@ -708,15 +719,20 @@ function point(x,y){
  if(phase!=='hunt'){wait=phase==='pass'&&level===3?1.1:.32;$('go').disabled=true}
 }
 function draw(b){
+ if(!b.found)strain(b);
 
  g.save();g.translate(b.x,yOf(b));g.scale(w/84,w/84);
  if(b.found){
- dunk(b);g.restore();return
+ if(t-b.popped<.75)dunk(b);else line(-23,-5,23,-5,paper,2);
+ peep(b);g.restore();return
  }
  g.lineCap='butt';
  for(let i=0;i<3;i++){let x=(i-1)*29+Math.sin(t*2+b.seed+i)*4;path([x-13,32+i%2*4,x+3,31.2+i%2*4,x+13,32+i%2*4,x-6,33.6+i%2*4],'#c9e6cd')}
  if(facing(b)>0)g.scale(-1,1);
+ const nibble=1-biteSize(b);
+ g.scale(1+nibble*.12,1-nibble*.14);
  g.drawImage(bird,-42,-31.5,84,63);
+ if(capOn(b))cap(4,-19,1.33,.18);
  if(b===wrong){
  g.rotate(-.18);line(-9,-36,8,-51,red,6);line(-8,-51,9,-35,red,6)
  }
@@ -727,6 +743,7 @@ function drawFood(){
  for(const b of flock){
  if(!b.stole||b.found)continue;
  const f=chip(b),flying=airborne()&&relay.from===b;
+ if(flying&&tug()){longFry(...tug());continue}
  if(flying){
  for(let k=1;k<5;k++){
  const p=clamp((clockSea-relay.launch)/(relay.end-relay.launch)-k*.06,0,1);
@@ -734,7 +751,7 @@ function drawFood(){
  disc(lerp(relay.origin.x,dest.x,p),lerp(relay.origin.y,dest.y,p)-Math.sin(pi*p)*w*1.12,4-k*.65,paper)
  }
  }
- g.save();g.translate(f.x,f.y);g.rotate(f.angle);g.scale((f.angle<0?-1:1)*w/84,w/84);fry();g.restore();
+ g.save();g.translate(f.x,f.y);g.rotate(f.angle);g.scale((f.angle<0?-1:1)*w/84,w/84*biteSize(b));fry();g.restore();
  if(!flying&&(phase==='ready'||phase==='miss'||relay?.from===b)){
  for(let i=-1;i<=1;i++){const y=yOf(b)-.39*w+Math.abs(i)*4;line(f.x+7*i,y,f.x+12*i,y-8,'#ffda40',3)}
  }
@@ -827,7 +844,7 @@ function knots(n=1,restart=false){
  }
  if(n===2&&initialCrossings()===0)seats=[0,3,1,4,2,5].map(i=>(m+shift+sign*i)%m);
 
- screen('knots',story.net[n-1],'','');inspect();startingNet()
+ screen('knots',story.net[n-1],'','');inspect();startingNet();tangle()
 }
 function initialCrossings(){
  let c=0;
@@ -857,6 +874,7 @@ function near(x,y){let d=49,id=-1;for(let i=0;i<seats.length;i++){const p=seat(i
 function swap(a,b){
  if(a===b)return;
  const i=seats.indexOf(a),j=seats.indexOf(b),old=cross;
+ pluck(a);pluck(b);if(snag&&t-snag.start>1.3)snag=null;
  exchange={i,j,at:t};
  [seats[i],seats[j]]=[seats[j],seats[i]];turns++;remaining--;facts.turns++;inspect();flipNet(a,b);
  if(phase!=='knots')return;
@@ -908,7 +926,7 @@ function drawNet(){
  }
  g.stroke();g.restore()
  }
- const recoil=exchange?17*spring(t-exchange.at):0;
+ const recoil=held&&[i,(i+1)%m].includes(seats.indexOf(held.from))?clamp((held.y-seat(held.from)[1])*.15,-26,26):exchange?29*spring(t-exchange.at):0;
   if(recoil){
    for(const [shade,width] of [[ink+'85',7],[color,4]]){
     g.beginPath();g.moveTo(...a);g.quadraticCurveTo((x+a[0])/2,(y+a[1])/2+recoil,x,y);g.strokeStyle=shade;g.lineWidth=width;g.stroke()
@@ -932,6 +950,7 @@ function drawNet(){
  if(pinned(s)){disc(22,15,11,red);disc(22,15,7,paper);disc(22,15,4,ink)}
  g.restore()
  }
+ knotLoop();
  if(held){
   const z=1.13+spring(t-held.at)*.25;
   g.save();g.translate(held.x,held.y);g.rotate(clamp((held.x-seat(held.from)[0])*.0016,-.27,.27));g.scale(z,z);
@@ -950,9 +969,9 @@ let bag,flight=[],scheduled=[],hp,delay=0,wave=1,gate=null,hitBy='',thief;
 const arrows=new Set();
 // Every gate has its own beat. The crosswind starts before the dive.
 const raids=[
- [],['v','h','x','net','t'],
- ['t','p','h','net','x','v','t','x'],
- ['x','p','fake','t','x','v','fake','p','t','x']
+ [],['clash','h','x','net','t'],
+ ['t','clash','h','net','x','v','ref','clash'],
+ ['clash','p','fake','t','x','ref','fake','p','t','clash']
 ];
 function setup(n){
  wave=n;hp=1;screen('start',story.fly[n-1],'','');
@@ -968,7 +987,7 @@ function setup(n){
  for(const type of pattern){
   const wall=type==='net'||type==='fake';
   scheduled.push({at:next,type});
-  next+=wall?[0,2.02,1.76,1.68][n]:[0,1.01,.80,.685][n]+(type==='t'?.26:0)+(type==='x'?.10:0)
+  next+=type==='clash'?1.43:type==='ref'?1.29:wall?[0,2.02,1.76,1.68][n]:[0,1.01,.80,.685][n]+(type==='t'?.26:0)+(type==='x'?.10:0)
  }
 }
 function launch(){speak(crooked()?0:2,crooked()?sidelines.deal:sidelines.flap);screen('run','避开鸟嘴','','')}
@@ -988,6 +1007,13 @@ function dive(type,vertical,offset=0){
  aim(f);flight.push(f)
 }
 function beginBird(type){
+ if(type==='clash'){pincer();return}
+ if(type==='ref'){
+  play(2,1.51);dive('ref',false);
+  const f=flight.at(-1);f.delay=.71;f.v=771;
+  f.x=bag.x<200?339:61;f.y=h*.27;f.leadX=f.leadY=0;aim(f);
+  return
+ }
  if(type==='net'||type==='fake'){
   const near=clamp(Math.round((bag.x-50)/75),0,4),fake=type==='fake',slot=(near+2+Math.floor(rand()*3))%5;
   gate={age:0,slot,fake,old:near,lock:fake?.43:0,wait:[0,1.14,.91,.98][wave],time:[0,.82,.72,.64][wave],y:h*.17,tested:false};
@@ -1015,6 +1041,8 @@ function simulate(dt){if(!dt)return;
  bag.tx=clamp(bag.tx+(dx*494+flow())*dt,31,369);bag.ty=clamp(bag.ty+dy*494*dt/h,.24,.604);
  const ease=1-Math.exp(-dt*41),ux=(bag.tx-bag.x)*ease,uy=(bag.ty-bag.y)*ease;
  bag.vx+=(ux/dt-bag.vx)*dt*11;bag.vy+=(uy*h/dt-bag.vy)*dt*11;
+ lean+=(clamp(bag.vx/640,-1,1)-lean)*dt*25;
+ flop+=(clamp(bag.vy/710,-1,1)-flop)*dt*21;
  bag.x+=ux;bag.y+=uy;
  if(scheduled.length&&age>=scheduled[0].at)beginBird(scheduled.shift().type);
  if(gate)stepGate(dt);if(!hp)return;
@@ -1025,12 +1053,17 @@ function simulate(dt){if(!dt)return;
  if(f.s<0){play(2);f.s=Math.min(f.d*.27,52)}
  f.s+=f.v*dt;
  let x=f.x+f.ux*f.s,y=f.y+f.uy*f.s;
- if(hyp(Math.max(0,Math.abs(bag.x-x)-13),bag.y*h-y)<8){thief=f;hurt(f.type);return}
+ f.px=x;f.py=y;
+ if(screenBird(f)){f.out=true;continue}
+ const gap=hyp(Math.max(0,Math.abs(bag.x-x)-13),bag.y*h-y);
+ if(gap<8){thief=f;hurt(f.type);return}
+ if(gap<23&&!f.near){f.near=true;brush=t;facts.close++;spark(x,y);play(0,1.64)}
  f.visible=x>=-75&&x<=475&&y<=h*.72+75&&y>=-75;
 
  }
- flight=flight.filter(f=>f.visible!==false);
- if(!flight.length&&!scheduled.length&&!gate){
+ collisions();
+ flight=flight.filter(f=>!f.out&&f.visible!==false);
+ if(!flight.length&&!scheduled.length&&!gate&&!scuffles.some(obj=>t-obj.at<.78)){
  held=null;arrows.clear();play(1);
  screen('clear',...story.clear[wave-1]);lock(.42)
  }
@@ -1062,10 +1095,9 @@ function drawDefense(){
  g.beginPath();g.arc(x,y,26+(1-f.age/f.delay)*16,0,pi*2);g.lineWidth=3;g.strokeStyle=f.age<f.track?'#ffce24':'#ff431b';g.stroke()
  }
  if(gate)drawGate();g.restore();const x=bag.x,y=bag.y*h;
+ aftershock();
  if(hp){
-  const tilt=calm?0:clamp(bag.vx*.00043,-.24,.24),bounce=spring(t-held?.at);
-  g.save();g.translate(x,y);g.rotate(tilt);g.scale(1-.14*bounce,1+.19*bounce);
-  hero(5,-9,78);g.restore()
+  elasticPilot(x,y)
  }else{
   sprite(1,x,y,80);
   if(!thief)crispy(x-156*age,y-260*age,1.6+age*8,.67)
@@ -1076,8 +1108,18 @@ function drawDefense(){
  let a=f.x+f.ux*progress,b=f.y+f.uy*progress;
  if(f===thief)crispy(a,b,Math.atan2(f.uy,f.ux),.67);
  if(b>h*.72)continue;
+ if(f.type==='ref'){actor(2,a,b,86,.19*Math.sin(15*t));continue}
+ if(f.type==='t'&&f.s<0){
+  const nx=f.target[0]+53*f.ux,ny=f.target[1]+53*f.uy;
+  for(let i=-2;i<=2;i++){
+   line(nx+i*9-9,ny-19,nx+i*9+9,ny+19,paper,1.6);
+   line(nx+i*9+9,ny-19,nx+i*9-9,ny+19,red,1.6)
+  }
+ }
  g.save();g.translate(a,b);g.rotate(Math.atan2(f.uy,f.ux)-pi/2);
- g.drawImage($('fly'),-47,-58,94,62);g.restore()
+ g.drawImage($('fly'),-47,-58,94,62);
+ if(f.pair&&f.ux+f.uy>0)cap(1,-12,.76);
+ g.restore()
  }
  if(hp&&phase!=='clear')thumbpad();
 }
@@ -1120,45 +1162,40 @@ function tag(words,x,y,bg=ink,fg=paper,size=17){
 }
 let walk,ball;
 function sneak(n){
- walk={n,x:43,clock:0,exposed:0,started:false};
+ walk={n,shy:0,gust:-5,sneeze:-5,x:43,clock:0,exposed:0,started:false};
  screen('sneak','按住走，睁眼前松手','','')
 }
 // Waking birds are offset by a short beat. Every cycle has a common quiet interval.
 function gaze(i){
- const n=walk.n,period=[0,3.18,3.43,4.05][n];
- const u=Math.max(0,walk.clock-i*.23)%period;
- let r=u-[0,1.78,1.39,1.10][n];
- if(n===3&&u>2.52)r=u-3.02;
- return r<0?'sleep':r<.5?'wake':'watch'
+ const n=walk.n,u=walk.clock%[0,3.14,3.65,3.95][n];
+ if(i===2&&walk.shy>walk.clock)return 'sleep';
+ // The first sneeze is a warning, the second half of it wakes the others.
+ const alarm=[0,1.74,1.57,1.48][n];
+ if(u>=alarm+.46&&u<alarm+1.01)return 'watch';
+ if(i===0)return u<alarm?'sleep':u<alarm+.46?'wake':u<alarm+1.03?'watch':'sleep';
+ if(i===1)return u<alarm-.35?'sleep':u<alarm+.15?'wake':u<alarm+1.22?'watch':'sleep';
+ return u<.86?'sleep':u<1.35?'wake':u<2.9?'watch':'sleep'
 }
 function shelter(){return walk.n===3&&Math.abs(walk.x-awning())<37}
 function stepSand(dt){
  if(!walk.started)return;
+ const before=gaze(0);
  walk.clock+=dt*(crooked()?.76:1);
+ if(before==='wake'&&gaze(0)==='watch'){
+  walk.sneeze=walk.clock;facts.sneezes++;
+  play(3,1.52);spark(walk.n===1?200:walk.n===2?139:78,h*.41)
+ }
  if(!held){walk.exposed=0;return}
  const danger=!shelter()&&Array.from({length:walk.n},(_,i)=>gaze(i)).includes('watch');
  walk.exposed=danger?walk.exposed+dt:0;
  if(walk.exposed>.115){play(3);screen('seen','','','');return}
- if(!danger)walk.x+=dt*[0,82,76,73][walk.n];
+ if(!danger)walk.x+=dt*[0,87,87,91][walk.n];
  if(walk.x>=355){play(1);screen('coast',...story.coast[walk.n-1]);lock(.45)}
 }
 function drawShore(){
  const {n,x}=walk,y=.615*h;
  g.drawImage($('shore'),0,0,400,h);
- for(let i=0;i<n;i++){
-  const a=200+(i-(n-1)*.5)*122,b=h*.416+8*Math.sin(3*i);
-  const state=phase==='coast'?'sleep':gaze(i);
-  sprite(2,a,b,n===1?154:124,state==='sleep'?.035*Math.sin(4*age+i):-.09);
-  const e=b-(n===1?87:71);
-  if(state==='sleep'){
-   g.fillStyle=ink;g.font='bold 20px Georgia';g.fillText('z Z',a-12,e+4*Math.sin(t*3+i))
-  }else if(state==='wake'){
-   tag('!',a,e,'#ffd042',ink,25)
-  }else{
-   g.save();g.globalAlpha=.17;path([a,b-28,x-39,y+40,x+39,y+40],red);g.restore();
-   disc(a,e,19,red);disc(a,e,13,paper);disc(a+Math.sign(x-a)*4,e+2,7,ink);
-  }
- }
+ watchers();
  for(let f=45;f<x-38;f+=15)disc(f,y+32+4*Math.sin(f),2.8,'#ad652d80');
  if(n===3){
   g.save();g.translate(awning(),y);g.scale(1,.22);disc(0,127,62,'#21637580');g.restore();
@@ -1168,18 +1205,8 @@ function drawShore(){
    path([ax,y-79,ax+a,y-45,ax+b,y-45],i%2?red:paper)
   }
  }
- const moving=phase==='sneak'&&held,lift=moving?7*Math.abs(Math.sin(age*12)):0;
- if(moving||phase!=='sneak'||!walk.started){
-  sprite(phase==='seen'?1:0,x,y-lift,96+16*spring(t-held?.at),moving?.11*Math.sin(age*12):0);
-  crispy(x+26,y-5-lift,.2,.59)
- }else{
-  sprite(1,x,y+3,89);
-  g.save();g.translate(x,y+11);g.rotate(-.07);
-  g.fillStyle=paper;g.strokeStyle=ink;g.lineWidth=1.3;g.fillRect(-34,-20,68,44);g.strokeRect(-34,-20,68,44);
-  for(let i=-26;i<25;i+=29)for(let j=-12;j<18;j+=6)line(i,j,i+22,j,ink,1.3);
-  g.restore()
- }
- if(phase==='sneak'&&!walk.started)tag(['','按住走，睁眼前松手','等两只都睡着','伞下，睁眼也能走'][n],200,h*.227);
+ beachBody(y);
+ if(phase==='sneak'&&!walk.started)tag(['','按住走，睁眼前松手','留神墨镜的脚','按住小桶，他会害羞'][n],200,h*.227);
  if(phase==='seen')tag('报纸拿反了！',x,y-70,red);
 }
 function toss(n){
@@ -1187,10 +1214,10 @@ function toss(n){
  screen('toss','向左下拉，松手抛给对岸','','')
 }
 function catcher(){
- const n=ball.n;
- return {x:308+(n>1?21*Math.sin(age*2.1)+ball.lean:0),y:.565*h+(n>1?20*Math.cos(age*2.24):0)}
+ const n=ball.n,u=flightClock();
+ return {x:304+(n>1?32*Math.sin(u*2.1)+ball.lean:0),y:.565*h+(n>1?39*Math.cos(u*2.24):0)}
 }
-function pirate(){const u=phase==='lost'?ball.freeze:age;return {x:195+26*Math.cos(u*2.9),y:.57*h-105+78*Math.sin(u*3.26)}}
+function pirate(){const u=phase==='lost'?ball.freeze:flightClock();return {x:195+26*Math.cos(u*2.9),y:.57*h-105+78*Math.sin(u*3.26)}}
 function pull(){
  let dx=held.x-held.toX,dy=held.toY-held.y;
  const k=Math.min(1,165/Math.max(1,hyp(dx,dy)));
@@ -1201,25 +1228,27 @@ function castOff(){
  if(!held)return;
  const [vx,vy]=pull();
  if(vx<45||vy<35)return;
- ball.fired=t;facts.throws++;ball.vx=vx;ball.vy=-vy;
+ ball.release=age;ball.air=0;ball.baseY=ball.y;ball.fired=t;facts.throws++;ball.vx=vx;ball.vy=-vy;
  play(2);phase='flight';$('art').dataset.scene=phase;held=null;
 }
 function flyChip(dt){
  const b=ball;
  b.x+=b.vx*dt+b.wind*dt*dt/2;b.vx+=b.wind*dt;
- b.y+=b.vy*dt+gravity*dt*dt/2;b.vy+=gravity*dt;b.spin+=dt*8;
+ b.air+=dt;b.baseY+=b.vy*dt+gravity*dt*dt/2;b.y=b.baseY-skipHeight(b);b.vy+=gravity*dt;b.spin+=dt*8;
  const r=catcher(),p=pirate();
  if(b.n===3&&hyp(b.x-p.x,b.y-p.y)<29){b.blocked=true;facts.blocked++}
  if(!b.blocked&&hyp(b.x-r.x,b.y-r.y)<(crooked()?45:33)){
-  b.landed=t;b.x=r.x;b.y=r.y;play(1);screen('sent',...(story.sent[b.n-1]||['','','']));lock(.62);return
+  b.landed=t;b.x=r.x;b.y=r.y;pop(b.x,b.y);screen('sent',...(story.sent[b.n-1]||['','','']));lock(.62);return
  }
  if(b.blocked||b.x>417||b.y>h*.79||b.x<0||b.y<0){
-  b.freeze=age;b.target=r;play(3);screen('lost','','','')
+  b.freeze=flightClock();b.target=r;play(3);screen('lost','','','')
  }
 }
 function drawStrait(){
  const b=ball,r=phase==='sent'?b:phase==='lost'?b.target:catcher(),p=pirate(),y=.57*h;
- g.drawImage($('strait'),0,0,400,h);
+ if(b.n===3&&phase==='sent'&&!calm){lastThrow();return}
+ g.save();zoomFry();g.drawImage($('strait'),0,0,400,h);
+ if(phase!=='lost')convoy();
  for(const [a,z] of [[44,y+51],[r.x+20,r.y+56]]){
   line(a-29,z,a-29,z+65,ink,12);line(a+29,z,a+29,z+61,ink,12);
   line(a-63,z,a+64,z,ink,16);line(a-63,z-7,a+64,z-7,paper,3);
@@ -1250,20 +1279,28 @@ function drawStrait(){
  }
  crispy(b.x,b.y-10*take,b.spin+.35,.78);
  if(phase==='toss'&&!held){
-  tag(['','向左下拉，松手扔进圈','逆风，多拉一点','当心半路那张嘴'][b.n],190,h*.14);
+  tag(['','向左下拉，松手扔进圈','逆风，多拉一点','扔出去，点一下能跳'][b.n],190,h*.14);
   const d=calm?1:(age*.62)%1;
   line(244,h*.784,244-89*d,h*.784+90*d,paper,3);
   disc(244-89*d,h*.784+90*d,11,paper)
  }
- if(phase==='lost'&&b.blocked)tag('谢谢。',p.x,p.y-49,red)
+ if(phase==='lost'&&b.blocked)tag('谢谢。',p.x,p.y-49,red);
+ g.restore();
+ if(phase==='flight'&&b.n===3&&b.skip==null&&b.x<262)tag('点一下，跳过他！',200,.795*h)
 }
 function coastTick(dt){
- if(phase==='toss'&&ball.n>1)ball.lean=held?clamp((held.x-held.toX)*.25-15,-15,14):0;
+ if(phase==='toss'&&ball.n>1){
+  const bias=held?clamp((held.x-held.toX)*.25-15,-15,14):0;
+  ball.lean=lerp(ball.lean,bias,1-Math.exp(-dt*26))
+ }
  if(phase==='sneak')stepSand(dt);
- if(phase==='flight')for(let i=0;i<5&&phase==='flight';i++)flyChip(dt/5);
+ if(phase==='flight')for(let i=0;i<5&&phase==='flight';i++)flyChip(dt*(ball.n===3&&!calm?.48:1)/5);
  if(phase==='seen'&&age>.56)lose('beach');
  if(phase==='lost'&&age>.5)lose('toss');
- if(phase==='sent'&&ball.n===3&&age>1.5)ending()
+ if(phase==='sent'&&ball.n===3){
+  if(age>1.85&&!ball.quiet){ball.quiet=true;hush(.014)}
+  if(age>(calm?.85:2.86))ending()
+ }
 }
 
 </script>
@@ -1412,7 +1449,7 @@ function saveFrame(){
 function ending(){
  if(progress.done!==15)return;
  held=null;arrows.clear();day=sun=setting=delay=0;shot=-1;
- takeoff=phase==='sent'?[ball.x,ball.y/h]:[200,.58];saveFrame();
+ takeoff=phase==='sent'&&ball.exit?[ball.exit[0],ball.exit[1]/h]:[200,.58];saveFrame();
  screen('landing','','','')
 }
 function landing(){
@@ -1432,9 +1469,9 @@ function landing(){
  g.globalAlpha*=smooth(age/.34);
  const size=78+135*Math.sin(pi*u)-49*u;
  for(let i=1;i<=4;i++)line(x+.44*size+i*3,y-7+i*6,x+.44*size+22+i*6,y+i*6,paper,1.7);
- hero(x,y,size,.26*Math.sin(u*pi*2)-.06*Math.cos(11*age));g.restore()
+ crispy(x,y,1.4+u*6.28,size/87);g.restore()
  }
- if(age>=2.32||calm){shot=0;screen('cinema','','','');showShot()}
+ if(age>=2.32||calm){hush(.30);shot=0;screen('cinema','','','');showShot()}
 }
 function showShot(){
  age=0;stamp=shot===0?.18:shot===3?.82:shot===4?1.48:.53;
@@ -1532,7 +1569,7 @@ back.onclick=()=>{if(phase==='result'&&delay<=0){play(1);held=null;again()}};
 // The notebook belongs to a single run and is stored with the checkpoint.
 // Values from older saves are unknown, never inferred from today's stage.
 function notebook(raw,done=0){
- const row={legacy:done>0&&!raw?1:0,streak:0,water:0,steals:0,stops:0,whistle:0,turns:0,
+ const row={legacy:done>0&&!raw?1:0,streak:0,saves:0,clashes:0,tangles:0,close:0,hats:0,sneezes:0,knots:0,water:0,steals:0,stops:0,whistle:0,turns:0,
   caught:0,left:0,right:0,hidden:0,throws:0,blocked:0,rotations:0,assist:0,
   lost1:0,lost2:0,lost3:0,lost4:0,lost5:0};
  for(const k of Object.keys(row)){
@@ -1542,7 +1579,7 @@ function notebook(raw,done=0){
 }
 let facts,aside,netSpin,clue;
 function resetGags(){
- aside=null;clue=null;netSpin=null;
+ aside=null;clue=null;netSpin=null;clearImpact();
 }
 function crooked(){return facts.streak>=5}
 function speak(id,words){
@@ -1654,7 +1691,7 @@ function predict(f){
 function paperTail(){
  const n=walk.n,x=walk.x,y=h*.616;
  const behind=x-68-Math.max(0,14*Math.sin(walk.clock*4));
- if(walk.started){
+ if(walk.started&&walk.clock-walk.gust>=1.05){
   const stopped=!held;
   actor(stopped?3:2,behind,y,85,stopped?-.26:.14*Math.sin(walk.clock*9));
   if(stopped){
@@ -1667,15 +1704,18 @@ function awning(){
 }
 function releaseSand(){
  if(!walk.started)return;
- facts.hidden++;
+ facts.hidden++;walk.stop=t;
+ if(walk.n>1&&walk.gust<0){walk.gust=walk.clock;walk.windX=walk.x}
  // The guard takes the umbrella with him on the first stop, never mid-stride.
  if(walk.n===3&&!walk.moved){
   walk.moved=walk.x<200?46:-44;walk.slide=walk.clock
  }
 }
 function jury(){
+ if(ball.n===3&&phase==='sent')return;
  const aiming=phase==='toss'&&held;
  const flying=phase==='flight'||phase==='lost';
+ if(flying&&ball.n===3&&t-ball.fired>.34)return;
  if(!aiming&&!flying&&phase!=='sent')return;
  const pose=phase==='sent'?3:2;
  const x=phase==='sent'?286:101,y=.178*h;
@@ -1694,7 +1734,7 @@ function jury(){
 function reactionLayer(){
  if(phase==='hunt'&&aside)sideline(.866*h);
  if(phase==='knots')netClues();
- if(phase==='run'&&aside)sideline(h*.74);
+ if(phase==='run'&&aside&&t-aside.at<1.35)sideline(h*.74);
  if(phase==='sneak')paperTail();
  if(['toss','flight','lost','sent'].includes(phase))jury()
 }
@@ -1716,7 +1756,7 @@ function dunk(b){
 }
 function launchPose(X,Y,b){
  const power=phase==='toss'&&held?Math.min(1,hyp(held.x-held.toX,held.y-held.toY)/156):0;
- const kick=spring(t-b.fired),bend=power*.22-.46*kick;
+ const kick=spring(t-b.fired),bend=calm?0:power*.33-.61*kick+.10*spring(t-held?.at);
  g.save();g.translate(X,Y+51);g.scale(1+bend*.53,1-bend);
  sprite(1,0,-51,106,-power*.24+kick*.34);
  g.restore();
@@ -1761,16 +1801,436 @@ function edition(f,lost){
  say('fishTitle',f.water?'海水连夜出逃':f.stops?'救援队也要救':'传球传成失窃案');
  say('fishCopy',f.water?'主编在海上摁了 '+f.water+' 下，试图捉拿海水。海水已于退潮时离开辖区。':f.stops?'救援队下水救鸥，队员被眼镜半路拦下。落水的那只喊，先把我嘴里的薯条拿走！':'一只鸥把薯条传给下一只，自己立刻报案。理由是，下一只没传回来。');
  const quote=f.left===f.right?'“他到底往哪边飞？”\n“我一追，他就换边。”':f.left>f.right?'“他总往左躲。”\n“那你怎么还扑右边？”\n“我跟他面对面啊。”':'“他总往右躲。”\n“那你怎么还扑左边？”\n“我跟他面对面啊。”';
- say('guardCopy',quote);
+ say('guardCopy',f.saves?'空中相撞 '+f.clashes+' 回。后面又追尾 '+f.saves+' 回。“你倒是开双闪啊。”':f.clashes?'空中相撞 '+f.clashes+' 回。记者问谁先动的嘴。两边同时开口，又撞了一回。':quote);
  say('sportCopy',f.legacy?'旧版比赛记录被海水泡烂。本报只能确认，最后一根确实到了对岸。':f.lost5?'主编在海峡上空投丢了 '+f.lost5+' 回。'+(f.blocked?'其中 '+f.blocked+' 回被裁判截住。裁判说，飞到嘴边的就算界外。':'捞薯条的那只申请改行捞土豆。'):'三投全中。裁判三次举起零分牌，理由是没一根落进自己嘴里。');
  const where=['海面','渔网里','半空','躺椅后头','对岸'],counts=where.map((_,i)=>f['lost'+(i+1)]),max=Math.max(...counts);
  say('interview',!lost?'全程没逮着主编。记者把话筒递给了椅子，椅子说，今天白来了。':
   '主编共接受了 '+lost+' 次赛后采访。'+(max?'单在'+where[counts.indexOf(max)]+'就有 '+max+' 次。':'')+
   (lost>=20?'椅子已过户。记者改为站着办公。':f.assist?'红帽承认放过水。“我怕他在这儿过冬。”':lost>=3?'记者给他搬了把椅子，没想到后来自己坐下了。':'第二天，主编要求撤稿。记者请他自己撤。'));
- say('receipt',f.whistle?'红帽说，“我就指了一下。”':'红帽说，“你们问裁判去。”');
+ say('receipt',f.hats?'“你帮他解网，就为了吃那根？” “没有。” “那你带番茄酱干吗？” “个人习惯。”':f.whistle?'红帽说，“我就指了一下。”':'红帽说，“你们问裁判去。”');
  say('correction','本报昨日误将“一鸥一口”印成“一鸥一根”。主编要求更正为“一鸥一口”。八位读者要求先把那一口给了。');
  say('chairAd',lost>=20?'折叠椅招租　带记者一名':'失物招领　数字三');
  say('classified',lost>=20?'租金面议。坐下即视为同意采访。':'昨日下午，主编数完一、二，腾空而去。捡到三的朋友，请送到码头。已有八只鸥在等。')
+}
+
+</script>
+<script>
+'use strict';
+// The impact timer only affects the world clock. Pointer input is never locked.
+let freeze=0,chain=0,lastPop=-10,confetti=[],scuffles=[],brush=-10,lean=0,flop=0;
+function clearImpact(){
+ freeze=chain=lean=flop=0;lastPop=brush=-10;confetti=[];scuffles=[];
+}
+function atlas(id,x,y,size,turn=0,src='brawl'){
+ const img=$(src),w=img.naturalWidth/2,H=img.naturalHeight/2;
+ g.save();g.translate(x,y);g.rotate(turn);
+ g.drawImage(img,id%2*w,Math.floor(id/2)*H,w,H,-size/2,-size/2,size,size);g.restore()
+}
+function pose(id,x,y,size,turn=0,flip=false){
+ g.save();g.translate(x,y);if(flip)g.scale(-1,1);atlas(id,0,0,size,turn,'poses');g.restore()
+}
+function spark(x,y,n=1,kind='hit'){
+ if(calm)return;
+ for(let j=0;j<n*6;j++){
+  const a=j*2.4+t,v=60+(j*37%115);
+  confetti.push({x,y,at:t,a,v,kind})
+ }
+ if(confetti.length>80)confetti.splice(0,confetti.length-80)
+}
+function pop(x,y){
+ chain=t-lastPop<.91?Math.min(chain+1,4):1;lastPop=t;
+ play(1,.96+.105*chain);freeze=calm?0:.033+chain*.008;spark(x,y,chain,'water')
+}
+function tuft(x,y,a,len,col){
+ g.save();g.translate(x,y);g.rotate(a);
+ g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-len*.44,-len*.38,0,-len);
+ g.quadraticCurveTo(len*.38,-len*.6,0,0);g.fill();line(0,2,0,-len*.68,ink+'78',.9);g.restore()
+}
+function dust(){
+ confetti=confetti.filter(b=>t-b.at<.62);
+ for(const b of confetti){
+  const d=t-b.at,D=b.v*d,x=b.x+D*Math.cos(b.a),y=b.y+D*Math.sin(b.a)-85*d+369*d*d;
+  g.save();g.globalAlpha=1-smooth((d-.28)/.34);
+  if(b.kind==='water')disc(x,y,2+2*Math.sin(d*9),paper);
+  else tuft(x,y,b.a+d*6,15+6*Math.cos(b.a),Math.cos(b.a)>.22?paper:'#abc1ce');
+  g.restore()
+ }
+}
+function cap(x,y,k=1,a=0){
+ g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);
+ g.fillStyle=red;g.beginPath();g.arc(0,0,13,pi,2*pi);g.fill();line(-21,0,13,0,'#ac291c',4);
+ disc(0,-13,2,red);disc(-3,-6,2,paper);g.restore()
+}
+function boom(x,y,kind){
+ const fight=kind==='duel';
+ if(fight)facts.clashes++;
+ else facts.tangles++;
+ scuffles.push({x,y,at:t,fight});
+ spark(x,y,3);freeze=calm?0:.068;play(3,fight?1.38:.86)
+}
+function brawl(x,y,size,d,rolling=false){
+ if(d<0||d>1.16)return;
+ const k=calm?0:spring(d),u=rolling?0:smooth((d-.34)/.77);
+ g.save();g.translate(x,y);g.globalAlpha=1-smooth((d-.84)/.3);
+ if(!calm)g.translate(0,-32*Math.sin(u*pi)+u*u*80);
+ g.scale(1+k*.5-u*.43,1-k*.43-u*.43);
+ if(d<.39)atlas(0,0,0,size);
+ else atlas(1,0,0,size*.88,calm?0:Math.sin(d*49)*.27+u*5.6+(rolling?t*6:0));
+ g.restore()
+}
+function rollingSpot(q){
+ const d=t-q.at,u=smooth((d-.39)/1.35);
+ return [q.x+u*(q.x>200?-1:1)*44,q.y-14*Math.sin(pi*u)+10*u]
+}
+function screenBird(f){
+ if(f.s<0||f.pair)return false;
+ for(const q of scuffles){
+  if(!q.fight||t-q.at<.39||t-q.at>1.69)continue;
+  const [x,y]=rollingSpot(q);
+  if(hyp(f.px-x,f.py-y)>40)continue;
+  facts.saves++;q.swat=t;play(3,1.46);spark(x,y,3);freeze=calm?0:.052;
+  return true
+ }
+ return false
+}
+function aftershock(){
+ scuffles=scuffles.filter(q=>t-q.at<(q.fight?1.93:1.16));
+ for(const q of scuffles){
+  const d=t-q.at;
+  if(q.fight){
+   const [x,y]=rollingSpot(q);
+   brawl(x,y,133-32*smooth((d-.3)/.24)+49*spring(t-q.swat),d<.44?d:.44+.7*(d-.44)/1.49,true)
+  }
+  else{
+   g.save();g.translate(q.x,q.y);g.globalAlpha=1-smooth((d-.55)/.46);
+   g.rotate(calm?0:spring(d)*.66);
+   g.drawImage($('dive'),-38,-30,76,60);
+   for(let j=-2;j<=2;j++){
+    line(j*17,-34,j*17+20,30,red,2);line(j*17,-34,j*17-20,30,paper,1.5)
+   }
+   g.restore()
+  }
+ }
+}
+// Two opposed dives converge on the last position of the fry. Both can steal
+// it until their beaks meet. At the edges the pair attacks along the long axis.
+function pincer(){
+ const guess=bag.read&&!bag.called&&!crooked();
+ if(guess)bag.called=true;
+ const x=clamp(bag.x+(guess?bag.read*74:0),32,368),y=bag.y*h,wide=x>121&&x<279;
+ const delta=wide?(bag.read||1)*.34:Math.PI/2;
+ const A=Math.cos(delta),B=Math.sin(delta);
+ const delay=[0,.59,.49,.40][wave]+(crooked()?.19:0);
+ const token={};
+ for(const s of [-1,1]){
+  const r=wide?Math.min(x,400-x)-7:Math.min(142,(.72-.18)*h*.45);
+  const f={x:x+A*r*s,y:y+B*r*s,s:-1,age:0,track:0,delay,v:crooked()?468:590,
+   type:'clash',guess:!!guess,pair:token,d:r,ux:-s*A,uy:-s*B,leadX:guess?bag.read*74:0,leadY:0,target:[x,y]};
+  flight.push(f)
+ }
+}
+function collisions(){
+ for(let i=0;i<flight.length;i++){
+  const a=flight[i];if(a.s<0||a.out)continue;
+  for(let j=i+1;j<flight.length;j++){
+   const b=flight[j];if(b.s<0||b.out)continue;
+   if(a.ux*b.ux+a.uy*b.uy>-.15)continue;
+   if(hyp(a.px-b.px,a.py-b.py)<12){
+    a.out=b.out=true;boom((a.px+b.px)/2,(a.py+b.py)/2,'duel');break
+   }
+  }
+  if(a.out)continue;
+  if(a.type==='t'&&a.s>a.d+24&&a.py>.18*h&&a.py<.66*h&&a.px>28&&a.px<372){
+   a.out=true;boom(a.px,a.py,'net')
+  }
+ }
+}
+function elasticPilot(x,y){
+ const dx=calm?0:lean,dy=calm?0:flop,hit=spring(t-brush),down=spring(t-held?.at);
+ const stretch=.18*down-.15*hit+.14*dy;
+ g.save();g.translate(x+dx*3,y+dy*4);
+ g.rotate(dx*.34+hit*.36);
+ g.scale(1-stretch+.14*Math.abs(dx),1+stretch-.11*Math.abs(dx));
+ hero(5,-9,80);
+ g.restore()
+}
+
+</script>
+<script>
+'use strict';
+// A red cap marks the same first thief in every school. The final sprint is
+// still interruptible by tapping the fry, including the stretched middle.
+function capOn(b){
+ return b===flock[0]
+}
+function peep(b){
+ const d=t-b.popped;
+ if(d<.58)return;
+ const u=smooth((d-.58)/.3),x=clamp((lastTap?.x-b.x)*.15,-3,3);
+ g.save();g.translate(0,20-u*13+(calm?0:2*Math.sin(6*d)));
+ g.beginPath();g.rect(-27,-43,54,32);g.clip();
+ g.fillStyle=paper;g.beginPath();g.arc(0,0,21,0,pi*2);g.fill();
+ for(const i of [-1,1])disc(i*8+x,-14,2.9,ink);
+ if(capOn(b))cap(0,-18,1.24);
+ g.restore()
+}
+function biteSize(b){
+ const d=clockSea-b.chew;
+ if(!calm&&d>=0&&d<.48)return .25+.75*Math.abs(Math.cos(d*pi/.48));
+ return 1
+}
+function tug(){
+ if(!relay?.tug||clockSea<relay.launch||clockSea>=relay.end)return null;
+ return [beak(relay.from),beak(relay.to)]
+}
+function tugHit(x,y){
+ const pair=tug();if(!pair)return false;
+ const [a,b]=pair,dx=b.x-a.x,dy=b.y-a.y;
+ const k=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
+ return hyp(x-a.x-dx*k,y-a.y-dy*k)<18
+}
+function longFry(a,b){
+ const angle=Math.atan2(b.y-a.y,b.x-a.x);
+ g.save();g.translate(a.x,a.y);g.rotate(angle-pi/2);
+ g.scale(.65,hyp(a.x-b.x,a.y-b.y)/48);fry();g.restore()
+}
+function strain(b){
+ const d=clockSea-b.panic;
+ if(!(d>=0&&d<.85))return;
+ for(let j=0;j<3;j++){
+  const dx=facing(b)*-1;
+  line(b.x+dx*w*.44,yOf(b)+j*6,b.x+dx*(w*.48+12+j*4),yOf(b)+j*6,paper,2.2)
+ }
+}
+// A tugged knot unties for free. Left alone, the helper knots himself
+// to the other end. The drag can continue straight into a regular swap.
+let snag=null,spare=null;
+function tangle(){
+ snag=spare=null;
+ if(court===1||crooked())return;
+ const i=seats.findIndex((s,i)=>!pinned(s)&&route.has(i));
+ if(i<0)return;
+ snag={slot:seats[i],mate:seats[(i+1)%seats.length],start:t+1,done:false}
+}
+function pluck(s){
+ if(!snag||s!==snag.slot&&!(t-snag.start>1.3&&s===snag.mate))return;
+ const [x,y]=seat(s);
+ if(t>=snag.start&&!snag.done){
+  spare={at:t,x,y};remaining++;play(1,1.4);
+ }
+ spark(x,y);pop(x,y);facts.knots++;snag=null
+}
+function knotLoop(){
+ if(spare&&phase==='knots'&&t-spare.at<.85){
+  const p=calm?1:smooth((t-spare.at)/.72);
+  const x=lerp(spare.x,214,p),y=lerp(spare.y,.115*h,p);
+  disc(x,y,17,ink);
+  g.save();g.font='bold 18px Georgia';g.fillStyle=paper;g.textAlign='center';g.fillText('+1',x,y+6);g.restore()
+ }
+ if(!snag||phase!=='knots')return;
+ const d=t-snag.start;if(d<0)return;
+ const a=seat(snag.slot),b=seat(snag.mate),u=smooth((d-.84)/.64);
+ for(let i=0;i<(d>1.32?2:1);i++){
+  const [x,y]=i?b:a;
+  g.save();g.translate(x,y);g.rotate(i?.18:-.15);
+  for(let k=0;k<3;k++){
+   g.beginPath();g.ellipse(0,3+6*k,30,11,0,0,pi*2*smooth((d-i*1.32-k*.14)/.4));
+   g.strokeStyle=red;g.lineWidth=3.7;g.stroke()
+  }
+  g.restore()
+ }
+ const x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u);
+ if(d>1.32&&!snag.done){snag.done=true;play(0,.87)}
+ if(d<1.32)pose(2,x,y-36-29*Math.sin(u*pi),64,.21*Math.sin(14*d),b[0]<a[0]);
+ else if(d<2.1)actor(1,b[0],b[1]-39,68,spring(d-1.32))
+}
+// The sneeze interrupts the two lookouts. Their tricks never cover a hit test.
+function stare(x,y){
+ if(walk.n!==3||hyp(x-322,y-.416*h)>70||walk.shy>walk.clock)return;
+ walk.shy=walk.clock+1.64;walk.look=t;play(0,1.47);
+}
+function watchers(){
+ const n=walk.n,y=h*.416;
+ for(let i=0;i<n;i++){
+  const x=200+(i-(n-1)*.5)*122,state=gaze(i),alarm=state==='watch',warn=state==='wake';
+  const size=n===1?156:124,shy=i===2&&walk.shy>walk.clock;
+  if(i===0){
+   const u=walk.clock-walk.sneeze;
+   if(u>=0&&u<.58)atlas(2,x,y,size+13*spring(u),-.14*spring(u));
+   else{
+    pose(0,x,y,size,warn&&!calm?.09*Math.sin(t*25):0);
+    if(state==='sleep')disc(x+29,y-26,6+3*Math.sin(t*6),'#d9f9ffd0');
+   }
+  }else if(i===1){
+   if(alarm)pose(3,x,y,size,-.04);
+   else sprite(2,x,y,size);
+   if(!alarm){
+   const side=walk.x>x?1:-1;
+   g.save();g.translate(x-27,y+22);
+   g.rotate((warn||alarm?side*.8:0)+.11*Math.sin(t*8));
+   line(-6,1,10,-7,'#f89319',8);path([10,-7,1,-17,22,-14,15,2],'#ef6b0f');g.restore()}
+  }else{
+   atlas(3,x,y,size,shy?.15*Math.sin(t*9):0);
+   if(shy){
+    g.save();g.translate(x-6,y-17);
+    path([-20,-12,-12,-33,17,-30,23,-5],'#f08812');line(-22,-11,22,-4,'#ba4314',3);g.restore()
+   }
+  }
+  const e=y-(n===1?88:74);
+  if(warn){
+   if(i===1){
+    // Fake sleep. The kicking foot is the first warning.
+    for(let j=-1;j<2;j++)line(x-35,y+33,x-36+j*13,y+48,paper,3)
+   }
+   tag('!',x,e,'#ffd042',ink,23)
+  }else if(!alarm){
+   g.fillStyle=ink;g.font='bold 20px Georgia';g.fillText(shy?'♡':'z Z',x-12,e+4*Math.sin(t*3+i))
+  }else{
+   g.save();g.globalAlpha=.17;path([x,y-28,walk.x-39,h*.615+40,walk.x+39,h*.615+40],red);g.restore();
+   disc(x,e,19,red);disc(x,e,13,paper);disc(x+Math.sign(walk.x-x)*4,e,7,ink)
+  }
+ }
+}
+function broadsheet(x,y,angle){
+ g.save();g.translate(x,y);g.rotate(angle);
+ g.fillStyle=paper;g.strokeStyle=ink;g.lineWidth=2;g.fillRect(-34,-20,68,44);g.strokeRect(-34,-20,68,44);
+ line(-26,-12,24,-12,red,4);
+ for(let i=-26;i<25;i+=29)for(let j=-5;j<18;j+=6)line(i,j,i+22,j,ink,1.3);
+ g.restore()
+}
+function beachBody(y){
+ const x=walk.x,wind=walk.clock-walk.gust,move=held&&phase==='sneak';
+ const bounce=spring(t-walk.pressed),skip=calm?0:Math.sin(walk.clock*18);
+ if(move||!walk.started||phase!=='sneak'){
+  g.save();g.translate(x,y-(move?Math.abs(skip)*9:0));g.scale(1+bounce*.3,1-bounce*.34);
+  sprite(phase==='seen'||walk.shy>walk.clock?1:0,0,0,96,move?.11*skip:0);
+  crispy(27,-6,.2,.59);g.restore()
+ }else{
+  sprite(1,x,y+3,89);
+  if(!(wind>=0&&wind<1.05))broadsheet(x,y+9,-.07+.31*spring(t-walk.stop))
+ }
+ if(wind>=0&&wind<1.05){
+  const u=wind/1.05;
+  const dx=walk.windX<200?1:-1,px=lerp(walk.windX,x,u)+dx*123*Math.sin(u*pi);
+  const py=y+10-99*Math.sin(u*pi);
+  broadsheet(px,py,calm?0:6.28*u);
+  actor(2,px-44*dx,py+28,82,-dx*.49);
+  for(let i=0;i<4;i++)line(px-50*dx,py-17+i*12,px-(70+i*8)*dx,py-17+i*12,paper,2)
+ }
+}
+
+</script>
+<script>
+'use strict';
+// Substep time also drives the receiver and the pirate. The camera and
+// animation can linger without changing which throws are intercepted.
+function flightClock(){return phase==='flight'?ball.release+ball.air:age}
+function skipHeight(b){
+ return b.skip==null?0:76*Math.sin(pi*clamp((b.air-b.skip)/.38,0,1))
+}
+function jumpFry(){
+ if(ball.n!==3||ball.skip!=null||ball.x>=262)return;
+ ball.skip=ball.air;play(2,1.46);spark(ball.x,ball.y);
+}
+function approach(id,x,y,w,angle){
+ g.save();g.translate(x,y);g.rotate(angle);
+ const flap=calm?0:.15*Math.sin(t*21+id);
+ g.scale(1+flap,1-flap*.74);
+ g.drawImage($('fly'),-w/2,-w*.36,w,w*.66);
+ if(id===1)cap(0,-.05*w,w/83);
+ g.restore()
+}
+function rallyPose(id,x,y,z,a){
+ if(id===0)pose(2,x,y,z,a);
+ else if(id===1)actor(2,x,y,z,a);
+ else if(id===2)pose(3,x,y,z,a);
+ else if(id===3)atlas(3,x,y,z,a);
+ else if(id===4)atlas(2,x,y,z,a);
+ else approach(id,x,y,z,a)
+}
+function convoy(){
+ const b=ball;
+ if(b.n!==3||calm)return;
+ const close=phase==='sent',dt=close?age:0;
+ const power=held?clamp(hyp(held.x-held.toX,held.y-held.toY)/115,0,1):0;
+ const swell=phase==='toss'?power:Math.min(1,.4+(t-b.fired)*2);
+ if(!swell)return;
+ g.save();g.globalAlpha=swell;
+ // People in the cheap seats come over the horizon, then peel off after the fry.
+ for(let i=0;i<11;i++){
+  const left=i%2===0,dir=left?1:-1;
+  const k=phase==='toss'?0:smooth((t-b.fired-.03*i)/.86);
+  const begin=left?-54:454,ax=left?31+Math.floor(i/2)*31:369-Math.floor(i/2)*31;
+  const x=lerp(begin,ax,swell),y=h*(.323+.051*Math.sin(i*3.8))+(1-swell)*50;
+  const from=lerp(x,b.x-71-dir*(i*10),k),up=lerp(y,b.y-113+41*Math.sin(i*1.84+t*2),k);
+  const u=close?smooth((dt-.8-i*.019)/.86):0;
+  const X=lerp(from,199,u),Y=lerp(up,.47*h,u);
+  if(u<1)approach(0,X,Y,33+21*k+16*u,Math.atan2(.52*h-Y,210-X)-pi/2)
+ }
+ g.restore()
+}
+function zoomFry(){
+ const b=ball;
+ if(b.n!==3||calm||phase!=='flight')return;
+ const z=1+.37*smooth((t-b.fired)/.63);
+ const x=clamp(200-b.x*z,400-400*z,0),y=clamp(h*.48-b.y*z,h-h*z,0);
+ g.translate(x,y);g.scale(z,z);
+}
+function lastThrow(){
+ const b=ball,d=age;
+ if(!b.united){b.united=true;play(2,.75)}
+ const sweep=smooth((d-.32)/1.49),drop=smooth((d-1.68)/1.14);
+ const x=lerp(b.x,192,sweep)+drop*42,y=lerp(b.y,.42*h,sweep)-Math.sin(pi*sweep)*.23*h+drop*.24*h;
+ // Freeze the catch, pan up to the mob, follow the one thing that gets away.
+ g.save();
+ const z=calm?1:1+.31*(1-smooth(d/.57))+.08*Math.sin(sweep*pi);
+ g.translate(clamp(200-x*z,400-400*z,0),clamp(h*.46-y*z,h-h*z,0));g.scale(z,z);
+ g.drawImage($('strait'),0,0,400,h);
+ for(const [a,v] of [[44,.57*h],[b.x+20,b.y+5]]){
+  line(a-60,v+51,a+60,v+51,ink,16);line(a-60,v+45,a+60,v+45,paper,3);
+  for(let s of [-1,1])line(a+s*29,v+56,a+s*29,v+120,ink,12)
+ }
+ sprite(3,b.x+19,b.y+14,104+20*spring(t-b.landed),.42*spring(t-b.landed));
+ const join=smooth((d-.46)/1.5);
+ const hx=lerp(44,230,join),hy=.57*h-Math.sin(join*pi)*.28*h;
+ if(join<1)pose(1,hx,hy,103+join*26,-.21+join*.41);
+ if(d<2.01)convoy();
+ // A semicircle of the actual culprits. A different path for each chair.
+ const cast=[[-72,94,65,.31],[472,311,317,.31],[-99,103,97,.57],[518,316,329,.586],[500,200,207,.177]];
+ for(let i=0;i<cast.length;i++){
+  const [edge,mx,ex,level]=cast[i],v=smooth((d-i*.046)/.57),p=smooth((d-.97-i*.036)/.69);
+  const X=lerp(lerp(edge,mx,v),198,p),Y=lerp(level*h, .467*h,p)-Math.sin(p*pi)*35;
+  if(p<1)rallyPose(i,X,Y,92+14*v-35*p,(edge<0?1:-1)*(.19+p*.86)+Math.sin(t*14+i)*.054)
+ }
+ if(d>1.54){
+  if(!b.pile){b.pile=true;freeze=calm?0:.085;play(3,.89);spark(200,h*.47,5)}
+  brawl(200,h*.47,183,d-1.54)
+ }
+ if(d>1.8){
+  const u=smooth((d-1.8)/.91);
+  actor(2,200-u*249,h*.47+u*u*300-u*120,89,-7*u);
+  cap(200-88*u,.47*h-136*Math.sin(u*pi),2.15,4*u);
+  actor(1,200+u*268,h*.47+u*u*327-u*168,107,6*u)
+ }
+ if(d>1.72&&d<2.75){
+  const u=smooth((d-1.72)/1.03);
+  for(let i=0;i<6;i++)approach(0,200+u*(i%2?1:-1)*(150+i*57),h*.47-110*Math.sin(u*pi)+u*u*(230+i*42),70,u*(7+i))
+ }
+ const scale=1+1.32*Math.sin(sweep*pi)+drop*.24;
+ if(d>.46&&d<2.32){
+  g.save();g.globalAlpha=.53;
+  for(let j=0;j<8;j++){
+   const a=j*pi/4+t*.72;
+   line(x+Math.cos(a)*39,y+Math.sin(a)*39,x+Math.cos(a)*52,y+Math.sin(a)*52,paper,2)
+  }
+  g.restore()
+ }
+ crispy(x,y,b.spin+.35+8*sweep+4*drop,scale*.8);
+ b.exit=[x,y];g.restore()
+}
+function hush(amount){
+ if(!musicGain||!audio||audio.state!=='running')return;
+ musicGain.gain.setTargetAtTime(amount,audio.currentTime,.11)
 }
 
 </script>
@@ -1821,7 +2281,7 @@ function lose(kind){
  if(phase==='fail')return;
  const i=chapter()-1;losses++;facts.streak++;facts['lost'+chapter()]++;save(progress.done);
  const special=kind==='guard'&&hitBy==='net'?sidelines.net:kind==='toss'?
-  (ball.blocked?'裁判说他是用嘴把球拦下来的。':ball.x<239?sidelines.short:ball.x>396?sidelines.far:null):null;
+  (ball.blocked?'裁判说，嘴也是手。':ball.x<239?sidelines.short:ball.x>396?sidelines.far:null):null;
  const joke=interviews[losses]||(losses===21?'人来了？椅子呢？':null)||
   (facts.streak===5?'“放水？”“他都输五回了，帮他一把吧。”':null)||
   (facts.streak%2===1&&special)||story.jokes[i][(facts['lost'+chapter()]-1)%3];
@@ -1869,7 +2329,7 @@ function overlay(){
     path([170+v*15,Y,170+v*7,Y-5,170+v*7,Y+5],ink)
    }
   }else g.drawImage($('fly'),144,y-19,53,35);
-  g.fillText('× '+(phase==='hunt'?goal()-won:phase==='knots'?remaining:scheduled.reduce((sum,r)=>sum+(r.type==='x'?2:1),0)+Number(!!gate)+flight.length),197,y+1);g.restore()
+  g.fillText('× '+(phase==='hunt'?goal()-won:phase==='knots'?remaining:scheduled.reduce((sum,r)=>sum+(r.type==='x'||r.type==='clash'?2:1),0)+Number(!!gate)+flight.length),197,y+1);g.restore()
  }
  if(phase==='knots'&&!aside&&(turns===0||netTip>t))tag($('call').textContent,200,.85*h);
  if(phase==='hunt'&&rescue){
@@ -1890,6 +2350,7 @@ function steer(x,y){
 c.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||held||sceneCut||away)return;
  e.preventDefault();unlock();const [x,y]=xy(e),id=e.pointerId;
+ if(phase==='flight'){jumpFry();return}
  if(phase==='cinema'){
   if(age<stamp+.44)return;
   held={id,shot,x,y}
@@ -1899,7 +2360,15 @@ c.onpointerdown=e=>{
   else return
  }else if(phase==='hunt'){point(x,y);return}
  else if(phase==='knots'){
-  const from=near(x,y);if(age<.74||from<0)return;
+  if(age<.74)return;
+  if(snag){
+   const d=t-snag.start,u=smooth((d-.84)/.64),a=seat(snag.slot),b=seat(snag.mate);
+   if(d>=0&&d<1.32&&hyp(x-lerp(a[0],b[0],u),y-lerp(a[1],b[1],u)+36+29*Math.sin(u*pi))<32&&near(x,y)<0){
+    pluck(snag.slot);return
+   }
+  }
+  const from=near(x,y);if(from<0)return;
+  pluck(from);
   if(pinned(from)){speak(2,sidelines.pin);return}
   if(aside?.words===sidelines.pin)aside=null;
   if(netSpin)netSpin={base:spinAngle(),step:0,at:t};
@@ -1908,8 +2377,8 @@ c.onpointerdown=e=>{
  }else if(phase==='start'||phase==='run'){
   if(y<h*.69)return;
   if(sceneCut)return;if(phase==='start')launch();held={x,y,id,at:t}
- }else if(phase==='sneak'){walk.started=true;walk.exposed=0;held={id,at:t}}
- else if(phase==='toss')held={id,x,y,toX:x,toY:y};
+ }else if(phase==='sneak'){walk.started=true;walk.pressed=t;stare(x,y);held={id,at:t}}
+ else if(phase==='toss')held={id,x,y,toX:x,toY:y,at:t};
  else return;
  c.setPointerCapture(id)
 };
@@ -1919,6 +2388,7 @@ c.onpointermove=e=>{
  if(phase==='result'&&!held.replay){sun=clamp((y-held.sy)/(.162*h+32),0,1);if(sun>.94)night();return}
  if(phase==='knots'){held.x=x;held.y=y;hot=near(x,y)}
  else if(phase==='run')steer(x,y);
+ else if(phase==='sneak')stare(x,y);
  else if(phase==='toss'){held.toX=x;held.toY=y}
 };
 c.onpointerup=e=>{
@@ -1941,8 +2411,9 @@ window.onkeydown=e=>{if(phase==='cinema'&&['Enter',' ','ArrowRight'].includes(e.
 window.onkeyup=e=>arrows.delete(e.key);window.onblur=()=>{arrows.clear();held=null;hot=-1};
 
 function tick(now){
- const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+ let dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  if(phase!=='cover'&&!away&&!document.hidden&&phase!=='press'){
+ if(freeze>0){const heldTime=Math.min(freeze,dt);freeze-=heldTime;dt-=heldTime*.9}
  t+=dt;age+=dt;
  if(wait>0&&(wait-=dt)<=0)$('go').disabled=false;
  if(phase==='hunt'){
@@ -1982,7 +2453,7 @@ function tick(now){
  g.restore()
  }
  }
- overlay();reactionLayer();
+ dust();overlay();reactionLayer();
  renderShot()
  }
  requestAnimationFrame(tick)
