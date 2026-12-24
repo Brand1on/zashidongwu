@@ -176,7 +176,7 @@ canvas{touch-action:none;cursor:pointer}
 #art[data-scene=mob] #call{top:7%}
 #art:is([data-scene=coast],[data-scene=sent]) #line,#art[data-scene=sent] #call{color:#ffefcd;background:#14364e;display:table;padding:1.3cqw 3cqw;margin-inline:auto;transform:rotate(-1deg)}
 #art[data-scene=sent] #call{width:max-content;max-width:88%;left:50%;transform:translateX(-50%) rotate(-2deg)}
-#art[data-shot=closing] :is(#call,#lower,#deed),#art[data-arriving] :is(#call,#lower,#duo){visibility:hidden}
+#art[data-scene=sent][data-returning] #lower,#art[data-shot=closing] :is(#call,#lower,#deed),#art[data-arriving] :is(#call,#lower,#duo){visibility:hidden}
 #art[data-scene=result] #call{top:3%;font-size:3.85cqw}
 #art[data-scene=cinema] #duo{transition:none}
 #art[data-scene=fail] #line{margin-bottom:0}
@@ -225,10 +225,10 @@ canvas{touch-action:none;cursor:pointer}
 <div class="call" id="call"></div><div id="tally"></div>
 <button id="mute" aria-label="静音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <div id="lower" aria-live="polite"><p id="line"></p><button class="mark" id="go">开抓</button></div>
-<button id="cover" aria-label="薯条大劫案，抓现行"><img fetchpriority="high" src="cover.jpg" alt="薯条大劫案"><span class="mark">抓现行！</span></button>
+<button id="cover" aria-label="薯条大劫案，去瞧瞧"><img fetchpriority="high" src="cover.jpg" alt="薯条大劫案"><span class="mark">去瞧瞧</span></button>
 <img src="gull.png" id="gull" hidden alt="">
 <img src="dive.png" id="dive" hidden alt="">
-<img id="pier" src="pier.jpg" alt="两只海鸥坐在码头看海"><div id="duo" aria-live="polite"></div>
+<img id="pier" src="pier.jpg" alt="两只海鸥并肩站在码头，身后落着一根薯条"><div id="duo" aria-live="polite"></div>
 <img id="one" src="one.png" alt="" hidden><img id="fly" src="fly.png" alt="" hidden>
 <img id="crowd" src="mob.jpg" alt="八只海鸥围住了薯条袋" hidden>
 <div id="deed" hidden><strong>折叠椅产权证</strong><small>受访二十次　获颁一把　限坐一鸥</small><em>码头<br>公章</em></div>
@@ -236,34 +236,34 @@ canvas{touch-action:none;cursor:pointer}
 <img hidden id="wide" src="wide.jpg" alt=""><img hidden id="pair" src="pair.jpg" alt="">
 <article id="paper" hidden>
 <header><img id="mast" src="mast.jpg" alt="海鸥日报"><strong>号外</strong><button id="close" aria-label="收起报纸">×</button></header>
-<nav><span>涨潮后出版　退潮后更正</span><span>每份零售一根</span></nav>
+<nav><span>涨潮后出版　退潮后更正</span><span>零售价　一根</span></nav>
 <h1 id="headline"></h1>
 <section class="lead">
-<figure><button type="button" id="frame" aria-label="切换照片裁剪范围"><img id="photo" draggable="false" alt="案发现场照片"></button>
+<figure><button type="button" id="frame" aria-label="换个角度看头版照片"><img id="photo" draggable="false" alt="案发现场照片"></button>
 <figcaption><b>点照片换头版</b><span id="caption"></span></figcaption></figure>
-<aside><h2>案发现场</h2><p id="story"></p><p id="witness"></p></aside>
+<aside><h2>本报讯</h2><p id="story"></p><p id="witness"></p></aside>
 </section>
 <div class="ticker"><b>当事鸥</b><span id="receipt"></span></div>
 <section class="cols"><div><h2 id="fishTitle">海水连夜出逃</h2><p id="fishCopy"></p></div>
-<div><h2>追捕队内讧</h2><p id="guardCopy"></p></div></section>
+<div><h2>空中追尾</h2><p id="guardCopy"></p></div></section>
 <div class="folio"><b>晚潮副刊</b><span>本岛唯一一份能用来藏身的报纸</span></div>
 <section class="cols"><div><h2>一份报纸横穿沙滩</h2><p id="shoreCopy"></p></div><div><h2>躺椅上的证词</h2><p id="beachCopy"></p></div></section>
-<div class="sports"><small>体育版　／　海峡投递赛</small><h2>还没出手，先得零分</h2><p id="sportCopy"></p></div>
+<div class="sports"><small>体育版　／　海峡接力赛</small><h2>还没出手，先得零分</h2><p id="sportCopy"></p></div>
 <section class="cols"><div><h2>记者手记</h2><p id="interview"></p></div><div><h2 id="chairAd"></h2><p id="classified"></p></div></section>
 <div class="errata"><b>更 正</b><p id="correction"></p></div>
-<section class="ad"><img src="ad.jpg" alt="一根薯条立在展台上"><div><small>广　告　／　限量一根</small><h2>传 家 薯</h2>三代同堂，轮流闻香。<br>曾祖父忍住了。你呢？</div></section>
+<section class="ad"><img src="ad.jpg" alt="一根薯条立在展台上"><div><small>广　告　／　限量一根</small><h2>传 家 薯</h2>每代只许闻一下。<br>三代了。还烫。</div></section>
 <div class="wire">
 <h2>本报资料室<span>本栏由两脚兽供稿</span></h2>
-<h3>薯条，为什么非要抢你手里那根？</h3>
-<p>研究人员给银鸥摆了两份一样的食物，只拿起过其中一份。肯上前啄食的鸥，更偏爱人碰过的那份。换成不能吃的东西，这种偏好就不明显了。</p>
-<p>也许你刚才的动作，替它点了菜。</p>
+<h3>两块饼，偏要你摸过的那块？</h3>
+<p>两块一样的燕麦饼，研究员拿起一块，过了二十秒又放下。受试的 38 只银鸥里，24 只上前啄了饼，其中 19 只选了人拿过的那块。</p>
+<p>红帽看完问，能不能让那个人摸一下西兰花。</p>
 <cite>Goumas 等，2020 · Royal Society Open Science<br>DOI　10.1098/rsos.191959</cite>
-<h3>盯着它，它还敢抢吗？</h3>
-<p>另一场实验里，研究员有时盯着银鸥，有时移开视线。那些肯碰食物的鸥，被盯着时通常要磨蹭更久才靠近。也有几只，快慢几乎没差。</p>
-<p>本报已向这几位发出录用通知。</p>
+<h3>盯着它，能保住午饭吗？</h3>
+<p>研究员守着一袋封好的薯条，轮流盯着银鸥、看向别处。两回都肯靠近的鸥，被盯着时通常要多磨蹭一会儿才凑上前。也有几只，照样快。</p>
+<p>本报托这几位代买午饭，至今没等到。</p>
 <cite>Goumas 等，2019 · Biology Letters<br>DOI　10.1098/rsbl.2019.0405</cite>
 </div>
-<footer>主编兼目击者　眼镜　 ·　印刷八份<button id="fold">收报</button></footer>
+<footer>主编兼记者　眼镜　 ·　印八份，送错八份<button id="fold">叠好</button></footer>
 <div class="edition">杂食动物 · <details class="library"><summary>全部作品</summary><a href="/zashidongwu/play/night-bus/">月亮跟了我十七站</a><a href="/zashidongwu/play/fries/">薯条大劫案</a></details></div>
 </article>
 <img hidden id="brawl" src="brawl.png" alt="">
@@ -277,65 +277,85 @@ canvas{touch-action:none;cursor:pointer}
 <script>
 'use strict';
 const story={
- intro:['我请全报社吃薯条。','全社就我一只。<br>怎么来了十张嘴？','抓个现行'],
- hunt:[['“我就尝一根。”','点叼着薯条的鸥'],['“在谁嘴里算谁的。”','飞在半空也能截'],['“别光顾着吃，捞人啊！”','先抓叼薯条的，红圈出来再拦']],
- pass:[['“你不是说就尝一根？”','“对啊。我一根，他一根。”','找下一拨'],['“你们传来传去，谁吃了？”','“两头各少了一点。”','追剩下的'],['最后一根，掉海里了。','“帮我捞上来，一鸥一口。”','借张网']],
- net:['拖鸥换位，解开红绳','拴着浮标的挪不动','换完别松劲，它们会转圈'],
- swap:['“好。现在我能呼吸了。”','“你俩刚才就站这儿。”','“我脚底下怎么多了个头？”'],
- lift:[['“裁判！红帽给他指答案！”','“我看见了。薯条交给我保管。”','捞上来再说'],['“还没捞上来，裁判呢？”','“去拿番茄酱了。”','趁他不在'],['“说好的一鸥一口啊。”','“行。我数到三就分。”','一、二……飞！']],
- mob:['“三呢？”','“三在前面飞。”','抱紧薯条'],
- fly:['在下方滑开，让他们撞上','黄线追你，红线定住','虚线是幌子，走白道'],
- clear:[['“就为一根，追这么远？”','“现在是为了听你数三。”','接着飞'],['“他老往那边躲。”','“那就给他留个门。再挪走。”','看准了'],['“他落沙滩上了。”','“躺下。装睡。”','轻点走']],
- coast:[['“刚才过去的是不是眼镜？”','“没看清。一张报纸，长了俩脚。”','从后排走'],['“你怎么知道报纸底下是他？”','“除了他，谁看他办的报？”','钻到伞底下'],['“眼镜，扔给我！”','“那你倒是把嘴闭上啊。”','扔给他']],
- sent:[['“松嘴。再扔一回。”','“我一松，你又扔我嘴里。”','往远处扔'],['“谁叫了这么多鸥？”','“红帽。他说就带个朋友。”','最后一扔']],
- pan:[[.68,.23,.34,.65],[.26,.74,.50,.48],[.28,.68,.67,.36],[.68,.34,.44,.69],[.23,.22,.58,.61]],
- loss:['抓错了','网没解开','午饭没了','露馅了','没接着'],
- alt:['一只鸥拿薯条蘸眼镜的眼泪','眼镜倒挂网中，两只鸥在量他的身长','眼镜端着番茄酱，三位食客正笑他','眼镜躲在拿反的报纸后，一圈鸥在偷笑','眼镜落水，评委举起零分牌'],
- jokes:[
- ['等一下，另一头还没蘸。','别擦，刚好缺点盐。','他一哭，咱就不用排队拿酱了。'],
- ['量到脚还是量到眼镜？','这个尺寸得放生。','薯条没捞着，捞着个请客的。'],
- ['麻烦再拿个盘子。你自己那份也分了。','谢谢。番茄酱放这儿就行。','你要不坐下一起吃？哦，没了。'],
- ['你报纸拿反了。','我没看见你。你后头那排都站起来了。','你藏的那一面，印着你照片。'],
- ['没吃着。零分。','你先上来，评委想再看一遍。','薯条还在飞。你怎么先下去了？']
+ intro:['今天，我请全报社吃薯条。','全社就我一只。<br>红帽问，能带个朋友吗？','就一个啊'],
+ hunt:[
+  ['“我就拿了一根。”','点叼着薯条的鸥'],
+  ['“接着！别往回传！”','薯条飞起来也能截'],
+  ['“快捞他！他嘴里还有一根！”','抓叼薯条的，点红圈拦救兵']
  ],
- news:n=>'主编带着最后一根薯条抵达码头。八位打捞者还在岸边等他数到三。'+(n?'沿途已接受采访 '+n+' 次。':'记者一路没追上他。')+(n>=20?'另带回折叠椅一把。':'')
+ pass:[
+  ['“红帽，你带了几个朋友？”','“一个啊。他也带了一个。”','找他朋友'],
+  ['“这根怎么短了？”','“传到我这儿就这么长。”','往回查'],
+  ['“最后一根掉海里了！”','“帮我捞上来，一鸥一口。”','下网']
+ ],
+ net:['拖两只鸥换位，解开红绳','套着浮标的挪不动','换一次，整张网转一格'],
+ swap:['“哎，脖子能转了。”','“我这边还勒着呢。”','“谁把脚伸我嘴里了？”'],
+ lift:[
+  ['“裁判！红帽拿薯条指答案！”','“薯条没收。你接着指。”','接着捞'],
+  ['“裁判，帮忙搭把手！”','“忙着呢。酱快滴下来了。”','再下一网'],
+  ['“眼镜，一鸥一口啊。”','“行。我数到三就分。”','一、二……飞！']
+ ],
+ mob:['“三呢？”','“追！他把三带走了！”','护住薯条'],
+ fly:['在下方滑动，躲开鸟嘴','黄线跟着你，变红再躲','虚线会骗你，往白道钻'],
+ clear:[
+  ['“就一根，至于追这么远？”','“我想听你数完。”','接着飞'],
+  ['“给他留条缝。”','“等他过来，咱俩再挤挤。”','钻过去'],
+  ['“眼镜落沙滩上了！”','“都躺下。他以为咱们睡了。”','拿报纸挡挡']
+ ],
+ coast:[
+  ['“刚才是眼镜过去了吗？”','“没啊。就一张报纸，长了两只脚。”','从后排绕'],
+  ['“你怎么知道报纸底下是他？”','“除了他，谁还看他办的报？”','借伞躲躲'],
+  ['“眼镜，扔给我！”','“行。你先把嘴闭上。”','往对岸扔']
+ ],
+ sent:[
+  ['“你怎么给扔回来了？”','“烫。”','吹吹再扔'],
+  ['“你到底是哪位？”','“红帽带的那个朋友。等你开席呢。”','接好了！']
+ ],
+ pan:[[.68,.23,.34,.65],[.26,.74,.50,.48],[.28,.68,.67,.36],[.68,.34,.44,.69],[.23,.22,.58,.61]],
+ loss:['抓错了','网住自己了','薯条被抢了','露馅了','没送到'],
+ retry:['再抓一次','把我放下来','抢回来','翻个面再走','再扔一回'],
+ alt:['一只鸥拿薯条蘸眼镜的眼泪','眼镜倒挂网中，两只鸥在量他的身长','眼镜端着番茄酱，三位食客正笑他','眼镜躲在拿反的报纸后，一圈鸥在偷笑','眼镜落水，裁判举起零分牌'],
+ jokes:[
+  ['先别擦。我这根没放盐。','换只眼吧，这边蘸淡了。','眼镜，你想点儿伤心的事。'],
+  ['量到头顶。那撮毛按下去。','差半寸。放生吧。','明天还撒网吗？我想捞个大点的。'],
+  ['酱往这边递递。翅膀短。','给你留了点儿。盘子翻过来。','谁拿最后一根擦嘴了？'],
+  ['请问这张报纸，您几位？','你往左挪挪。我给你念背面。','你挡反了。头版上有你照片。'],
+  ['水花挺小。再来一个。','别急着上来。倒影里还有一根。','要不我把零扔下去？你套上。']
+ ]
 };
 const sidelines={
- scatter:['分开跑！他就一根指头！','给我！他刚点过我这边。','你们吃，我去捞人！'],
- rescue:'先把我拉出来！',stop:'我想拿他嘴里那根来着。',
- water:'你按住海了。快松手。',
- offer:'嘘。拖这两只换个位置。',denial:'我没指。我翅膀抽筋。',
- turn:'脚别动！我转一下海。',pin:'别拔。底下拴着船。',
- flap:'他往哪躲，我往哪扑。',left:'他往左躲。左边等他。',right:'他往右躲。右边等他。',
- read:'往下挪点。我还没看完。',brolly:'谁把我的伞搬走了？',
- judge:'我还没扔呢。',score:'没事，我先打分。',
- trial:['这叫放水？','他都输五回了。我让他喘口气。'],
- deal:'别出声。这回我帮你。',
- stolen:'“裁判，那根是我的。”','ref':'“知道。我在验。”',
- beach:'“我看见脚了。”',short:'力气小了。下回扔我这桌。',
- far:'再远一点就得办护照了。',net:'门开着呢。你怎么连墙一起带来了？',
- headlines:['假赛现场，裁判没收证物','证物移交裁判','经查，现场只剩一张桌子'],
- captions:['红帽称自己只是在伸懒腰。','裁判说，先把照片里这两只裁掉。','照片由裁判本人裁剪。']
+ scatter:['分头跑！他就一根手指！','传回来！他刚查过我！','你们吃，我去捞他！'],
+ rescue:'别光捞我，捞薯条！',stop:'我是去拿他嘴里那根的。',
+ water:'你摁着海了。松松。',
+ offer:'嘘。拖这两只换个座。',denial:'我没指。翅膀抽筋。',
+ turn:'站稳了，我转一下海。',pin:'别拔，底下拴着船呢。',
+ flap:'我吹哨，你们再扑！',left:'往左堵！他爱走左边。',right:'往右堵！他爱走右边。',
+ read:['举高点，我看不见。','慢点，还差一行。','等会儿，背面有填字。'],brolly:'伞也跟着报纸跑了！',
+ judge:['先给个零分。','这回我看风向。','嘴都张好了。'],score:['等我吃到再改。','没往我这儿刮。','这边！'],
+ deal:'嘘。这回我站你这边。',
+ blocked:'我接住了啊。怎么不算？',short:'往前再扔点儿。我这桌够不着。',
+ far:'再远点就得办护照了。',net:'门开着呢。你拆墙干吗？'
 };
 const interviews={
- 3:'又是您。搬把椅子来。',7:'您坐。今天还问上回那几个问题。',
- 15:'再来五回，这把椅子就归您。',20:'椅子归您。下回采访记得带来。'
+ 3:'又是您。来，搬把椅子。',7:'您坐。上回说到哪儿了？',
+ 15:'再来五回，椅子就归您。',20:'椅子归您了。下回采访记得带来。',
+ 21:'您来了。椅子呢？'
 };
 const plans=[
- ['今天','那今天呢？','去码头整点薯条。'],
- ['明天','昨天那根能吃了吧？','昨天说的是明天。今天是今天。'],
- ['下星期','卖薯条的搬走了。','嗯。搬到对岸去了。'],
- ['一个月后','你怎么知道他搬哪儿了？','我帮他搬的。'],
- ['一年后','他们还在等你数三？','昨天有个回来问，能不能先排队。'],
- ['十年后','你还办报吗？','办。每周登一次薯条打折的消息。'],
- ['五十年后','老了。牙都没了。','咱俩孵出来就没牙。'],
- ['一百年后','海平面涨了。码头没了。','好。现在到处都是码头。'],
- ['很久以后','宇宙就剩咱俩了。','那你挪挪。挡着我喝西北风了。']
+ ['今天','那今天吃什么？','去码头整点薯条。'],
+ ['明天','今天是明天了吧？','你自己都说了，今天。'],
+ ['下星期','卖薯条的搬到对岸了。','嗯。我帮他搬的。'],
+ ['一个月后','你干吗把他搬那么远？','近了，咱俩两句就聊完了。'],
+ ['一年后','报纸还办着呢？','嗯。有一份订了终身的。'],
+ ['十年后','那一份，谁订的？','躺椅上那位。上回没看完。'],
+ ['五十年后','老了。牙都掉光了。','咱俩孵出来就没牙。'],
+ ['一百年后','那根还在吗？','在。潮了。'],
+ ['很久以后','眼镜，你还欠我一个数。','二又二分之一。']
 ];
 const reel=[
- ['wide','眼镜，咱俩接下来去哪儿？','L'],
+ ['wide','眼镜，咱俩往哪儿去？','L'],
  ['pier','去码头整点薯条。','R'],
- ['pair','我问的是……<br>咱俩活这一辈子，到底图什么？','L'],
+ ['pair','我说的是……<br>咱俩活这一辈子，图什么？','L'],
  ['pair','图一会儿<br>去码头整点薯条。','R'],
  ['pier','那你脚后头这根呢？','L'],
  ['pair','这是明天的。','R']
@@ -373,7 +393,7 @@ function initAudio(){
  const old=audio;stopMusic();epoch++;stallAt=0;
  if(old){old.onstatechange=null;if(old.state!=='closed')old.close().catch(()=>{})}
  const ctx=audio=new (window.AudioContext||window.webkitAudioContext)();
- musicGain=ctx.createGain();musicGain.gain.value=.30;musicGain.connect(ctx.destination);
+ musicGain=ctx.createGain();musicGain.gain.value=scoreLevel;musicGain.connect(ctx.destination);
  buffers=fx.map((_,i)=>decode(ctx,i).catch(()=>null));
  ctx.onstatechange=()=>{
   if(ctx!==audio||!active())return;
@@ -699,7 +719,7 @@ function point(x,y){
  }
  if(!pick.stole){
  wrong=pick;misses++;play(0);
- screen('miss','抓错了！','“我嘴都没张。”','');
+ screen('miss','抓错了！','“我才刚到！”','');
  }else{
  const caught=chip(pick);chaseReaction(pick,x);
  if(relay?.from===pick){
@@ -1162,8 +1182,8 @@ function tag(words,x,y,bg=ink,fg=paper,size=17){
 }
 let walk,ball;
 function sneak(n){
- walk={n,shy:0,gust:-5,sneeze:-5,x:43,clock:0,exposed:0,started:false};
- screen('sneak','按住走，睁眼前松手','','')
+ walk={n,sail:-5,braced:false,slideBy:0,shy:0,gust:-5,sneeze:-5,x:43,clock:0,exposed:0,started:false};
+ screen('sneak','按住走，见叹号就松手','','')
 }
 // Waking birds are offset by a short beat. Every cycle has a common quiet interval.
 function gaze(i){
@@ -1171,10 +1191,10 @@ function gaze(i){
  if(i===2&&walk.shy>walk.clock)return 'sleep';
  // The first sneeze is a warning, the second half of it wakes the others.
  const alarm=[0,1.74,1.57,1.48][n];
- if(u>=alarm+.46&&u<alarm+1.01)return 'watch';
- if(i===0)return u<alarm?'sleep':u<alarm+.46?'wake':u<alarm+1.03?'watch':'sleep';
- if(i===1)return u<alarm-.35?'sleep':u<alarm+.15?'wake':u<alarm+1.22?'watch':'sleep';
- return u<.86?'sleep':u<1.35?'wake':u<2.9?'watch':'sleep'
+ if(u>=alarm+.46&&u<alarm+.92)return 'watch';
+ if(i===0)return u<alarm?'sleep':u<alarm+.46?'wake':u<alarm+.94?'watch':'sleep';
+ if(i===1)return u<alarm-.35?'sleep':u<alarm+.15?'wake':u<alarm+1.11?'watch':'sleep';
+ return u<.86?'sleep':u<1.35?'wake':u<2.78?'watch':'sleep'
 }
 function shelter(){return walk.n===3&&Math.abs(walk.x-awning())<37}
 function stepSand(dt){
@@ -1183,14 +1203,30 @@ function stepSand(dt){
  walk.clock+=dt*(crooked()?.76:1);
  if(before==='wake'&&gaze(0)==='watch'){
   walk.sneeze=walk.clock;facts.sneezes++;
+  if(walk.braced&&!held){
+   walk.sail=walk.clock;walk.slideBy=[0,42,65,80][walk.n];walk.braced=false;
+   if(walk.n>1&&walk.gust<0){
+    walk.gust=walk.clock+.42;walk.windX=Math.min(350,walk.x+walk.slideBy);
+   }
+  }
   play(3,1.52);spark(walk.n===1?200:walk.n===2?139:78,h*.41)
  }
+ const u=walk.clock-walk.sail;
+ if(u<.44){
+  const ease=a=>1-(1-clamp(a/.44,0,1))**2;
+  walk.x=Math.min(355,walk.x+walk.slideBy*(ease(u)-ease(walk.prevSail||0)));
+  walk.prevSail=u;
+ }else walk.prevSail=0;
+ if(walk.x>=355){arriveBeach();return}
  if(!held){walk.exposed=0;return}
  const danger=!shelter()&&Array.from({length:walk.n},(_,i)=>gaze(i)).includes('watch');
  walk.exposed=danger?walk.exposed+dt:0;
  if(walk.exposed>.115){play(3);screen('seen','','','');return}
  if(!danger)walk.x+=dt*[0,87,87,91][walk.n];
- if(walk.x>=355){play(1);screen('coast',...story.coast[walk.n-1]);lock(.45)}
+ if(walk.x>=355)arriveBeach()
+}
+function arriveBeach(){
+ walk.x=355;play(1);screen('coast',...story.coast[walk.n-1]);lock(.45)
 }
 function drawShore(){
  const {n,x}=walk,y=.615*h;
@@ -1206,8 +1242,8 @@ function drawShore(){
   }
  }
  beachBody(y);
- if(phase==='sneak'&&!walk.started)tag(['','按住走，睁眼前松手','留神墨镜的脚','按住小桶，他会害羞'][n],200,h*.227);
- if(phase==='seen')tag('报纸拿反了！',x,y-70,red);
+ if(phase==='sneak'&&!walk.started)tag(['','按住走，见叹号就松手','按住走，谁要醒了都得停','按住戴桶那只，他怕痒'][n],200,h*.227);
+ if(phase==='seen')tag('报纸怎么还会跑？',x,y-70,red);
 }
 function toss(n){
  ball={n,x:72,y:.57*h,vx:0,vy:0,spin:0,lean:0,blocked:false,wind:[0,0,-59,-97][n]};
@@ -1238,7 +1274,9 @@ function flyChip(dt){
  const r=catcher(),p=pirate();
  if(b.n===3&&hyp(b.x-p.x,b.y-p.y)<29){b.blocked=true;facts.blocked++}
  if(!b.blocked&&hyp(b.x-r.x,b.y-r.y)<(crooked()?45:33)){
-  b.landed=t;b.x=r.x;b.y=r.y;pop(b.x,b.y);screen('sent',...(story.sent[b.n-1]||['','','']));lock(.62);return
+  b.landed=t;b.x=r.x;b.y=r.y;pop(b.x,b.y);screen('sent',...(story.sent[b.n-1]||['','','']));
+  if(b.n<3&&!calm)$('art').dataset.returning='';
+  lock(.62);return
  }
  if(b.blocked||b.x>417||b.y>h*.79||b.x<0||b.y<0){
   b.freeze=flightClock();b.target=r;play(3);screen('lost','','','')
@@ -1277,9 +1315,25 @@ function drawStrait(){
   }
   sling()
  }
- crispy(b.x,b.y-10*take,b.spin+.35,.78);
+ // A hot fry comes straight back. Keep its flight separate from scoring.
+ if(phase==='sent'&&b.n<3){
+  const u=calm?1:clamp((age-.15)/.42,0,1);
+  const x=lerp(b.x,72,u),Y=lerp(b.y,y,u)-4*u*(1-u)*Math.min(110,h*.133);
+  const angle=.35+(1-u)*(2*pi+b.spin%(2*pi));
+  crispy(x,Y,angle,.78);
+  if(u===1)delete $('art').dataset.returning;
+  if(b.n===1&&age<1.76&&!calm){
+   g.save();g.globalAlpha=1-smooth((age-1.08)/.68);
+   for(let i=-1;i<=1;i++){
+    const sx=x+12*i,sy=Y-39+4*Math.sin(i*2+age*9);
+    g.strokeStyle=paper;g.lineWidth=2;g.beginPath();g.moveTo(sx,sy);
+    g.bezierCurveTo(sx+9,sy-7,sx-9,sy-11,sx,sy-18);g.stroke()
+   }
+   g.restore()
+  }
+ }else crispy(b.x,b.y-10*take,b.spin+.35,.78);
  if(phase==='toss'&&!held){
-  tag(['','向左下拉，松手扔进圈','逆风，多拉一点','扔出去，点一下能跳'][b.n],190,h*.14);
+  tag(['','往左下拉，松手扔进圈','逆风，再往后拉一点','扔出去，再点一下跳过他'][b.n],190,h*.14);
   const d=calm?1:(age*.62)%1;
   line(244,h*.784,244-89*d,h*.784+90*d,paper,3);
   disc(244-89*d,h*.784+90*d,11,paper)
@@ -1298,8 +1352,7 @@ function coastTick(dt){
  if(phase==='seen'&&age>.56)lose('beach');
  if(phase==='lost'&&age>.5)lose('toss');
  if(phase==='sent'&&ball.n===3){
-  if(age>1.85&&!ball.quiet){ball.quiet=true;hush(.014)}
-  if(age>(calm?.85:2.86))ending()
+  if(age>(calm?.85:2.53))ending()
  }
 }
 
@@ -1432,8 +1485,12 @@ function renderShot(){
  if(u>reveal&&$('art').dataset.shot!=='opening')$('art').dataset.shot='opening'
 }
 function intro(){
- const y=.51*h+6*Math.cos(age*3);
- hero(200,y,calm?225:218+70*(1-smooth(age/.82)),.04*Math.sin(age*4))
+ const y=.51*h+(calm?0:6*Math.cos(age*3));
+ const a=clamp(bob.vx*.00038+bob.x*.002,-.37,.37);
+ const scale=1+bob.s;
+ g.save();g.translate(200+bob.x,y+bob.y);
+ g.rotate(calm?0:a+.04*Math.sin(age*4));g.scale(scale,1/scale);
+ hero(0,0,calm?225:218+70*(1-smooth(age/.82)));g.restore()
 }
 function shotImage(id,x,y,zoom,alpha=1){
  const pic=$(id),width=1/zoom;
@@ -1441,7 +1498,7 @@ function shotImage(id,x,y,zoom,alpha=1){
  const left=clamp(x-width/2,0,1-width),top=clamp(y-height/2,0,1-height);
  g.save();g.globalAlpha=alpha;g.drawImage(pic,pic.naturalWidth*left,pic.naturalHeight*top,pic.naturalWidth*width,pic.naturalHeight*height,0,0,400,h);g.restore()
 }
-let takeoff,stamp,fromShot;
+let stamp,fromShot;
 const still=document.createElement('canvas');
 function saveFrame(){
  still.width=c.width;still.height=c.height;still.getContext('2d').drawImage(c,0,0);fromShot=shot
@@ -1449,29 +1506,37 @@ function saveFrame(){
 function ending(){
  if(progress.done!==15)return;
  held=null;arrows.clear();day=sun=setting=delay=0;shot=-1;
- takeoff=phase==='sent'&&ball.exit?[ball.exit[0],ball.exit[1]/h]:[200,.58];saveFrame();
+ hush(0);
  screen('landing','','','')
 }
 function landing(){
- const u=calm?1:smooth(age/2.25),p=calm?1:smooth((age-.34)/1.36);
- shotImage('strait',.5,.5,1+.2*u);
- if(p>0){
-  const margin=52,front=(h+margin*2)*p-margin;
-  g.save();g.beginPath();g.moveTo(0,-5);
-  for(let x=0;x<=400;x+=2)g.lineTo(x,front+18*Math.cos(x*.017+p*7)+6*Math.sin(x*.046)+Math.sin(x*5)*2);
-  g.lineTo(400,-5);g.closePath();g.clip();
-  shotImage('wide',.5,.5,1);g.restore()
- }
- if(age<.55&&!calm){g.globalAlpha=1-smooth(age/.55);g.drawImage(still,0,0,400,h);g.globalAlpha=1}
- const x=clamp(lerp(takeoff[0],215,u)+Math.sin(2*pi*u)*42,40,360),y=h*lerp(takeoff[1],.68,u)-h*.25*Math.sin(u*pi);
+ // Cut from the scramble to a locked wide shot. Just the fry and the cap
+ // finish their trajectories. Leave the editor and his friend perfectly still.
+ shotImage('wide',.5,.5,1);
  if(!calm){
- g.save();g.globalAlpha=1-smooth((u-.87)/.13);
- g.globalAlpha*=smooth(age/.34);
- const size=78+135*Math.sin(pi*u)-49*u;
- for(let i=1;i<=4;i++)line(x+.44*size+i*3,y-7+i*6,x+.44*size+22+i*6,y+i*6,paper,1.7);
- crispy(x,y,1.4+u*6.28,size/87);g.restore()
+  const u=clamp(age/.37,0,1),v=clamp((age-.37)/.26,0,1);
+  const y=h*(-.04+.771*u*u)-18*4*v*(1-v);
+  crispy(214+5*v,y,1.43+(1-u)*6.5+.32*Math.sin(pi*v),.21+.36*(1-u));
+  flotsam(age,1);
  }
- if(age>=2.32||calm){hush(.30);shot=0;screen('cinema','','','');showShot()}
+ if(age>=1.28||calm){shot=0;screen('cinema','','','');showShot()}
+}
+function flotsam(sec,z){
+ const u=calm?1:clamp((sec-.15)/.55,0,1);
+ const x=(.238-clamp(.48-.5/z,0,1-1/z))*400*z;
+ const y=(.625-clamp(.674-.5/z,0,1-1/z))*h*z;
+ if(u<1){cap(x-36*(1-u),-25+(y+25)*u*u,.68+(1-u),u*2*pi);return}
+ const s=sec-.70;
+ g.save();g.translate(x,y);g.scale(z,z);
+ if(!calm&&s<.88){
+  g.globalAlpha=1-smooth(s/.88);g.strokeStyle=paper;g.lineWidth=1.7;
+  g.beginPath();g.ellipse(0,0,10+s*34,2+s*6,0,0,2*pi);g.stroke();
+  for(let i=-2;i<=2;i++)disc(i*(6+s*17),Math.min(0,170*s*s-93*s)+i*1.4,1.7,paper)
+ }
+ g.globalAlpha=1;
+ g.beginPath();g.rect(-20,-20,40,21);g.clip();
+ cap(0,calm?0:3*spring(s)+1.5*Math.sin(4*s),.66,calm?0:.13*Math.sin(4*s));
+ g.restore()
 }
 function showShot(){
  age=0;stamp=shot===0?.18:shot===3?.82:shot===4?1.48:.53;
@@ -1481,6 +1546,7 @@ function showShot(){
 }
 function advance(){
  if(age<stamp+.44)return;
+ if(shot===0)hush(.30);
  saveFrame();
  if(++shot===reel.length){delay=calm?0:.68;pier();return}
  showShot()
@@ -1490,8 +1556,16 @@ function hiddenFry(x,y,scale=1){
 }
 function film(){
  const u=calm?1:smooth(age/1.58),q=calm?1:smooth(age/(shot===4?.82:.54));
- if(shot===0)shotImage('wide',.48,.674,1+.69*u);
- else if(shot===1)shotImage('pier',.53+.11*u,.59,1.02+.17*u);
+ if(shot===0){
+  const z=1+.69*u;
+  shotImage('wide',.48,.674,z);flotsam(1.28+age,z);
+  crispy((.5475-clamp(.48-.5/z,0,1-1/z))*400*z,(.731-clamp(.674-.5/z,0,1-1/z))*h*z,1.43,.21*z)
+ }
+ else if(shot===1){
+  const z=1.02+.17*u;
+  shotImage('pier',.53+.11*u,.59,z);
+  hiddenFry((.745-clamp(.53+.11*u-.5/z,0,1-1/z))*400*z,(.871-clamp(.59-.5/z,0,1-1/z))*h*z,z*1.1)
+ }
  else if(shot===4){
  const k=calm?1:smooth((age-.26)/1.18),z=1.32-.32*k;
  shotImage('pier',.5,.50,z);
@@ -1668,7 +1742,7 @@ function scandal(){
  g.fillStyle=ink;g.fillRect(0,0,400,h);
  g.drawImage(img,(img.naturalWidth-w)*.49,(img.naturalHeight-l)*.17,w,l,0,y,400,H);
  g.save();g.translate(0,y+H+3);g.rotate(-.055);
- tag('本 报 独 家　·　假 赛 现 场',200,0,red,paper,15);g.restore()
+ tag('本 报 独 家　·　桌 下 交 易',200,0,red,paper,15);g.restore()
 }
 function markSwipe(delta){
  if(Math.abs(delta)<3)return;
@@ -1691,11 +1765,12 @@ function predict(f){
 function paperTail(){
  const n=walk.n,x=walk.x,y=h*.616;
  const behind=x-68-Math.max(0,14*Math.sin(walk.clock*4));
- if(walk.started&&walk.clock-walk.gust>=1.05){
+ if(walk.started&&(walk.clock<walk.gust||walk.clock-walk.gust>=1.05)){
   const stopped=!held;
-  actor(stopped?3:2,behind,y,85,stopped?-.26:.14*Math.sin(walk.clock*9));
-  if(stopped){
-   tag(walk.n===3?sidelines.brolly:sidelines.read,Math.max(107,x-45),h*.77,ink,paper,16)
+  const gust=walk.clock-walk.sail;
+  actor(stopped?3:2,behind-28*spring(gust),y,85,stopped?-.26+.45*spring(gust):.14*Math.sin(walk.clock*9));
+  if(stopped&&Number.isFinite(walk.stop)){
+   tag(walk.n===3&&walk.firstStop===walk.stop?sidelines.brolly:sidelines.read[(facts.hidden-1)%sidelines.read.length],Math.max(107,x-45),h*.77,ink,paper,16)
   }
  }
 }
@@ -1705,10 +1780,10 @@ function awning(){
 function releaseSand(){
  if(!walk.started)return;
  facts.hidden++;walk.stop=t;
- if(walk.n>1&&walk.gust<0){walk.gust=walk.clock;walk.windX=walk.x}
+ walk.braced=Array.from({length:walk.n},(_,i)=>gaze(i)).includes('wake');
  // The guard takes the umbrella with him on the first stop, never mid-stride.
  if(walk.n===3&&!walk.moved){
-  walk.moved=walk.x<200?46:-44;walk.slide=walk.clock
+  walk.firstStop=t;walk.moved=walk.x<200?46:-44;walk.slide=walk.clock
  }
 }
 function jury(){
@@ -1720,16 +1795,13 @@ function jury(){
  const pose=phase==='sent'?3:2;
  const x=phase==='sent'?286:101,y=.178*h;
  actor(pose,x,y,105,calm?0:Math.sin(t*9)*.065);
- if(phase==='sent'){
-  if(ball.n===3)tag(sidelines.ref,142,y,ink,paper,16);
-  return
- }
+ if(phase==='sent')return;
  // The judge awards zero before the player even lets go.
  const scoreX=x-37,scoreY=y-29-12*spring(t-ball.fired);
  g.save();g.translate(scoreX,scoreY);g.rotate(-.19);
  disc(0,0,22,paper);disc(0,0,19,ink);g.fillStyle=paper;
  g.font='bold 30px Georgia';g.textAlign='center';g.fillText('0',0,10);g.restore();
- tag(aiming?sidelines.judge:sidelines.score,255,y,ink,paper,17);
+ tag((aiming?sidelines.judge:sidelines.score)[ball.n-1],255,y,ink,paper,17);
 }
 function reactionLayer(){
  if(phase==='hunt'&&aside)sideline(.866*h);
@@ -1756,7 +1828,7 @@ function dunk(b){
 }
 function launchPose(X,Y,b){
  const power=phase==='toss'&&held?Math.min(1,hyp(held.x-held.toX,held.y-held.toY)/156):0;
- const kick=spring(t-b.fired),bend=calm?0:power*.33-.61*kick+.10*spring(t-held?.at);
+ const kick=spring(t-b.fired)-(phase==='sent'&&b.n<3?.63*spring(age-.57):0),bend=calm?0:power*.33-.61*kick+.10*spring(t-held?.at);
  g.save();g.translate(X,Y+51);g.scale(1+bend*.53,1-bend);
  sprite(1,0,-51,106,-power*.24+kick*.34);
  g.restore();
@@ -1779,38 +1851,39 @@ function sling(){
 </script>
 <script>
 'use strict';
-// Every line is selected from events on this device. Migrated runs have no invented totals.
+// The same photograph, as submitted by three interested parties.
+const frontPages=[
+ ['裁判没收一根薯条','红帽指的那个结在画外。','桌下，一根薯条从红帽手里伸向眼镜。裁判当即亮出红牌。','“你指什么？”\n“这儿有个结。”'],
+ ['桌上那一盘哪来的？','裁判说，全是证物。','本报记者把照片往上挪了挪。裁判面前，除了薯条，还有一碟番茄酱。','“酱也没收的？”\n“酱是我带的。”'],
+ ['经裁剪，裁判不在场','裁判供图，原尺寸。','裁判寄来一张小得多的原图。桌子还有一条腿，裁判一条也没剩下。','眼镜来电。\n“我怎么只剩半副了？”']
+];
 function pressCrop(i){
- const titles=['裁判没收了半根薯条','另一半去哪儿了？','经裁剪，裁判不在场'];
- const caps=['上图为红帽递出薯条的瞬间。','裁判坚持，嘴里叼着的是哨子。','本版图片由裁判亲自提供。'];
- $('headline').textContent=titles[i];
+ const [title,cap,copy,witness]=frontPages[i];
+ $('headline').textContent=title;
  $('photo').style.transformOrigin=['50% 50%','36% 21%','59% 84%'][i];
  $('photo').style.transform='scale('+[1,2.28,3.65][i]+')';
- $('caption').textContent=caps[i];
- $('story').textContent=[
-  '拉网时，红帽偷偷给眼镜指了两处。裁判当场举牌，在桌下搜出半根薯条。',
-  '本报记者问裁判，另半根在哪儿。裁判含着哨子回答了三次，记者一句没听清。',
-  '照片里只剩薯条和半张脸。裁判找了半天没找到自己，宣布撤销对自己的调查。'
- ][i];
- $('witness').textContent=['“怎么就剩半根？”\n“我没收时还是整根。”','记者请他吹一下。他嚼了两下。','红帽来电，“麻烦把我另一半也寄回来。”'][i]
+ $('caption').textContent=cap;
+ $('story').textContent=copy;
+ $('witness').textContent=witness
 }
+// Old saves have no field notes. Don't turn missing observations into a perfect run.
 function edition(f,lost){
  const say=(id,s)=>$(id).textContent=s;
- say('shoreCopy',f.hidden?'主编沿途把本报举起来 '+f.hidden+' 次。后面那只鸥一路跟读，追到海边时还差最后一段。':'一只鸥跟着主编跑完了整片沙滩。它说自己只想看完那张报纸。');
- say('beachCopy',f.lost4?'“你们怎么认出他的？”\n“三排躺椅，一张报纸。只有报纸在走。”':'“你们真睡着了？”\n“装的。闭上眼才能听清他翻到哪一版。”');
- say('fishTitle',f.water?'海水连夜出逃':f.stops?'救援队也要救':'传球传成失窃案');
- say('fishCopy',f.water?'主编在海上摁了 '+f.water+' 下，试图捉拿海水。海水已于退潮时离开辖区。':f.stops?'救援队下水救鸥，队员被眼镜半路拦下。落水的那只喊，先把我嘴里的薯条拿走！':'一只鸥把薯条传给下一只，自己立刻报案。理由是，下一只没传回来。');
- const quote=f.left===f.right?'“他到底往哪边飞？”\n“我一追，他就换边。”':f.left>f.right?'“他总往左躲。”\n“那你怎么还扑右边？”\n“我跟他面对面啊。”':'“他总往右躲。”\n“那你怎么还扑左边？”\n“我跟他面对面啊。”';
- say('guardCopy',f.saves?'空中相撞 '+f.clashes+' 回。后面又追尾 '+f.saves+' 回。“你倒是开双闪啊。”':f.clashes?'空中相撞 '+f.clashes+' 回。记者问谁先动的嘴。两边同时开口，又撞了一回。':quote);
- say('sportCopy',f.legacy?'旧版比赛记录被海水泡烂。本报只能确认，最后一根确实到了对岸。':f.lost5?'主编在海峡上空投丢了 '+f.lost5+' 回。'+(f.blocked?'其中 '+f.blocked+' 回被裁判截住。裁判说，飞到嘴边的就算界外。':'捞薯条的那只申请改行捞土豆。'):'三投全中。裁判三次举起零分牌，理由是没一根落进自己嘴里。');
- const where=['海面','渔网里','半空','躺椅后头','对岸'],counts=where.map((_,i)=>f['lost'+(i+1)]),max=Math.max(...counts);
- say('interview',!lost?'全程没逮着主编。记者把话筒递给了椅子，椅子说，今天白来了。':
-  '主编共接受了 '+lost+' 次赛后采访。'+(max?'单在'+where[counts.indexOf(max)]+'就有 '+max+' 次。':'')+
-  (lost>=20?'椅子已过户。记者改为站着办公。':f.assist?'红帽承认放过水。“我怕他在这儿过冬。”':lost>=3?'记者给他搬了把椅子，没想到后来自己坐下了。':'第二天，主编要求撤稿。记者请他自己撤。'));
- say('receipt',f.hats?'“你帮他解网，就为了吃那根？” “没有。” “那你带番茄酱干吗？” “个人习惯。”':f.whistle?'红帽说，“我就指了一下。”':'红帽说，“你们问裁判去。”');
- say('correction','本报昨日误将“一鸥一口”印成“一鸥一根”。主编要求更正为“一鸥一口”。八位读者要求先把那一口给了。');
- say('chairAd',lost>=20?'折叠椅招租　带记者一名':'失物招领　数字三');
- say('classified',lost>=20?'租金面议。坐下即视为同意采访。':'昨日下午，主编数完一、二，腾空而去。捡到三的朋友，请送到码头。已有八只鸥在等。')
+ say('shoreCopy',f.hidden?'主编在沙滩上举起本报 '+f.hidden+' 次。尾随的读者一路追到海边，仍没看完最后一行。':'一位读者追了本报整整一个下午。他说这份报哪儿都好，就是走得太快。');
+ say('beachCopy',f.lost4?'“你怎么认出他的？”\n“哪张报纸走两步就得推一下眼镜？”':'“你真睡着了？”\n“嗯。”\n“那你怎么知道我翻页了？”');
+ say('fishTitle',f.water?'海水连夜出逃':f.stops?'救兵自述':'失主也在传');
+ say('fishCopy',f.water?'主编在海面摁了 '+f.water+' 下。退潮后，记者再也没能联系上海水。':f.stops?'“我喊的是放开他。谁知道眼镜连我也摁住了。我都没拿薯条。还没来得及。”':'一只鸥把薯条传给下一只，随即报案。理由是，下一只没传回来。');
+ const quote=f.left===f.right?'“他往哪边飞？”\n“看我。”\n“看你？”\n“我往哪边，他就不往哪边。”':f.left>f.right?'“他老往左躲。”\n“那你怎么扑右边？”\n“我跟他面对面啊。”':'“他老往右躲。”\n“那你怎么扑左边？”\n“我跟他面对面啊。”';
+ say('guardCopy',f.saves?'两鸥在空中撞成一团，顺道替主编挡了 '+f.saves+' 回。主编要道谢，没找着哪头是脸。':f.clashes?'空中相撞 '+f.clashes+' 回。记者问谁先动的嘴。两边同时开口，又撞了一回。':quote);
+ say('sportCopy',f.legacy?'记分簿泡了海水。捞上来时，满纸只剩裁判画的圈。薯条已送到对岸。':f.lost5?'眼镜往对岸扔薯条，失手 '+f.lost5+' 回。'+(f.blocked?'其中 '+f.blocked+' 回让半路飞来的鸥接了。那只鸥要求补发奖牌。“接得早也有错？”':'看台上有位观众换了三次座，始终没坐到落点上。'):'三投全中。裁判连举三次零分牌。“有哪一回扔给我了？”');
+ const where=['海上','网里','半空中','沙滩上','海峡边'],counts=where.map((_,i)=>f['lost'+(i+1)]),max=Math.max(...counts);
+ say('interview',!lost?'主编拒绝接受采访。那就不写了。我是主编。':
+  '主编接受采访 '+lost+' 次。'+(max&&max<lost?'其中 '+max+' 次在'+where[counts.indexOf(max)]+'。':'')+
+  (lost>=20?'椅子已过户。主编坐着问，站起来答。':f.assist?'红帽承认帮了忙。“再不放水，他得在这儿过冬。”':lost>=3?'我给自己搬了把椅子。换到对面坐下，接着问。':'“您当时怎么想的？”我问自己。截稿前，没等到答复。'));
+ say('receipt',f.hats?'红帽说，眼镜逮了他 '+f.hats+' 回。“他倒是把我当朋友了，见面就抱。”':f.whistle?'红帽坚持自己只是在指路。“谁问的路？”“我指完，他就问了。”':'红帽只肯透露，那天他确实只带了一个朋友。');
+ say('correction','昨日“一鸥一根”应为“一鸥一口”。八位读者来电，表示愿意按更正前的版本执行。');
+ say('chairAd',lost>=20?'折叠椅招租':'寻物启事');
+ say('classified',lost>=20?'近海，朝南，带记者。坐下即视为同意接受采访。':'昨日下午，主编数到二就飞了。捡到“三”的朋友请送到码头。后面还排着八位。')
 }
 
 </script>
@@ -1947,12 +2020,62 @@ function collisions(){
 }
 function elasticPilot(x,y){
  const dx=calm?0:lean,dy=calm?0:flop,hit=spring(t-brush),down=spring(t-held?.at);
- const stretch=.18*down-.15*hit+.14*dy;
+ const stretch=.22*down-.15*hit+.14*dy+.11*spring(t-bag.released);
  g.save();g.translate(x+dx*3,y+dy*4);
  g.rotate(dx*.34+hit*.36);
  g.scale(1-stretch+.14*Math.abs(dx),1+stretch-.11*Math.abs(dx));
  hero(5,-9,80);
  g.restore()
+}
+
+// The cover illustration is also a toy. Integrate in small steps so low
+// frame rates do not amplify a flick. Keep its momentum out of hit tests.
+let bob;
+function seatEditor(){
+ bob={x:0,y:0,vx:0,vy:0,s:0,v:0,last:-10}
+}
+function grabEditor(id,x,y){
+ const dx=x-200-bob.x,dy=y-h*.51-bob.y;
+ if(hyp(dx,dy*1.17)>112)return false;
+ held={id,x,y,dx,dy,editor:true};
+ bob.v+=3.4;
+ return true
+}
+function dropEditor(){
+ const tug=hyp(bob.x,bob.y);
+ bob.v-=4.8;
+ if(tug>34){
+  bob.vx-=bob.x*5;bob.vy-=bob.y*5;
+  spark(200+bob.x,h*.51+bob.y)
+ }
+ play(0,1.14+.003*tug)
+}
+function floatEditor(dt){
+ if(!bob)seatEditor();
+ const b=bob,down=held?.editor;
+ const x=down?clamp(held.x-held.dx-200,-94,94):0;
+ const y=down?clamp(held.y-held.dy-h*.51,-h*.155,h*.155):0;
+ if(calm){
+  b.x=x;b.y=y;b.s=down?.085:0;return
+ }
+ for(let left=dt;left>0;left-=1/180){
+  const step=Math.min(1/180,left);
+  const tension=down?790:196,damp=down?42:9;
+  b.vx+=step*((x-b.x)*tension-b.vx*damp);
+  b.vy+=step*((y-b.y)*tension-b.vy*damp);
+  b.x+=b.vx*step;b.y+=b.vy*step;
+  for(const [axis,limit] of [['x',100],['y',h*.185]]){
+   if(Math.abs(b[axis])<=limit)continue;
+   b[axis]=Math.sign(b[axis])*limit;
+   b['v'+axis]*=-.47;
+   if(t-b.last>.22){
+    b.last=t;b.v+=axis==='x'?-4:4;play(0,.86)
+   }
+  }
+  const target=(down?.145:0)+clamp((Math.abs(b.vx)-Math.abs(b.vy))*.00016,-.15,.15);
+  b.v+=step*((target-b.s)*492-b.v*12);
+  b.s=clamp(b.s+b.v*step,-.28,.32)
+ }
 }
 
 </script>
@@ -2101,7 +2224,18 @@ function broadsheet(x,y,angle){
 function beachBody(y){
  const x=walk.x,wind=walk.clock-walk.gust,move=held&&phase==='sneak';
  const bounce=spring(t-walk.pressed),skip=calm?0:Math.sin(walk.clock*18);
- if(move||!walk.started||phase!=='sneak'){
+ const run=walk.clock-walk.sail;
+ if(!move&&run<.49&&phase==='sneak'){
+  const u=run/.49,v=calm?0:Math.sin(pi*u);
+  for(let i=0;i<4;i++){
+   const at=x-43-(18+i*9)*v,b=y+19-i*8;
+   line(at,b,x-39,b,paper,2)
+  }
+  g.save();g.translate(x,y-10*v);g.rotate(-.24*v);
+  sprite(1,0,3,89);
+  g.translate(-21*v,9-12*v);g.scale(1+.33*v,1+.47*v);
+  broadsheet(0,0,.38*v);g.restore();
+ }else if(move||!walk.started||phase!=='sneak'){
   g.save();g.translate(x,y-(move?Math.abs(skip)*9:0));g.scale(1+bounce*.3,1-bounce*.34);
   sprite(phase==='seen'||walk.shy>walk.clock?1:0,0,0,96,move?.11*skip:0);
   crispy(27,-6,.2,.59);g.restore()
@@ -2109,9 +2243,9 @@ function beachBody(y){
   sprite(1,x,y+3,89);
   if(!(wind>=0&&wind<1.05))broadsheet(x,y+9,-.07+.31*spring(t-walk.stop))
  }
- if(wind>=0&&wind<1.05){
+ if(wind>=0&&wind<1.05&&run>=.49){
   const u=wind/1.05;
-  const dx=walk.windX<200?1:-1,px=lerp(walk.windX,x,u)+dx*123*Math.sin(u*pi);
+  const dx=walk.windX<200?1:-1,px=lerp(walk.windX,x,u)+dx*116*Math.sin(u*pi);
   const py=y+10-99*Math.sin(u*pi);
   broadsheet(px,py,calm?0:6.28*u);
   actor(2,px-44*dx,py+28,82,-dx*.49);
@@ -2228,8 +2362,10 @@ function lastThrow(){
  crispy(x,y,b.spin+.35+8*sweep+4*drop,scale*.8);
  b.exit=[x,y];g.restore()
 }
+let scoreLevel=.30;
 function hush(amount){
- if(!musicGain||!audio||audio.state!=='running')return;
+ scoreLevel=amount;
+ if(!musicGain||!audio)return;
  musicGain.gain.setTargetAtTime(amount,audio.currentTime,.11)
 }
 
@@ -2275,19 +2411,19 @@ function record(p){
  }
 }
 function again(){
- losses=misses=attempt=0;stage=level=1;facts=notebook();resetGags();save(0);screen('intro',...story.intro);
+ seatEditor();losses=misses=attempt=0;stage=level=1;facts=notebook();resetGags();save(0);screen('intro',...story.intro);
 }
 function lose(kind){
  if(phase==='fail')return;
  const i=chapter()-1;losses++;facts.streak++;facts['lost'+chapter()]++;save(progress.done);
  const special=kind==='guard'&&hitBy==='net'?sidelines.net:kind==='toss'?
-  (ball.blocked?'裁判说，嘴也是手。':ball.x<239?sidelines.short:ball.x>396?sidelines.far:null):null;
- const joke=interviews[losses]||(losses===21?'人来了？椅子呢？':null)||
-  (facts.streak===5?'“放水？”“他都输五回了，帮他一把吧。”':null)||
+  (ball.blocked?sidelines.blocked:ball.x<239?sidelines.short:ball.x>396?sidelines.far:null):null;
+ const joke=interviews[losses]||
+  (facts.streak===5?'嘘。下一把我帮你。别看我。':null)||
   (facts.streak%2===1&&special)||story.jokes[i][(facts['lost'+chapter()]-1)%3];
  const photo=prints[i];
  if(photo!==$('loss')){$('loss').replaceWith(photo);photo.id='loss'}
- screen('fail',story.loss[i],joke.startsWith('“')?joke:'“'+joke+'”','再来一次');
+ screen('fail',story.loss[i],joke.startsWith('“')?joke:'“'+joke+'”',story.retry[i]);
  $('deed').hidden=losses!==20;play(0,.84);
 }
 if(progress.done){
@@ -2299,7 +2435,7 @@ $('cover').onclick=async()=>{
  const pics=[...document.querySelectorAll('main img[src]'),...prints];
  await Promise.all(pics.map(pic=>pic.decode().catch(()=>{})));
  if(pics.some(pic=>!pic.naturalWidth)){
-  $('cover').querySelector('span').textContent='图片没到齐，点此刷新';
+  $('cover').querySelector('span').textContent='画面没载完，点此重试';
   $('cover').onclick=()=>location.reload();return
  }
  $('cover').hidden=true;play(0);losses=progress.losses;
@@ -2335,7 +2471,7 @@ function overlay(){
  if(phase==='hunt'&&rescue){
   const b=rescue.helper,x=b.x,y=yOf(b);
   g.beginPath();g.arc(x,y,32,-pi/2,2*pi*clamp((clockSea-rescue.at)/1.48,0,1)-pi/2);g.strokeStyle=red;g.lineWidth=4;g.stroke();
-  tag('救鸥！',x,y-44,red,paper,14)
+  tag('拦住他！',x,y-44,red,paper,14)
  }
 }
 
@@ -2351,7 +2487,9 @@ c.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||held||sceneCut||away)return;
  e.preventDefault();unlock();const [x,y]=xy(e),id=e.pointerId;
  if(phase==='flight'){jumpFry();return}
- if(phase==='cinema'){
+ if(phase==='intro'){
+  if(!grabEditor(id,x,y))return
+ }else if(phase==='cinema'){
   if(age<stamp+.44)return;
   held={id,shot,x,y}
  }else if(phase==='result'&&delay<=0&&setting===0){
@@ -2377,7 +2515,7 @@ c.onpointerdown=e=>{
  }else if(phase==='start'||phase==='run'){
   if(y<h*.69)return;
   if(sceneCut)return;if(phase==='start')launch();held={x,y,id,at:t}
- }else if(phase==='sneak'){walk.started=true;walk.pressed=t;stare(x,y);held={id,at:t}}
+ }else if(phase==='sneak'){walk.started=true;walk.braced=false;walk.pressed=t;stare(x,y);held={id,at:t}}
  else if(phase==='toss')held={id,x,y,toX:x,toY:y,at:t};
  else return;
  c.setPointerCapture(id)
@@ -2385,6 +2523,7 @@ c.onpointerdown=e=>{
 c.onpointermove=e=>{
  if(held?.id!==e.pointerId)return;
  const [x,y]=xy(e);
+ if(held.editor){held.x=x;held.y=y;return}
  if(phase==='result'&&!held.replay){sun=clamp((y-held.sy)/(.162*h+32),0,1);if(sun>.94)night();return}
  if(phase==='knots'){held.x=x;held.y=y;hot=near(x,y)}
  else if(phase==='run')steer(x,y);
@@ -2394,13 +2533,14 @@ c.onpointermove=e=>{
 c.onpointerup=e=>{
  if(held?.id!==e.pointerId)return;
  const [x,y]=xy(e);
- if(phase==='cinema'&&held.shot===shot&&hyp(held.x-x,held.y-y)<17)advance();
+ if(held.editor)dropEditor();
+ else if(phase==='cinema'&&held.shot===shot&&hyp(held.x-x,held.y-y)<17)advance();
  else if(phase==='knots'){
   const to=near(x,y);if(to>=0&&!pinned(to))swap(held.from,to)
  }else if(phase==='result'){
   if(held.replay){if(hyp(held.x-x,held.y-y)<17)ending()}
   else if(y-held.sy>=-6)night()
- }else if(phase==='run')steer(x,y);
+ }else if(phase==='run'){steer(x,y);bag.released=t}
  else if(phase==='sneak')releaseSand();
  else if(phase==='toss'){held.toX=x;held.toY=y;castOff()}
  held=null;hot=-1
@@ -2432,7 +2572,7 @@ function tick(now){
  else if(['toss','flight','lost','sent'].includes(phase))drawStrait();
  else if(['start','run','clear','snatch'].includes(phase))drawDefense();
  else if(phase==='cinema')film();
- else if(phase==='intro')intro();
+ else if(phase==='intro'){floatEditor(dt);intro()}
  else if(phase==='landing')landing();
  else if(phase==='result'){
  twilight(dt);
