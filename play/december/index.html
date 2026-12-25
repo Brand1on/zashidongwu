@@ -1014,7 +1014,8 @@ function position(p){
   o.q=(p-o.at)/pace;
   if(o.q< -2.9||o.q>3.2)continue;
   if(o.base===null)o.base=sole;
-  o.y=offset(o)*H;
+  const projected=offset(o)*H;
+  o.y=grip===o?max(projected,sole*H-91):projected;
   if(abs(o.q)<closest&&o.q>=-1.68&&o.q<1.24){
    near=o;closest=abs(o.q)
   }
@@ -1029,7 +1030,9 @@ function ascension(dt){
   if(ride.side*x<21||ride.q>1.08){ride.released=ride.q;grip=ride=null}
   else{
    const n=max(ride.limit,ride.y/H);
-   sole=min(sole,n);
+   // A missed step is caught by the hand. Keep the rail within reach
+   // until the body has actually been pulled up, even on a slow frame.
+   sole=max(sole-dt*(grip?.082:.126),min(sole,n));
    if(sole<=ride.limit+.0001){ride.released=ride.q;grip=ride=null}
   }
  }
@@ -1037,7 +1040,7 @@ function ascension(dt){
   const o=near;
   o.caught=true;o.limit=max(.303,sole-(pass<23?.016:.032));
   ride=o;landed=1;balconies++;direction=o.side;
-  if(pass>25&&!phoneMode&&o.q>.23){grip=o;goal=o.side*47}
+  if(pass>25&&!phoneMode&&o.q>.23){grip=o;goal=o.side*47;o.y=max(o.y,sole*H-91)}
   if(o.name==='frost')waved=true;
   if(sole>.303)fx(.24,.91);
  }
