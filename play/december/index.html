@@ -17,6 +17,10 @@ svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 #mute,#pause{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
 #pause{right:auto;left:max(16px,env(safe-area-inset-left))}
 #shot{width:65px;height:65px;bottom:max(21px,env(safe-area-inset-bottom));right:22px;padding:12px}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ #shot{width:54px;height:54px;padding:10px;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+ #mute,#pause{top:max(8px,env(safe-area-inset-top))}
+}
 #shot.hold{background:#111;color:white}
 #count{position:absolute;bottom:0;right:0;min-width:19px;line-height:19px;background:#111;color:white;font:14px/19px monospace;border-radius:50%}
 
@@ -308,7 +312,8 @@ function nightBus(x,y,s){
 }
 function street(){
  const ground=skylineY(pass)*vh;
- const scale=U*(.77+.008*pass+.057*max(pass-43,0))*(1+.19*smooth((H-620)/440));
+ // Give the bus its full crossing on narrow screens, independent of the balconies.
+ const scale=min(U,vw/850)*(.77+.008*pass+.057*max(pass-43,0));
  const span=vw/scale;
  group(vw/2,ground,()=>{
   // The same landmarks grow with the curb. Keep the road in view between buildings.
@@ -344,14 +349,17 @@ function street(){
    for(let j=0;j<5;j++)ring(x+sin(j*9)*24,-62+13*cos(j*3.7),19,18,ivory,1.4)
   }
   // A pedestrian at the crossing puts out a second umbrella.
-  group(29,8,()=>{
+  // On a tall screen preserve the umbrella and the two silhouettes
+  // without narrowing the street or shortening the bus crossing.
+  const figures=1+.39*smooth((H-710)/440);
+  group(29*figures,8,()=>{
    person(0,0,4,-1,.51,'still');
    nib(-9,-26,-9,-60,1.6);
    white('M-40-46Q-10-76 22-46Q10-51 1-45Q-8-51-20-45Q-29-51-40-46Z',1.6)
-  });
+  },0,figures);
   const step=min(1,pass/42);
-  person(-91+step*101,8,0,1,.48,'still',.05);
-  nightBus(-530+pass*30,53,.86);
+  person(mix(-91,10*figures,step),8,0,1,.48*figures,'still',.05);
+  nightBus(-530+pass*30,53,.86+.31*(figures-1));
   group(-130,6,()=>{
    nib(0,0,0,-54,3);ring(0,-50,10,10,ivory);print('17',0,-50,10)
   });
@@ -739,12 +747,23 @@ function fx(v=1,rate=1){
  g.gain.value=v;s.connect(g);g.connect(mixBus);s.start()
 }
 toggle.onclick=()=>{muted=!muted;toggle.setAttribute('aria-pressed',!muted);if(!muted)unlock();if(mixBus)mixBus.gain.value=muted?0:1;toggle.blur()};
+const mobile=matchMedia('(pointer: coarse)').matches;
+let widePhone=false;
 function resize(){
  vw=canvas.clientWidth;vh=canvas.clientHeight;dpr=min(devicePixelRatio||1,2);
  canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);
- U=min(vh/590,vw/554);W=vw/U;H=vh/U;
+ // Keep the whole passing train (191 + 139 + 16) on either side, even
+ // when the player is at the opposite rail. Only the shutter pans the view.
+ widePhone=mobile&&vw>vh&&vh<=540;
+ U=widePhone?min(vh/495,vw/960):min(vh/590,vw/710);
+ W=vw/U;H=vh/U;
+ if(stage==='sky')position(pass);
 }
-const mobile=matchMedia('(pointer: coarse)').matches;
+// Project both heights through the same fixed, monotone mapping. The
+// street must keep rising even as a balcony lifts the player.
+function headroom(level){
+ return widePhone?max(0,202*U-.303*vh)*clamp((.846-level)/(.846-.303)):0
+}
 function star(x,y,r,col=ink){
  group(x,y,()=>{c.beginPath();for(let j=0;j<10;j++){const a=j*pi/5,f=j%2?.43:1;c.lineTo(r*f*sin(a),-r*f*cos(a))}c.closePath();c.fillStyle=col;c.fill()})
 }
@@ -879,15 +898,44 @@ function tableTop(){
  black('M-306 263Q-323 218-271 208L-33 225Q-2 228-10 269L-21 360H-304Z');
  group(299,169,()=>{box(-38,-3,78,56);pen('M-37-2L4 29 41-3M-21 12L-11 25',null,1.4);print('房租',10,40,13)},.13);
 }
-function opening(){
- const inset=vw<700?min(68,vh*.14):0;
- const scale=min(vw/511,(vh-inset)/755),w=vw/scale,h=(vh-inset)/scale;
+function drawCall(width,a){
+ clip(-width/2,-212,width,444,()=>group(-12,0,tableTop,0,.98+a*.09));
+ box(-width/2,-212,width,444,null,2.6)
+}
+function wideOpening(a){
  rect(0,0,vw,vh,ivory);
+ const z=min(vw*.56/720,(vh-36)/444);
+ group(vw*.325,vh*.5-10*z,()=>drawCall(720,a),0,z);
+ const cx=vw*.785,fs=min(18,vw*.022);
+ if(stage==='eve'){
+  group(cx,vh*.34,()=>group(-242,-101,headline),0,vw*.31/296);
+  print('12 月 24 日　 23 : 58',cx,vh*.46,fs*.86);
+  print(goodnight,cx,vh*.59,fs);
+  group(cx,vh*.765+sin(t*2),()=>{
+   ring(0,0,24,21,ivory,1.6);black('M-6-11L11 0 -6 10Z')
+  })
+ }else{
+  alpha(clamp(age*3),()=>print(callLine(age),cx,vh*.5,fs));
+  alpha(smooth((age-5.1)/.53),()=>rect(0,0,vw,vh,ink))
+ }
+}
+function opening(){
  const a=stage==='eve'?0:smooth(age/4.6);
- group(vw/2,vh*.495+inset*.5,()=>{
-  const width=min(w-25,744);
-  clip(-width/2,-212,width,444,()=>group(-12,0,tableTop,0,.98+a*.09));
-  box(-width/2,-212,width,444,null,2.6);
+ if(widePhone)return wideOpening(a);
+ const hint=mobile&&vw<vh&&vw<710;
+ const inset=vw<700?min(68,vh*.14):0;
+ const space=vh-inset-(hint?47:0);
+ const scale=min(vw/511,space/755),w=vw/scale,h=space/scale;
+ rect(0,0,vw,vh,ivory);
+ if(hint&&stage==='eve'){
+  const y=min(vh-34,inset+space*.495+min(space*.44,337*scale)+65);
+  group(vw/2,y,()=>{
+   group(-91,0,()=>{box(-12,-7,24,14,ivory,1.5);nib(8,-2,8,2,1.4)},-.12);
+   print('横过来玩，能看见整条街。',13,0,14)
+  })
+ }
+ group(vw/2,inset+space*.495,()=>{
+  drawCall(min(w-25,744),a);
   if(stage==='eve'){
    group(-355,-min(h*.41,414+inset*.32/scale)-143,headline,0,1.46);
    const pulse=sin(t*2)*1.3;
@@ -1081,14 +1129,16 @@ function stamp(){
  if(room&&noteTime<=0&&pass<42){note=memory[room.name];noteTime=2.06}
 }
 function caption(text,y,s=18){
- const size=min(s,vw/(text.length+3),vh/29);
+ const size=min(s,vw/(text.length+3),max(14,vh/29));
  group(vw*.5,y,()=>{
   c.font='500 '+size+'px '+serif;const w=c.measureText(text).width+size*1.3;
   rect(-w/2,-size*.96,w,1.92*size,'#121212ec',3);
   print(text,0,0,size,ivory)
  },-.023)
 }
-function cellY(){return min(vh-105,max(vh*.64,(sole+.132)*vh))}
+function cellY(){
+ return widePhone?vh-60:min(vh-105,max(vh*(mobile?.71:.64),(sole+.132)*vh))
+}
 function incoming(){
  const a=min(1,(pass-41.4)*4);
  if(!answered){
@@ -1114,25 +1164,31 @@ function incoming(){
 }
 function playing(){
  rect(0,0,vw,vh,ink);
- const roadAim=focusRoom?0:aim;
- group(0,roadAim*(vh*.48-skylineY(pass)*vh+24*U),()=>{night();street()});
- const zoom=1+aim*.42,z=U*zoom;
- const center=mix(x*clamp((710-W)/245,0,.72),focusRoom?focusRoom.side*190:0,aim);
- const tx=vw/2-center*z;
- const targetY=focusRoom?(focusRoom.y-80):skylineY(pass)*H;
- const ty=aim*(vh*.47-targetY*z)+kick*3*sin(t*43);
- group(tx,ty,()=>{
+ const roadAim=focusRoom?0:aim,ground=skylineY(pass);
+ const streetY=mix(headroom(ground),vh*.48-ground*vh+24*U,roadAim);
+ if(mobile)night();
+ group(0,streetY,()=>{if(!mobile)night();street()});
+ const frame=focusRoom?.name==='train'?311:264;
+ const detail=mobile?min(vw*.9/frame,vh*.77/(frame*.789)):U*1.42;
+ const z=mix(U,detail,focusRoom||!mobile?aim:0);
+ // Interpolate the camera transform, keeping the subject inside the
+ // screen during the zoom as well as at the two ends.
+ const tx=vw/2-(focusRoom?focusRoom.side*191*detail*aim:0);
+ const pad=headroom(sole);
+ const target=focusRoom?vh*.47-(focusRoom.y-79)*detail:mobile?pad:vh*.47-ground*H*z;
+ const ty=mix(pad,target,aim)+kick*3*sin(t*43);
+ alpha(mobile?1-roadAim:1,()=>group(tx,ty,()=>{
   for(const o of skyline){
    if(o.q> -2.9&&o.q<3.2&&o.y>-425&&o.y<H+215)balcony(o)
   }
   for(const o of obstacles)if(o.y>-65&&o.y<H+73)obstacleArt(o,o.y);
   human()
- },0,z);
+ },0,z));
  if(snap)stamp();
  if(aim>.035){
   const cx=focusRoom?tx+focusRoom.side*191*z:vw*.5;
-  const cy=focusRoom?ty+(focusRoom.y-79)*z:mix(skylineY(pass)*vh-24*U,vh*.48,aim);
-  const fw=focusRoom?min(vw*.94,(focusRoom.name==='train'?311:264)*z):min(vw,vh)*.86,fh=fw*.789;
+  const cy=focusRoom?ty+(focusRoom.y-79)*z:ground*vh-24*U+streetY;
+  const fw=focusRoom?min(vw*.94,frame*z):min(vw,vh)*.86,fh=fw*.789;
   const l=cx-fw/2,r=cx+fw/2,top=cy-fh/2,b=cy+fh/2;
   alpha(aim,()=>{
    rect(0,0,vw,max(0,top),'#0808089c');rect(0,b,vw,vh,'#0808089c');
@@ -1142,19 +1198,20 @@ function playing(){
  }
  if(pass<5.5){
   alpha(clamp(5.5-pass),()=>{
-   group(vw*.5,max(81,vh*.151),()=>group(-242,-102,()=>headline(ivory)),0,min(vw/340,1.92));
+   group(vw*.5,widePhone?vh*.115:max(81,vh*.151),()=>group(-242,-102,()=>headline(ivory)),0,min(vw/340,widePhone?vh/266:1.92));
    caption(mobile?'左右滑上阳台　按住相机取景':'← → 站上阳台　按住空格取景，松开拍照',vh*.725,16)
   })
  }
  if(phoneMode)incoming();
  else{
   const text=words();
-  if(text)alpha(1-.72*aim,()=>caption(text,pass<5.5?vh*.275:vh*.625,18))
+  const textY=pass<5.5?(widePhone?.26:.275):widePhone?.89:mobile&&H>820?max(.12,min(.15,sole-195/H)):.625;
+  if(text)alpha(1-.72*aim,()=>caption(text,vh*textY,18))
  }
  if(flash>0)alpha(flash*2,()=>rect(0,0,vw,vh,ivory));
- if(photos.length&&flash>-.97&&!phoneMode)alpha(clamp((flash+1)*4),()=>group(vw-78,vh-148,()=>{
+ if(photos.length&&flash>-.97&&!phoneMode)alpha(clamp((flash+1)*4),()=>group(widePhone?vw-68:vw-78,widePhone?vh*.46:vh-148,()=>{
   box(-54,-46,108,96);c.drawImage(photos[photos.length-1],-49,-41,98,77)
- },.11));
+ },.11,widePhone?.73:1));
  if(paused){
   rect(0,0,vw,vh,'#111a');group(vw/2,vh/2,()=>{ring(0,0,33,33,ivory);black('M-8-13L15 0 -8 13Z')})
  }
@@ -1209,16 +1266,17 @@ function end(){
    group(vw/2,y+54,()=>{pen('M-12 0A13 13 0 1 1-8 10M-13 -10L-13 1 -3 0',null,1.7,ivory)})
   });return
  }
- const w=min(vw*.85,vh*.78,700),h=w*.79;
- group(vw/2,vh*.475,()=>{
+ const w=min(vw*.85,widePhone?(vh-114)/.79:vh*.78,700),h=w*.79;
+ group(vw/2,widePhone?vh/2-38:vh*.475,()=>{
   rect(-w/2-9,-h/2-9,w+18,h+45,ivory);
   c.drawImage(photos[page],-w/2,-h/2,w,h);
   print((page+1)+'   /   '+photos.length,0,h/2+19,15);
  },.015*sin(page*27)-.011);
+ const buttonsY=widePhone?vh-34:vh*.86;
  if(photos.length>1){
-  print('‹',vw*.26,vh*.86,34,ivory);print('›',vw*.74,vh*.86,34,ivory)
+  print('‹',vw*.26,buttonsY,34,ivory);print('›',vw*.74,buttonsY,34,ivory)
  }
- print('×',vw*.5,vh*.86,26,ivory)
+ print('×',vw*.5,buttonsY,26,ivory)
 }
 function cancelShot(){lock=null;exposure=0;snap=false;$('shot').classList.remove('hold')}
 function shutter(id){
@@ -1303,7 +1361,11 @@ function draw(now){
  requestAnimationFrame(draw)
 }
 $('front').querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{if(item.open)$('front').querySelectorAll('details').forEach(d=>{if(d!==item)d.open=false})}));
-window.addEventListener('resize',resize);resize();enter('eve');requestAnimationFrame(draw)
+window.addEventListener('resize',resize);
+if(window.ResizeObserver)new ResizeObserver(()=>{
+ if(vw!==canvas.clientWidth||vh!==canvas.clientHeight)resize()
+}).observe(canvas);
+resize();enter('eve');requestAnimationFrame(draw)
 
 </script>
 </body></html>
